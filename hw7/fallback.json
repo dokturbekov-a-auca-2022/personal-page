@@ -1,0 +1,1090 @@
+{
+  "posts": [
+    {
+      "url": "https://www.instagram.com/mercymed.kg/reel/DfRfjeYhQv2/",
+      "caption": {
+        "en": "Clinic update · 3 November 2026",
+        "ky": "Клиниканын жаңылыгы · 3-ноябрь 2026",
+        "ru": "Новости клиники · 3 ноября 2026"
+      }
+    },
+    {
+      "url": "https://www.instagram.com/mercymed.kg/reel/DfO5ojCxnSo/",
+      "caption": {
+        "en": "Clinic update · 2 November 2026",
+        "ky": "Клиниканын жаңылыгы · 2-ноябрь 2026",
+        "ru": "Новости клиники · 2 ноября 2026"
+      }
+    }
+  ],
+  "staff": [
+    {
+      "alt": "Mahabat Alieva — MercyMed",
+      "bio": {
+        "en": "MercyMed’s director and a nurse from Kyrgyzstan. She also supports families as a doula and birth-preparation specialist.",
+        "ru": "Директор MercyMed и медсестра из Кыргызстана. Также помогает семьям как доула и специалист по подготовке к родам.",
+        "ky": "MercyMed директору жана Кыргызстандан келген медайым. Доула жана төрөткө даярдоо адиси катары үй-бүлөлөргө жардам берет."
+      },
+      "name": "Mahabat Alieva",
+      "role": {
+        "en": "Director / doula",
+        "ky": "Директор / доула",
+        "ru": "Директор / доула"
+      },
+      "photo": "assets/staff-0.png"
+    },
+    {
+      "alt": "Jonathan Williams — MercyMed",
+      "bio": {
+        "en": "MercyMed’s chief doctor and a pediatrician. He helped start the mobile-clinic work that later grew into the Bishkek clinic.",
+        "ru": "Главный врач MercyMed и педиатр. Участвовал в создании выездных клиник, из которых выросла клиника в Бишкеке.",
+        "ky": "MercyMed башкы дарыгери жана педиатр. Кийин Бишкектеги клиникага негиз болгон көчмө клиникалардын ишин баштоого катышкан."
+      },
+      "name": "Jonathan Williams",
+      "role": {
+        "en": "Chief doctor / pediatrics",
+        "ky": "Башкы дарыгер / педиатрия",
+        "ru": "Главный врач / педиатрия"
+      },
+      "photo": "assets/staff-1.png"
+    },
+    {
+      "alt": "Irina Pak — MercyMed",
+      "bio": {
+        "en": "Irina sees children and families for outpatient consultations.",
+        "ky": "Ирина балдарды амбулатордук кабыл алат жана үй-бүлөлөргө кеңеш берет.",
+        "ru": "Ирина ведёт амбулаторный приём детей и консультирует семьи."
+      },
+      "name": "Irina Pak",
+      "role": {
+        "en": "Pediatrics / family medicine",
+        "ky": "Педиатрия / үй-бүлөлүк медицина",
+        "ru": "Педиатрия / семейная медицина"
+      },
+      "photo": "assets/staff-2.png"
+    },
+    {
+      "alt": "Nasyikat Dononbaeva — MercyMed",
+      "bio": {
+        "en": "",
+        "ky": "",
+        "ru": ""
+      },
+      "name": "Nasyikat Dononbaeva",
+      "role": {
+        "en": "Internal medicine / pulmonology",
+        "ky": "Ички оорулар / пульмонология",
+        "ru": "Терапия / пульмонология"
+      },
+      "photo": "assets/staff-3.png"
+    },
+    {
+      "alt": "Nabat Gasimova — MercyMed",
+      "bio": {
+        "en": "",
+        "ky": "",
+        "ru": ""
+      },
+      "name": "Nabat Gasimova",
+      "role": {
+        "en": "Pediatrics / intensive care",
+        "ky": "Педиатрия / интенсивдүү терапия",
+        "ru": "Педиатрия / интенсивная терапия"
+      },
+      "photo": "assets/staff-4.png"
+    },
+    {
+      "alt": "Nancy Yau — MercyMed",
+      "bio": {
+        "en": "",
+        "ky": "",
+        "ru": ""
+      },
+      "name": "Nancy Yau",
+      "role": {
+        "en": "Pediatrics",
+        "ky": "Педиатрия",
+        "ru": "Педиатрия"
+      },
+      "photo": "assets/staff-5.png"
+    },
+    {
+      "alt": "Lukas Meyer-Landholt — MercyMed",
+      "bio": {
+        "en": "A pediatrician from Switzerland with a focus on pediatrics and oncology. He is part of MercyMed’s international medical team.",
+        "ru": "Педиатр из Швейцарии, специализирующийся на педиатрии и онкологии. Участник международной медицинской команды MercyMed.",
+        "ky": "Педиатрия жана онкология багытында иштеген швейцариялык педиатр. MercyMed эл аралык медициналык командасынын мүчөсү."
+      },
+      "name": "Lukas Meyer-Landholt",
+      "role": {
+        "en": "Pediatrics / oncology",
+        "ky": "Педиатрия / онкология",
+        "ru": "Педиатрия / онкология"
+      },
+      "photo": "assets/staff-6.png"
+    },
+    {
+      "alt": "Madison Smith — MercyMed",
+      "bio": {
+        "en": "",
+        "ky": "",
+        "ru": ""
+      },
+      "name": "Madison Smith",
+      "role": {
+        "en": "Physical therapy",
+        "ky": "Физикалык терапия",
+        "ru": "Физическая терапия"
+      },
+      "photo": "assets/staff-7.png"
+    },
+    {
+      "alt": "Simbat Sadyrbaeva — MercyMed",
+      "bio": {
+        "en": "",
+        "ky": "",
+        "ru": ""
+      },
+      "name": "Simbat Sadyrbaeva",
+      "role": {
+        "en": "Gynecology",
+        "ky": "Гинекология",
+        "ru": "Гинекология"
+      },
+      "photo": "assets/staff-8.png"
+    },
+    {
+      "alt": "",
+      "bio": {
+        "en": "",
+        "ky": "",
+        "ru": ""
+      },
+      "name": "Nargiza Islamova",
+      "role": {
+        "en": "Ultrasound",
+        "ky": "УЗИ",
+        "ru": "УЗИ"
+      },
+      "photo": ""
+    }
+  ],
+  "gallery": [],
+  "locales": {
+    "en": {
+      "faq": [
+        [
+          "Can I stay overnight?",
+          "No. MercyMed is an outpatient clinic, not an inpatient hospital."
+        ],
+        [
+          "Can I book a test directly here?",
+          "No. The client asks patients to see a doctor before arranging additional medical services. This website is a classroom demonstration."
+        ],
+        [
+          "Are prices shown?",
+          "Current prices have not been confirmed for this prototype. No price or discount on this website should be assumed."
+        ]
+      ],
+      "nav": [
+        "Home",
+        "Services",
+        "About & Team",
+        "International Patients",
+        "Partnerships",
+        "Contact & Demo"
+      ],
+      "menu": "Menu",
+      "skip": "Skip to content",
+      "close": "Close",
+      "trust": [
+        "Children & adults",
+        "Local & international team",
+        "Care across languages"
+      ],
+      "fields": [
+        "First name",
+        "Surname",
+        "Date of birth",
+        "Contact number",
+        "Example consultation"
+      ],
+      "intros": [
+        "",
+        "Choose a service to see what to expect and how to prepare for your visit.",
+        "A clinic built on compassion, evidence-based medicine and the experience of local and international colleagues.",
+        "Whether Bishkek is home or a stop on your journey, understand the care and language support available.",
+        "Supporting healthier communities through organizational partnerships, education and outreach.",
+        "Learn about the clinic’s location and try a fictional appointment-request example."
+      ],
+      "notice": "CLASSROOM PROTOTYPE · No real appointments or patient data",
+      "titles": [
+        "Care for the whole family",
+        "Services",
+        "Our story & our team",
+        "Care across languages",
+        "Working together",
+        "Contact reception"
+      ],
+      "values": [
+        [
+          "Care across generations",
+          "A family can bring different questions to the same clinic. Family doctors see adults, pediatricians see babies through teenagers, and the team also sees pregnant patients."
+        ],
+        [
+          "A consultation comes first",
+          "MercyMed’s clinicians use current medical evidence when deciding what to investigate. A visit starts with the concern you bring. The team aims to avoid tests that won’t help answer it."
+        ],
+        [
+          "Local and international colleagues",
+          "The team brings together clinicians trained in Kyrgyzstan and abroad. Alongside family medicine and pediatrics, it includes colleagues working in women’s health, lung medicine, ultrasound and physical therapy."
+        ]
+      ],
+      "artMeta": [
+        "Children · Adults · Families",
+        "Since 2023"
+      ],
+      "ctaText": "Explore the demo, or contact reception for a real visit.",
+      "explore": "Explore our services",
+      "filters": [
+        "All services",
+        "Consultations",
+        "Tests & support"
+      ],
+      "history": [
+        [
+          "An invitation from a village",
+          "A local health center or community group invites the team, arranges a place to see patients and lets residents know about the visit."
+        ],
+        [
+          "A day or several days on the road",
+          "Doctors and nurses travel with supplies to communities where medical care is harder to reach. They see patients locally, and some visits last several days."
+        ],
+        [
+          "A place for follow-up in Bishkek",
+          "The permanent clinic opened in October 2023. It gave patients somewhere to return for follow-up or further investigation, and the outreach team a base between trips."
+        ]
+      ],
+      "process": [
+        "Choose a consultation type or a preferred clinician.",
+        "Send a request through an approved clinic contact channel when the real service launches.",
+        "The receptionist discusses availability and confirms the appointment."
+      ],
+      "request": "Explore appointment requests",
+      "results": "services shown",
+      "tagline": "Evidence-based care. A compassionate approach.",
+      "artTitle": "Local knowledge. International experience.",
+      "backHome": "Return home",
+      "ctaTitle": "Let’s plan your visit.",
+      "demoText": "Fixed sample details protect your privacy. Do not use this page for real care. Choose an example consultation to see what the next step would look like.",
+      "faqTitle": "A few helpful answers.",
+      "language": "Website language",
+      "services": [
+        [
+          "Family medicine",
+          "General medical consultations for adults and families.",
+          "consultation",
+          "",
+          "family"
+        ],
+        [
+          "Pediatrics",
+          "Medical care for babies, children and teenagers, including growth and development checkups.",
+          "consultation",
+          "",
+          "pediatrics"
+        ],
+        [
+          "Gynecology",
+          "Consultations for women’s health.",
+          "consultation",
+          "",
+          "gynecology"
+        ],
+        [
+          "Physical therapy",
+          "Physical therapy is represented in MercyMed’s multidisciplinary team.",
+          "consultation",
+          "",
+          "therapy"
+        ],
+        [
+          "Diagnostic services",
+          "Ultrasound, EKG, vision testing and audiometry.",
+          "support",
+          "",
+          "diagnostics"
+        ],
+        [
+          "Preventive checkups",
+          "Checkups for children, women and men, with investigations guided by a clinician.",
+          "support",
+          "",
+          "checkups"
+        ]
+      ],
+      "teamLink": "Meet the team",
+      "teamNote": "Team information and photographs are from the client’s presentation. The clinic should review current roles, biographies and publication approval before an official launch.",
+      "aboutLead": "We bring together local and international experience to offer evidence-based, compassionate care. Our focus is the person, as well as the medical concern.",
+      "demoLabel": "FICTIONAL EXAMPLE · NOTHING IS SENT",
+      "demoTitle": "Try the request journey.",
+      "heroIntro": "MercyMed offers family medicine, pediatrics and specialist consultations for adults and children.",
+      "heroLabel": "OUTPATIENT CLINIC / KYRGYZSTAN",
+      "heroTitle": [
+        "Outpatient care",
+        "in Bishkek"
+      ],
+      "resetDemo": "Reset example",
+      "storyLink": "Discover our story",
+      "storyText": "MercyMed grew from mobile clinics bringing consultations to communities across Kyrgyzstan. Its Bishkek clinic opened in October 2023.",
+      "storyYear": "10+",
+      "teamIntro": "Local and international clinicians, here in Bishkek.",
+      "teamLabel": "THE PEOPLE BEHIND THE CARE",
+      "teamTitle": "Your care team",
+      "aboutLabel": "THE MERCYMED APPROACH",
+      "aboutTitle": "How MercyMed cares for families",
+      "demoButton": "Preview the next step",
+      "demoStatus": "Not sent · No data saved",
+      "footerLine": "A private outpatient medical clinic in Bishkek. Care for children, adults and families.",
+      "footerNote": "Student concept · Assignment 6 · Askar Dokturbekov",
+      "sampleDate": "01 January 2000",
+      "sampleName": "Demo",
+      "staffRoles": [
+        "Director / doula",
+        "Chief doctor / pediatrics",
+        "Pediatrics / family medicine",
+        "Internal medicine / pulmonology",
+        "Pediatrics / intensive care",
+        "Pediatrics",
+        "Pediatrics / oncology",
+        "Physical therapy",
+        "Gynecology",
+        "Ultrasound"
+      ],
+      "storyTitle": "Care that reaches beyond the clinic.",
+      "allServices": "View all services",
+      "samplePhone": "Not a real number",
+      "serviceNote": "Additional investigations should follow a doctor’s consultation. This prototype does not book tests directly. Availability and current fees require clinic confirmation.",
+      "translation": "Draft website copy and translations — awaiting clinic review.",
+      "contactIntro": "MercyMed is in the Tunguch neighborhood of Bishkek, near Ayu Grand. Confirm the street address and opening hours with reception before setting out.",
+      "contactTitle": "Reception",
+      "footerSafety": "Demonstration only. Not an official clinic website.",
+      "historyTitle": "A clinic with roots in outreach.",
+      "notFoundText": "Use the navigation to explore MercyMed.",
+      "outreachText": "Invited by local communities, the team travels with medical supplies to offer consultations in the regions. Mobile clinics remain at the heart of MercyMed’s work.",
+      "partnersHome": [
+        [
+          "Visiting or living in Bishkek?",
+          "You can ask for a family medicine or pediatric consultation while you’re in Bishkek. When you contact reception, mention who the visit is for and which language you’d like to use.",
+          "For international patients"
+        ],
+        [
+          "Schools, workplaces and medical training",
+          "Explore corporate checkups, medical education and institutional partnerships.",
+          "Explore partnerships"
+        ]
+      ],
+      "processTitle": "The proposed request process",
+      "storyCaption": "years of mobile-clinic work",
+      "consultations": [
+        "Adult consultation",
+        "Pediatric consultation",
+        "Discuss the right clinician"
+      ],
+      "contactLabels": [
+        "Area",
+        "Street address & directions",
+        "Opening hours",
+        "Reception phone / WhatsApp",
+        "Other enquiries"
+      ],
+      "contactValues": [
+        "To be confirmed",
+        "To be confirmed",
+        "To be confirmed",
+        "To be confirmed",
+        "To be confirmed"
+      ],
+      "languagesText": "The client describes consultations and reports in Kyrgyz, Russian, English, Chinese, German and French. Languages depend on the staff member and availability; they are not guaranteed at every appointment.",
+      "notFoundTitle": "This page could not be found.",
+      "outreachTitle": "Mobile clinics. Lasting purpose.",
+      "sampleSurname": "Patient",
+      "servicesIntro": "For a general health concern, start with family medicine. For a baby’s growth check or a teenager’s visit, choose pediatrics. A clinician can advise whether further tests would be useful.",
+      "servicesLabel": "CARE, CLOSE TO YOU",
+      "servicesTitle": "Find the care you need",
+      "demoResultText": "In the proposed real process, the receptionist would review the request and contact the patient to agree on a time.",
+      "languagesTitle": "A conversation you can understand.",
+      "demoResultTitle": "Example only — no appointment booked.",
+      "partnershipNext": "Start with a conversation.",
+      "spokenLanguages": [
+        "Kyrgyz",
+        "Russian",
+        "English",
+        "Chinese",
+        "German",
+        "French"
+      ],
+      "demoResultLabels": [
+        "Fictional patient",
+        "Requested consultation",
+        "Status"
+      ],
+      "internationalFaq": [
+        [
+          "Is the website an emergency service?",
+          "No. This classroom prototype cannot provide medical advice, urgent care or appointment confirmation."
+        ],
+        [
+          "Will a request reserve a specific time?",
+          "No. The proposed process allows the receptionist to discuss availability and confirm a suitable time."
+        ]
+      ],
+      "internationalNote": "This website is available in three languages. Consultation-language availability is a separate matter and should be confirmed with the clinic.",
+      "partnershipBlocks": [
+        [
+          "01 · ORGANIZATIONS",
+          "Checkups for schools and workplaces",
+          "Schools, companies and embassies can ask MercyMed about staff checkups or arrangements for students. Contact the team to discuss who needs to be seen and which services are available."
+        ],
+        [
+          "02 · MEDICAL EDUCATION",
+          "Training for doctors and medical students",
+          "Local and visiting clinicians share their experience in Bishkek. Hospitals, medical schools and residency programs can ask the team about teaching opportunities and available placements."
+        ]
+      ],
+      "partnershipButton": "See contact information",
+      "internationalBlocks": [
+        [
+          "Consultations while away from home",
+          "Explore general and pediatric care, and ask the clinic which clinician and consultation language are available."
+        ],
+        [
+          "Documents for travel & insurance",
+          "If your insurer or travel provider needs a medical report, tell reception which document and language they require. The clinic can confirm what it can provide before your visit."
+        ]
+      ],
+      "partnershipNextText": "A future partnership enquiry can explain your organization, the people you serve and the type of collaboration you have in mind. This prototype does not send enquiries.",
+      "servicePreparation": [
+        "Before your visit, make a short list of the questions you want to discuss.",
+        "A child’s visit can be a chance to talk about growth and development as well as a current concern. When arranging a checkup, tell reception your child’s age and what you’d like to discuss.",
+        "For questions about pregnancy and preparing for birth, the clinic also offers classes led by its doula. Ask reception about class dates or about arranging an individual women’s health consultation.",
+        "Ask reception what to bring to a physical therapy visit.",
+        "The clinic lists ultrasound, EKG to record the heart’s electrical activity, vision screening, hearing testing (audiometry) and laboratory tests. Ask which examination your clinician recommends and whether you need to prepare for it.",
+        "Women and men can ask about preventive visits. Depending on the consultation, a clinician may discuss an EKG or lab screening for anemia or diabetes. Reception can confirm what is available for your visit."
+      ]
+    },
+    "ky": {
+      "faq": [
+        [
+          "Түнөп калууга болобу?",
+          "Жок. MercyMed — амбулатордук клиника, стационар эмес."
+        ],
+        [
+          "Анализге түз жазылсам болобу?",
+          "Жок. Кардар кошумча кызматтарды алуудан мурун дарыгерге кайрылууну суранат. Бул сайт — окуу көрсөтмөсү."
+        ],
+        [
+          "Баалар көрсөтүлгөнбү?",
+          "Прототип үчүн учурдагы баалар ырасталган эмес. Бааларды жана арзандатууларды клиникадан тактоо керек."
+        ]
+      ],
+      "nav": [
+        "Башкы бет",
+        "Кызматтар",
+        "Биз жана команда",
+        "Чет элдик бейтаптар",
+        "Өнөктөштүк",
+        "Байланыш жана үлгү"
+      ],
+      "menu": "Меню",
+      "skip": "Мазмунга өтүү",
+      "close": "Жабуу",
+      "trust": [
+        "Балдар жана чоңдор үчүн",
+        "Жергиликтүү жана эл аралык команда",
+        "Ар түрдүү тилдерде жардам"
+      ],
+      "fields": [
+        "Аты",
+        "Фамилиясы",
+        "Туулган күнү",
+        "Байланыш номери",
+        "Кеңешменин мисалы"
+      ],
+      "intros": [
+        "",
+        "Кабыл алуу тууралуу жана ага кантип даярдануу керектигин билүү үчүн кызматты тандаңыз.",
+        "Боорукердикке, далилдүү медицинага жана жергиликтүү, эл аралык кесиптештердин тажрыйбасына негизделген клиника.",
+        "Бишкекте жашайсызбы же саякаттап жүрөсүзбү — медициналык жана тилдик жардам жөнүндө билиңиз.",
+        "Өнөктөштүк, билим берүү жана көчмө жардам аркылуу коомдун ден соолугун колдойбуз.",
+        "Клиниканын жайгашкан жерин билип, кабыл алууга өтүнмөнүн ойдон чыгарылган мисалын көрүңүз."
+      ],
+      "notice": "ОКУУ ПРОТОТИБИ · Чыныгы жазылуу жана бейтаптардын маалыматы жок",
+      "titles": [
+        "Бүт үй-бүлөгө кам көрүү",
+        "Кызматтар",
+        "Биздин тарых жана команда",
+        "Ар түрдүү тилдерде жардам",
+        "Бирге иштейбиз",
+        "Каттоо бөлүмү менен байланыш"
+      ],
+      "values": [
+        [
+          "Үй-бүлөнүн бардык мүчөлөрү үчүн",
+          "Бир үй-бүлөнүн мүчөлөрү ар кандай суроолор менен бир клиникага кайрыла алышат. Үй-бүлөлүк дарыгерлер чоңдорду, педиатрлар ымыркайлардан өспүрүмдөргө чейинки балдарды кабыл алышат. Кош бойлуулар да кайрыла алышат."
+        ],
+        [
+          "Адегенде дарыгер менен сүйлөшүү",
+          "Кабыл алуу сизди эмне тынчсыздандырып жатканын талкуулоодон башталат. Дарыгер илимий далилдерге таянып, кайсы текшерүү сурооңузга жооп берерин аныктайт. Команда ашыкча текшерүү дайындабоого аракет кылат."
+        ],
+        [
+          "Жергиликтүү жана чет өлкөлүк адистер",
+          "Командада Кыргызстанда жана чет өлкөдө билим алган адистер бар. Үй-бүлөлүк медицина жана педиатриядан тышкары гинекология, өпкө оорулары, УЗИ жана физиотерапия боюнча да адистер иштешет."
+        ]
+      ],
+      "artMeta": [
+        "Балдар · Чоңдор · Үй-бүлөлөр",
+        "2023-жылдан бери"
+      ],
+      "ctaText": "Үлгүнү көрүңүз же чыныгы кабыл алуу үчүн каттоо бөлүмүнө кайрылыңыз.",
+      "explore": "Кызматтарды көрүү",
+      "filters": [
+        "Бардык кызматтар",
+        "Кеңешмелер",
+        "Текшерүү жана колдоо"
+      ],
+      "history": [
+        [
+          "Айылдан чакыруу",
+          "Команданы жергиликтүү медициналык борбор же айыл тургундары чакырат. Алар кабыл ала турган жай таап, дарыгерлер келерин элге кабарлашат."
+        ],
+        [
+          "Бир же бир нече күнгө созулган сапар",
+          "Дарыгерлер менен медайымдар медициналык жардамга жетүү кыйын болгон аймактарга керектүү каражаттарды алып барышат. Алар бейтаптарды жеринде кабыл алышат, кээде бир нече күн иштешет."
+        ],
+        [
+          "Бишкекте кайра кабыл алуу",
+          "Туруктуу клиника 2023-жылдын октябрында ачылган. Бейтаптар кайра кабыл алууга же кошумча текшерүүгө келе ала турган болушту. Көчмө команданын да сапарлардын ортосунда иштей турган жери пайда болду."
+        ]
+      ],
+      "process": [
+        "Кеңешменин түрүн же каалаган дарыгерди тандаңыз.",
+        "Чыныгы кызмат ишке киргенде клиниканын ырасталган каналы аркылуу өтүнмө жөнөтүңүз.",
+        "Администратор бош убакытты талкуулап, жазылууну ырастайт."
+      ],
+      "request": "Кабыл алууга өтүнмө жөнүндө",
+      "results": "кызмат көрсөтүлдү",
+      "tagline": "Далилдүү медицина. Камкор мамиле.",
+      "artTitle": "Жергиликтүү билим. Эл аралык тажрыйба.",
+      "backHome": "Башкы бетке",
+      "ctaTitle": "Келүүңүздү пландайлы.",
+      "demoText": "Купуялыгыңыз үчүн туруктуу ойдон чыгарылган маалымат колдонулат. Бул баракты чыныгы жардам үчүн колдонбоңуз. Кеңешменин мисалын тандаңыз.",
+      "faqTitle": "Пайдалуу суроолор жана жооптор.",
+      "language": "Сайттын тили",
+      "services": [
+        [
+          "Үй-бүлөлүк медицина",
+          "Чоңдор жана үй-бүлөлөр үчүн жалпы медициналык кеңешмелер.",
+          "consultation",
+          "",
+          "family"
+        ],
+        [
+          "Педиатрия",
+          "Ымыркайларга, балдарга жана өспүрүмдөргө жардам, өсүшүн жана өнүгүүсүн текшерүү.",
+          "consultation",
+          "",
+          "pediatrics"
+        ],
+        [
+          "Гинекология",
+          "Аялдардын ден соолугу боюнча кеңешмелер.",
+          "consultation",
+          "",
+          "gynecology"
+        ],
+        [
+          "Физикалык терапия",
+          "MercyMed көп тармактуу командасында физикалык терапия адиси бар.",
+          "consultation",
+          "",
+          "therapy"
+        ],
+        [
+          "Диагностика",
+          "УЗИ, ЭКГ, көрүүнү текшерүү жана аудиометрия.",
+          "support",
+          "",
+          "diagnostics"
+        ],
+        [
+          "Алдын алуучу текшерүүлөр",
+          "Балдар, аялдар жана эркектер үчүн кароолор; изилдөөлөрдү дарыгер аныктайт.",
+          "support",
+          "",
+          "checkups"
+        ]
+      ],
+      "teamLink": "Команда менен таанышуу",
+      "teamNote": "Команда тууралуу маалымат жана сүрөттөр кардардын презентациясынан алынган. Расмий ишке киргизүүдөн мурун клиника кызматтарды, өмүр баяндарды жана жарыялоого макулдукту текшериши керек.",
+      "aboutLead": "Биз далилдүү жана боорукер жардам көрсөтүү үчүн жергиликтүү жана эл аралык тажрыйбаны бириктиребиз. Көңүл борборунда — адам жана анын муктаждыктары.",
+      "demoLabel": "ОЙДОН ЧЫГАРЫЛГАН МИСАЛ · ЭЧ НЕРСЕ ЖӨНӨТҮЛБӨЙТ",
+      "demoTitle": "Өтүнмөнүн жолун көрүңүз.",
+      "heroIntro": "MercyMed клиникасында чоңдор жана балдар үй-бүлөлүк дарыгерден, педиатрдан жана башка адистерден кеңеш ала алышат.",
+      "heroLabel": "АМБУЛАТОРДУК КЛИНИКА / КЫРГЫЗСТАН",
+      "heroTitle": [
+        "Бишкектеги",
+        "амбулатордук жардам"
+      ],
+      "resetDemo": "Мисалды баштапкы абалга келтирүү",
+      "storyLink": "Биздин тарых",
+      "storyText": "MercyMed Кыргызстандагы аймактарга жардам көрсөткөн көчмө клиникалардан башталган. Бишкектеги клиника 2023-жылдын октябрында ачылган.",
+      "storyYear": "10+",
+      "teamIntro": "Жергиликтүү жана эл аралык адистер — Бишкекте.",
+      "teamLabel": "СИЗГЕ КАМ КӨРГӨН АДАМДАР",
+      "teamTitle": "Клиниканын командасы",
+      "aboutLabel": "MERCYMED МАМИЛЕСИ",
+      "aboutTitle": "MercyMed үй-бүлөлөргө кандай жардам берет",
+      "demoButton": "Кийинки кадамды көрүү",
+      "demoStatus": "Жөнөтүлгөн жок · Маалымат сакталган жок",
+      "footerLine": "Бишкектеги жеке амбулатордук медициналык клиника. Балдарга, чоңдорго жана үй-бүлөлөргө жардам.",
+      "footerNote": "Окуу долбоору · 6-тапшырма · Аскар Доктурбеков",
+      "sampleDate": "01 январь 2000",
+      "sampleName": "Демо",
+      "staffRoles": [
+        "Директор / доула",
+        "Башкы дарыгер / педиатрия",
+        "Педиатрия / үй-бүлөлүк медицина",
+        "Ички оорулар / пульмонология",
+        "Педиатрия / интенсивдүү терапия",
+        "Педиатрия",
+        "Педиатрия / онкология",
+        "Физикалык терапия",
+        "Гинекология",
+        "УЗИ"
+      ],
+      "storyTitle": "Клиниканын чегинен тышкары камкордук.",
+      "allServices": "Бардык кызматтарды көрүү",
+      "samplePhone": "Чыныгы номер эмес",
+      "serviceNote": "Кошумча изилдөөлөр дарыгердин кеңешмесинен кийин жүргүзүлүүгө тийиш. Прототипте анализге түз жазылуу жок. Кызматтардын жеткиликтүүлүгү жана учурдагы баалар клиникадан такталат.",
+      "translation": "Тексттер жана котормолор — клиниканын текшерүүсүн күткөн долбоор.",
+      "contactIntro": "MercyMed Бишкектин Тунгуч кичирайонунда, Ayu Grand борборуна жакын жайгашкан. Жолго чыгарда так даректи жана иш убактысын каттоо бөлүмүнөн тактап алыңыз.",
+      "contactTitle": "Каттоо бөлүмү",
+      "footerSafety": "Көрсөтмө гана. Клиниканын расмий сайты эмес.",
+      "historyTitle": "Көчмө жардамдан башталган тарых.",
+      "notFoundText": "MercyMed жөнүндө билүү үчүн менюну колдонуңуз.",
+      "outreachText": "Жергиликтүү коомдордун чакыруусу менен команда медициналык каражаттарды алып, аймактарда кеңешме өткөрөт. Көчмө жардам MercyMed ишинин негизги бөлүгү бойдон калууда.",
+      "partnersHome": [
+        [
+          "Бишкекте жашайсызбы же коноксузбу?",
+          "Бишкекте жүргөндө үй-бүлөлүк дарыгерге же педиатрга кайрылсаңыз болот. Каттоо бөлүмүнө кимге кабыл алуу керек экенин жана кайсы тилде сүйлөшкүңүз келерин айтыңыз.",
+          "Чет элдик бейтаптар үчүн"
+        ],
+        [
+          "Мектептерге, иш берүүчүлөргө жана медициналык окуу жайларына",
+          "Кызматкерлерди текшерүү, медициналык билим берүү жана уюмдар менен өнөктөштүк.",
+          "Өнөктөштүк жөнүндө"
+        ]
+      ],
+      "processTitle": "Өтүнмөнүн сунушталган тартиби",
+      "storyCaption": "жылдан ашык көчмө клиникалардын иши",
+      "consultations": [
+        "Чоң кишиге кеңешме",
+        "Балага кеңешме",
+        "Ылайыктуу дарыгерди тандоо"
+      ],
+      "contactLabels": [
+        "Аймак",
+        "Көчө жана багыт",
+        "Иш убактысы",
+        "Каттоо бөлүмүнүн телефону / WhatsApp",
+        "Башка суроолор"
+      ],
+      "contactValues": [
+        "Такталат",
+        "Такталат",
+        "Такталат",
+        "Такталат",
+        "Такталат"
+      ],
+      "languagesText": "Кардар кыргыз, орус, англис, кытай, немис жана француз тилдеринде кеңешмелерди жана корутундуларды белгилейт. Тил адиске жана анын жеткиликтүүлүгүнө жараша болот; ар бир кабыл алууда бардык тилдер кепилденбейт.",
+      "notFoundTitle": "Бул барак табылган жок.",
+      "outreachTitle": "Көчмө клиникалар. Туруктуу максат.",
+      "sampleSurname": "Бейтап",
+      "servicesIntro": "Ден соолук боюнча жалпы сурооңуз болсо, үй-бүлөлүк дарыгерге кайрылыңыз. Ымыркайдын өсүшүн текшертүү үчүн же өспүрүмгө кеңеш керек болсо, педиатрды тандаңыз. Кошумча текшерүү керекпи, дарыгер айтып берет.",
+      "servicesLabel": "ЖАКЫНДАГЫ ЖАРДАМ",
+      "servicesTitle": "Керектүү кызматты табыңыз",
+      "demoResultText": "Чыныгы тартипте администратор өтүнмөнү карап чыгып, убакытты макулдашуу үчүн бейтап менен байланышмак.",
+      "languagesTitle": "Сиз түшүнгөн тилде сүйлөшүү.",
+      "demoResultTitle": "Мисал гана — жазылуу түзүлгөн жок.",
+      "partnershipNext": "Сүйлөшүүдөн баштаңыз.",
+      "spokenLanguages": [
+        "Кыргызча",
+        "Орусча",
+        "Англисче",
+        "Кытайча",
+        "Немисче",
+        "Французча"
+      ],
+      "demoResultLabels": [
+        "Ойдон чыгарылган бейтап",
+        "Суралган кеңешме",
+        "Абал"
+      ],
+      "internationalFaq": [
+        [
+          "Сайт шашылыш жардам кызматыбы?",
+          "Жок. Окуу прототиби медициналык кеңеш, шашылыш жардам же жазылууну ырастоо кызматын көрсөтпөйт."
+        ],
+        [
+          "Өтүнмө так убакытты ээлейби?",
+          "Жок. Сунушталган тартипте администратор бош убакытты талкуулап, жазылууну ырастайт."
+        ]
+      ],
+      "internationalNote": "Сайт үч тилде жеткиликтүү. Медициналык кеңешменин тилин клиника менен өзүнчө тактоо керек.",
+      "partnershipBlocks": [
+        [
+          "01 · УЮМДАР",
+          "Мектептер жана уюмдар үчүн медициналык кароо",
+          "Мектептер, компаниялар жана элчиликтер кызматкерлерди же окуучуларды медициналык кароодон өткөрүү тууралуу MercyMed клиникасына кайрыла алышат. Кимге кароо керек экенин айтыңыз, команда жеткиликтүү кызматтар жөнүндө маалымат берет."
+        ],
+        [
+          "02 · МЕДИЦИНАЛЫК БИЛИМ",
+          "Дарыгерлерди жана медицина студенттерин окутуу",
+          "Бишкекте жергиликтүү жана чакырылган дарыгерлер тажрыйба алмашат. Ооруканалар, медициналык окуу жайлары жана ординатура программаларынын жетекчилери командадан биргелешип окутуу жана практика үчүн бош орундар тууралуу сурай алышат."
+        ]
+      ],
+      "partnershipButton": "Байланыш маалыматын көрүү",
+      "internationalBlocks": [
+        [
+          "Үйдөн алыс жерде кеңеш алуу",
+          "Жалпы жана педиатриялык жардам жөнүндө билиңиз. Кайсы адис жана тил жеткиликтүү экенин клиникадан тактаңыз."
+        ],
+        [
+          "Саякат жана камсыздандыруу документтери",
+          "Камсыздандыруу компаниясы же саякат уюштуруучу медициналык корутунду сураса, кандай документ жана кайсы тилде керек экенин каттоо бөлүмүнө алдын ала айтыңыз. Клиника ал документти даярдай аларын тактап берет."
+        ]
+      ],
+      "partnershipNextText": "Келечектеги кайрылууда уюмуңузду, кимдерге кызмат кыларыңызды жана каалаган кызматташуу түрүн түшүндүрсөңүз болот. Бул прототип кайрылууларды жөнөтпөйт.",
+      "servicePreparation": [
+        "Талкуулагыңыз келген суроолорду алдын ала жазып алыңыз.",
+        "Педиатр менен баланын өсүшүн жана өнүгүшүн, ошондой эле азыр тынчсыздандырган маселелерди талкууласаңыз болот. Кароого жазылганда баланын жашын жана эмнени сурагыңыз келгенин айтыңыз.",
+        "Төрөткө даярданып жаткандар үчүн клиниканын доуласы сабак өткөрөт. Сабактардын күнүн же гинекологго өзүнчө кабыл алууга жазылуу мүмкүнчүлүгүн каттоо бөлүмүнөн тактаңыз.",
+        "Физикалык терапияга эмне алып келүү керектигин сураңыз.",
+        "Клиникада УЗИ, жүрөктүн электрдик активдүүлүгүн каттоочу ЭКГ, көрүүнү жана угууну текшерүү (аудиометрия), ошондой эле лабораториялык анализдер бар. Кайсы текшерүү сунушталарын жана ага кантип даярдануу керектигин дарыгерден сураңыз.",
+        "Аялдар да, эркектер да алдын ала кароого кайрыла алышат. Кабыл алууда дарыгер ЭКГ же аз кандуулукту же диабетти аныктоо үчүн анализдер тууралуу сүйлөшүшү мүмкүн. Кайсы текшерүүлөр бар экенин каттоо бөлүмүнөн тактаңыз."
+      ]
+    },
+    "ru": {
+      "faq": [
+        [
+          "Можно ли остаться на ночь?",
+          "Нет. MercyMed — амбулаторная клиника, а не стационар."
+        ],
+        [
+          "Можно ли записаться на анализ напрямую?",
+          "Нет. Клиент просит сначала обратиться к врачу. Этот сайт — учебная демонстрация."
+        ],
+        [
+          "Есть ли цены на сайте?",
+          "Актуальные цены для прототипа не подтверждены. Цены и скидки нельзя считать действующими без подтверждения клиники."
+        ]
+      ],
+      "nav": [
+        "Главная",
+        "Услуги",
+        "О нас и команде",
+        "Иностранным пациентам",
+        "Партнёрство",
+        "Контакты и демо"
+      ],
+      "menu": "Меню",
+      "skip": "Перейти к содержимому",
+      "close": "Закрыть",
+      "trust": [
+        "Детям и взрослым",
+        "Местная и международная команда",
+        "Помощь на разных языках"
+      ],
+      "fields": [
+        "Имя",
+        "Фамилия",
+        "Дата рождения",
+        "Контактный номер",
+        "Пример консультации"
+      ],
+      "intros": [
+        "",
+        "Выберите услугу, чтобы узнать, чего ожидать и как подготовиться к визиту.",
+        "Клиника, основанная на сострадании, доказательной медицине и опыте местных и международных коллег.",
+        "Независимо от того, живёте ли вы в Бишкеке или путешествуете, узнайте о медицинской и языковой поддержке.",
+        "Поддерживаем здоровье сообществ через партнёрство, образование и выездную работу.",
+        "Узнайте о расположении клиники и попробуйте вымышленный пример заявки на приём."
+      ],
+      "notice": "УЧЕБНЫЙ ПРОТОТИП · Без реальной записи и данных пациентов",
+      "titles": [
+        "Забота о всей семье",
+        "Услуги",
+        "Наша история и команда",
+        "Помощь на разных языках",
+        "Работаем вместе",
+        "Контакты регистратуры"
+      ],
+      "values": [
+        [
+          "Приём для всей семьи",
+          "Члены одной семьи могут обратиться в клинику с разными вопросами. Семейные врачи принимают взрослых, педиатры — детей от рождения до подросткового возраста. В клинику также обращаются во время беременности."
+        ],
+        [
+          "Сначала консультация",
+          "Вы рассказываете врачу, что вас беспокоит. Опираясь на научные данные, врач решает, какие обследования помогут разобраться в вашем вопросе. Команда старается избегать лишних анализов."
+        ],
+        [
+          "Местные и зарубежные специалисты",
+          "В команде работают специалисты, получившие подготовку в Кыргызстане и за рубежом. Помимо семейной медицины и педиатрии, в клинике представлены гинекология, пульмонология, УЗИ и физиотерапия."
+        ]
+      ],
+      "artMeta": [
+        "Дети · Взрослые · Семьи",
+        "С 2023 года"
+      ],
+      "ctaText": "Посмотрите пример или свяжитесь с администратором для реального визита.",
+      "explore": "Посмотреть услуги",
+      "filters": [
+        "Все услуги",
+        "Консультации",
+        "Диагностика и поддержка"
+      ],
+      "history": [
+        [
+          "Приглашение из села",
+          "Местный медцентр или жители приглашают команду, находят помещение для приёма и сообщают о визите односельчанам."
+        ],
+        [
+          "От одного дня до нескольких",
+          "Врачи и медсёстры привозят медицинские материалы в районы, где людям сложнее попасть на приём. Они принимают пациентов на месте, иногда несколько дней подряд."
+        ],
+        [
+          "Повторный приём в Бишкеке",
+          "В октябре 2023 года открылась постоянная клиника. Теперь пациенты могут приехать на повторный приём или дополнительное обследование, а у выездной команды есть база между поездками."
+        ]
+      ],
+      "process": [
+        "Выберите тип консультации или желаемого врача.",
+        "После запуска реального сервиса отправьте заявку через подтверждённый канал клиники.",
+        "Администратор обсудит доступность и подтвердит запись."
+      ],
+      "request": "Как оставить заявку",
+      "results": "услуг показано",
+      "tagline": "Доказательная медицина. Заботливый подход.",
+      "artTitle": "Местные знания. Международный опыт.",
+      "backHome": "На главную",
+      "ctaTitle": "Спланируем ваш визит.",
+      "demoText": "Для защиты вашей приватности используются фиксированные вымышленные данные. Не используйте эту страницу для реальной помощи. Выберите пример консультации.",
+      "faqTitle": "Ответы на частые вопросы.",
+      "language": "Язык сайта",
+      "services": [
+        [
+          "Семейная медицина",
+          "Общие медицинские консультации для взрослых и семей.",
+          "consultation",
+          "",
+          "family"
+        ],
+        [
+          "Педиатрия",
+          "Помощь младенцам, детям и подросткам, включая оценку роста и развития.",
+          "consultation",
+          "",
+          "pediatrics"
+        ],
+        [
+          "Гинекология",
+          "Консультации по вопросам женского здоровья.",
+          "consultation",
+          "",
+          "gynecology"
+        ],
+        [
+          "Физическая терапия",
+          "В многопрофильной команде MercyMed есть специалист по физической терапии.",
+          "consultation",
+          "",
+          "therapy"
+        ],
+        [
+          "Диагностика",
+          "УЗИ, ЭКГ, проверка зрения и аудиометрия.",
+          "support",
+          "",
+          "diagnostics"
+        ],
+        [
+          "Профилактические осмотры",
+          "Осмотры детей, женщин и мужчин; обследования назначаются врачом.",
+          "support",
+          "",
+          "checkups"
+        ]
+      ],
+      "teamLink": "Познакомиться с командой",
+      "teamNote": "Информация о команде и фотографии взяты из презентации клиента. Перед официальным запуском клинике следует проверить актуальные должности, биографии и согласование публикации.",
+      "aboutLead": "Мы объединяем местный и международный опыт для оказания заботливой помощи на основе доказательной медицины. В центре внимания — человек и его потребности.",
+      "demoLabel": "ВЫМЫШЛЕННЫЙ ПРИМЕР · НИЧЕГО НЕ ОТПРАВЛЯЕТСЯ",
+      "demoTitle": "Попробуйте путь заявки.",
+      "heroIntro": "В MercyMed взрослые и дети могут обратиться к семейному врачу, педиатру и другим специалистам.",
+      "heroLabel": "АМБУЛАТОРНАЯ КЛИНИКА / КЫРГЫЗСТАН",
+      "heroTitle": [
+        "Амбулаторная помощь",
+        "в Бишкеке"
+      ],
+      "resetDemo": "Сбросить пример",
+      "storyLink": "Наша история",
+      "storyText": "MercyMed выросла из выездных клиник, помогавших жителям регионов Кыргызстана. Клиника в Бишкеке открылась в октябре 2023 года.",
+      "storyYear": "10+",
+      "teamIntro": "Местные и международные специалисты — здесь, в Бишкеке.",
+      "teamLabel": "ЛЮДИ, КОТОРЫЕ ЗАБОТЯТСЯ О ВАС",
+      "teamTitle": "Команда клиники",
+      "aboutLabel": "ПОДХОД MERCYMED",
+      "aboutTitle": "Как MercyMed помогает семьям",
+      "demoButton": "Посмотреть следующий шаг",
+      "demoStatus": "Не отправлено · Данные не сохранены",
+      "footerLine": "Частная амбулаторная медицинская клиника в Бишкеке. Помощь детям, взрослым и семьям.",
+      "footerNote": "Учебный проект · Задание 6 · Аскар Доктурбеков",
+      "sampleDate": "01 января 2000",
+      "sampleName": "Демо",
+      "staffRoles": [
+        "Директор / доула",
+        "Главный врач / педиатрия",
+        "Педиатрия / семейная медицина",
+        "Терапия / пульмонология",
+        "Педиатрия / интенсивная терапия",
+        "Педиатрия",
+        "Педиатрия / онкология",
+        "Физическая терапия",
+        "Гинекология",
+        "УЗИ"
+      ],
+      "storyTitle": "Забота за пределами клиники.",
+      "allServices": "Все услуги",
+      "samplePhone": "Не настоящий номер",
+      "serviceNote": "Дополнительные обследования назначаются после консультации врача. В прототипе нет прямой записи на исследования. Доступность и актуальные цены уточняются в клинике.",
+      "translation": "Тексты и переводы — черновик, ожидающий проверки клиникой.",
+      "contactIntro": "MercyMed находится в микрорайоне Тунгуч в Бишкеке, рядом с Ayu Grand. Перед поездкой уточните в регистратуре точный адрес и часы работы.",
+      "contactTitle": "Регистратура",
+      "footerSafety": "Только демонстрация. Не официальный сайт клиники.",
+      "historyTitle": "История, начавшаяся с выездной помощи.",
+      "notFoundText": "Используйте меню, чтобы узнать о MercyMed.",
+      "outreachText": "По приглашению местных сообществ команда выезжает с медицинскими материалами для консультаций в регионах. Выездная помощь остаётся важной частью миссии MercyMed.",
+      "partnersHome": [
+        [
+          "Живёте в Бишкеке или приехали в гости?",
+          "В Бишкеке можно обратиться к семейному врачу или педиатру. Сообщите в регистратуре, кому нужен приём и на каком языке удобнее общаться.",
+          "Иностранным пациентам"
+        ],
+        [
+          "Школам, работодателям и медицинским вузам",
+          "Медосмотры сотрудников, медицинское образование и партнёрство с организациями.",
+          "О партнёрстве"
+        ]
+      ],
+      "processTitle": "Предлагаемый порядок заявки",
+      "storyCaption": "лет работы выездных клиник",
+      "consultations": [
+        "Консультация взрослого",
+        "Консультация ребёнка",
+        "Подобрать подходящего врача"
+      ],
+      "contactLabels": [
+        "Район",
+        "Улица и маршрут",
+        "Часы работы",
+        "Телефон / WhatsApp регистратуры",
+        "Другие вопросы"
+      ],
+      "contactValues": [
+        "Требует подтверждения",
+        "Требует подтверждения",
+        "Требует подтверждения",
+        "Требует подтверждения",
+        "Требует подтверждения"
+      ],
+      "languagesText": "Клиент указывает консультации и заключения на кыргызском, русском, английском, китайском, немецком и французском. Язык зависит от специалиста и его доступности; не каждый язык доступен на каждом приёме.",
+      "notFoundTitle": "Страница не найдена.",
+      "outreachTitle": "Выездные клиники. Неизменная миссия.",
+      "sampleSurname": "Пациент",
+      "servicesIntro": "С общим вопросом о здоровье можно обратиться к семейному врачу. Для осмотра малыша или консультации подростка выберите педиатра. Врач подскажет, нужны ли дополнительные обследования.",
+      "servicesLabel": "ПОМОЩЬ РЯДОМ",
+      "servicesTitle": "Найдите нужную услугу",
+      "demoResultText": "В реальном процессе администратор рассмотрел бы заявку и связался с пациентом для согласования времени.",
+      "languagesTitle": "Разговор на понятном вам языке.",
+      "demoResultTitle": "Только пример — запись не создана.",
+      "partnershipNext": "Начните с разговора.",
+      "spokenLanguages": [
+        "Кыргызский",
+        "Русский",
+        "Английский",
+        "Китайский",
+        "Немецкий",
+        "Французский"
+      ],
+      "demoResultLabels": [
+        "Вымышленный пациент",
+        "Запрошенная консультация",
+        "Статус"
+      ],
+      "internationalFaq": [
+        [
+          "Является ли сайт службой экстренной помощи?",
+          "Нет. Учебный прототип не предоставляет медицинские рекомендации, экстренную помощь или подтверждение записи."
+        ],
+        [
+          "Заявка резервирует точное время?",
+          "Нет. Предлагаемый процесс предусматривает обсуждение свободного времени и подтверждение администратором."
+        ]
+      ],
+      "internationalNote": "Сайт доступен на трёх языках. Язык медицинской консультации необходимо отдельно согласовать с клиникой.",
+      "partnershipBlocks": [
+        [
+          "01 · ОРГАНИЗАЦИИ",
+          "Осмотры для школ и организаций",
+          "Школы, компании и посольства могут обратиться в MercyMed по поводу осмотров сотрудников или учащихся. Расскажите, кому нужен осмотр, и команда подскажет, какие услуги доступны."
+        ],
+        [
+          "02 · МЕДИЦИНСКОЕ ОБРАЗОВАНИЕ",
+          "Обучение врачей и студентов-медиков",
+          "В Бишкеке местные и приглашённые врачи обмениваются опытом. Больницы, медицинские вузы и руководители программ ординатуры могут обсудить с командой совместное обучение и наличие мест для практики."
+        ]
+      ],
+      "partnershipButton": "Посмотреть контакты",
+      "internationalBlocks": [
+        [
+          "Консультации вдали от дома",
+          "Узнайте об общей и педиатрической помощи. Уточните в клинике доступного врача и язык консультации."
+        ],
+        [
+          "Документы для поездок и страхования",
+          "Если страховой компании или организатору поездки нужно медицинское заключение, заранее уточните в регистратуре, какой документ и на каком языке вам нужен. Там подскажут, сможет ли клиника его подготовить."
+        ]
+      ],
+      "partnershipNextText": "В будущем обращении можно описать вашу организацию, её аудиторию и желаемое сотрудничество. Этот прототип не отправляет обращения.",
+      "servicePreparation": [
+        "Заранее запишите вопросы, которые хотите обсудить.",
+        "С педиатром можно обсудить рост и развитие ребёнка, даже если сейчас нет жалоб. При записи на осмотр назовите возраст ребёнка и расскажите, какие вопросы хотите задать.",
+        "Для тех, кто готовится к рождению ребёнка, доула клиники проводит занятия по подготовке к родам. В регистратуре можно уточнить расписание занятий или записаться на индивидуальную консультацию гинеколога.",
+        "Уточните, что взять на приём к физиотерапевту.",
+        "В клинике проводят УЗИ, ЭКГ для записи электрической активности сердца, проверку зрения и слуха (аудиометрию), а также лабораторные исследования. Уточните у врача, какое обследование вам рекомендуют и нужна ли подготовка.",
+        "На профилактический осмотр могут прийти женщины и мужчины. По итогам консультации врач может предложить ЭКГ или анализы для выявления анемии или диабета. Уточните в регистратуре, какие обследования доступны."
+      ]
+    }
+  },
+  "settings": {
+    "map": "",
+    "email": "",
+    "phone": "",
+    "heroAlt": "Lukas Meyer-Landholt, MercyMed pediatrician",
+    "whatsapp": "",
+    "heroPhoto": "assets/staff-6.png",
+    "instagram": "https://www.instagram.com/mercymed.kg/"
+  }
+}
