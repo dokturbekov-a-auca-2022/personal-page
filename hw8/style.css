@@ -1,0 +1,122 @@
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, sans-serif;
+}
+
+.container {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.container > * {
+    flex-basis: 200px;
+    flex-grow: 1;
+    min-width: 0;
+    border: 2px solid firebrick;
+}
+
+.image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Local copies of the five photos from the Lesson 9 starter links. */
+.box1 .image {
+    background-image: url("images/product-1.jpg");
+}
+
+.box2 .image {
+    background-image: url("images/product-2.jpg");
+}
+
+.box3 .image {
+    background-image: url("images/product-3.jpg");
+}
+
+.box4 .image {
+    background-image: url("images/product-4.jpg");
+}
+
+.box5 .image {
+    background-image: url("images/product-5.jpg");
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    height: 300px;
+    padding: 1rem;
+}
+
+.box1 > .info {
+    justify-content: space-around;
+}
+
+.box2 > .info {
+    justify-content: space-evenly;
+}
+
+.box3 > .info {
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.box4 > .info {
+    justify-content: space-between;
+}
+
+.box5 > .info {
+    justify-content: flex-end;
+    align-items: center;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+ul > * {
+    background: lightpink;
+}
+
+.box1 ul {
+    justify-content: flex-end;
+}
+
+.box2 ul {
+    justify-content: space-evenly;
+}
+
+.box3 ul {
+    justify-content: space-around;
+}
+
+.box3 ul > * {
+    flex-grow: 1;
+}
+
+.box4 ul {
+    justify-content: center;
+}
+
+.box5 ul {
+    justify-content: space-between;
+}
+
+button {
+    background: firebrick;
+    padding: .5rem;
+    border: none;
+    width: 100%;
+    color: white;
+}
