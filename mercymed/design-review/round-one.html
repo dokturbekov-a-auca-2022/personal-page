@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f7f6f1">
+  <link rel="icon" href="clinic/assets/img/favicon.png">
+  <title>MercyMed · Homepage design review</title>
+  <style>
+    @font-face{font-family:Golos;src:url("assets/GolosText.ttf") format("truetype");font-weight:400 900;font-display:swap}
+    *{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#272a25;font:16px/1.5 Golos,"Segoe UI",sans-serif}
+    .frame{max-width:1680px;margin:auto;padding:0 clamp(16px,4vw,70px)}header{min-height:77px;display:flex;align-items:center;gap:15px;border-bottom:1px solid #cdcec3}header img{width:48px;height:auto;mix-blend-mode:multiply}header span{font-size:14px;color:#52594d}
+    .intro{display:flex;align-items:end;justify-content:space-between;gap:20px;padding:clamp(33px,5vw,75px) 0 clamp(25px,3.4vw,52px)}h1,h2,p{margin:0}h1{font-size:clamp(40px,5.6vw,85px);line-height:1.03;letter-spacing:-.055em;font-weight:550}.intro p{margin-top:12px;color:#565c51;max-width:67ch}.switch{display:flex;border:1px solid #aeafa3;border-radius:8px;flex:none;padding:3px}.switch button{border:0;background:transparent;color:#43463e;border-radius:5px;font:550 14px Golos,sans-serif;min-height:44px;padding:8px 14px;cursor:pointer}.switch button[aria-pressed=true]{background:#30342d;color:white}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,34px);padding-bottom:42px}.concept{display:flex;flex-direction:column}.shot{background:#e2e1d9;border:1px solid #d2d2c8;border-radius:8px;display:flex;justify-content:center;align-items:center;aspect-ratio:1.22;overflow:hidden;padding:13px;transition:border-color .18s}.shot:hover{border-color:#62695c}.shot img{width:100%;height:auto;display:block;max-height:100%;object-fit:contain;box-shadow:0 8px 15px #24252215}.community .shot{background:#e3e8df}.index .shot{background:#eee3c8}.grid[data-view=mobile] .shot img{width:auto;height:100%;max-width:100%}.meta{padding:17px 0 0;display:flex;flex-direction:column;flex:1}.meta h2{font-size:clamp(22px,2vw,34px);font-weight:550;letter-spacing:-.04em}.meta p{font-size:15px;line-height:1.5;color:#52584f;max-width:43ch;margin:7px 0 9px}.open{margin-top:auto;display:inline-flex;align-self:flex-start;align-items:center;min-height:44px;color:#282b24;gap:9px;text-underline-offset:4px;font-weight:550}.open svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+    footer{display:flex;gap:20px;justify-content:space-between;align-items:center;border-top:1px solid #cdcec3;padding-block:18px;font-size:13px;color:#555c50}a:focus-visible,button:focus-visible{outline:3px solid #963c20;outline-offset:3px}::selection{background:#f7ce82}
+    @media(max-width:780px){.intro{align-items:start;flex-direction:column}.grid{grid-template-columns:1fr;gap:35px}.concept{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:18px}.shot{aspect-ratio:1.3}.meta{padding:0}.intro p{max-width:45ch}.switch button{padding-inline:16px}footer{flex-wrap:wrap}}
+    @media(max-width:520px){.concept{display:flex}.shot{aspect-ratio:1.35}.meta{padding-top:12px}.grid{gap:29px}.meta p{margin-bottom:0}header{min-height:63px}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body><div class="frame">
+  <header><img src="clinic/assets/img/mercymed-logo.png" alt="MercyMed" width="640" height="550"><span>Website design review</span></header>
+  <main>
+    <div class="intro"><div><h1>Three ways into MercyMed.</h1><p>Compare the homepages, then open a design to try it. Each uses the same clinic information and appointment demo.</p></div>
+      <div class="switch" role="group" aria-label="Preview size"><button type="button" data-mode="desktop" aria-pressed="true">Desktop</button><button type="button" data-mode="mobile" aria-pressed="false">Phone</button></div>
+    </div>
+    <div class="grid" data-view="desktop">
+      <article class="concept"><a class="shot" href="first-visit/index.html?lang=ru" aria-label="Open First Visit"><img data-image="first-visit" src="previews/first-visit-desktop.webp" alt="First Visit homepage with its photographic introduction and amber consultation panel"></a><div class="meta"><h2>First Visit</h2><p>For someone visiting for the first time. A guide to choosing a clinician, preparing for a visit, and finding the clinic.</p><a class="open" href="first-visit/index.html?lang=ru">Open First Visit <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></article>
+      <article class="concept community"><a class="shot" href="community/index.html?lang=ru" aria-label="Open Meet the Team"><img data-image="community" src="previews/community-desktop.webp" alt="Meet the Team homepage with a featured clinician portrait"></a><div class="meta"><h2>Meet the Team</h2><p>For someone choosing whom to trust. Visitors can browse real clinicians and see how their work extends beyond Bishkek.</p><a class="open" href="community/index.html?lang=ru">Open Meet the Team <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></article>
+      <article class="concept index"><a class="shot" href="care-index/index.html?lang=ru" aria-label="Open Care Index"><img data-image="care-index" src="previews/care-index-desktop.webp" alt="Care Index homepage with an interactive patient directory"></a><div class="meta"><h2>Care Index</h2><p>For someone who knows what they need. Selecting a care category reveals a relevant consultation and where to go next.</p><a class="open" href="care-index/index.html?lang=ru">Open Care Index <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></article>
+    </div>
+  </main>
+  <footer><span>Russian, Kyrgyz and English in every concept.</span><span>Local design review · December 2026</span></footer>
+</div>
+<script>
+  const grid = document.querySelector('.grid');
+  for (const button of document.querySelectorAll('[data-mode]')) {
+    button.addEventListener('click', () => {
+      const mode = button.dataset.mode;
+      grid.dataset.view = mode;
+      document.querySelectorAll('[data-mode]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      grid.querySelectorAll('[data-image]').forEach(image => image.src = 'previews/' + image.dataset.image + '-' + mode + '.webp');
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f4ec"><meta name="robots" content="noindex">
+<title>MercyMed · Interactive design review</title><link rel="icon" href="../clinic/assets/img/favicon.png">
+<style>
+@font-face{font-family:Golos;src:url("../assets/GolosText.ttf") format("truetype");font-weight:400 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#eeece3;color:#29362e;font:400 15px/1.45 Golos,system-ui,sans-serif}::selection{background:#ffd369;color:#26372d}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:14px 26px;padding:10px clamp(16px,3vw,48px);background:#faf8f1;border-bottom:1px solid #cacdc0}.brand{display:flex;align-items:center;gap:9px;flex:none}.brand img{width:39px;height:auto;mix-blend-mode:multiply}.brand h1{font-size:16px;font-weight:600;letter-spacing:-.025em;margin:0}
+button,select{font:inherit;color:inherit}.options,.devices,.actions,.intro{display:flex;align-items:center}.options{gap:6px;flex-wrap:wrap}button{cursor:pointer}.options button,.devices button{border:1px solid transparent;background:transparent;min-height:44px;font-size:14px;font-weight:530;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s}.options button{padding:7px 12px;border-radius:9px}.options button[aria-pressed=true]{border-color:#8c9685;background:#ecefe5}.options button:hover,.devices button:hover{background:#e9ebdf}
+.swatch{display:inline-block;width:15px;height:15px;background:#edaa49;border:1px solid #7c5a26;border-radius:60% 60% 3px 3px}.swatch.album{background:#d99a8e;border-color:#93594d;border-radius:2px;transform:rotate(-10deg)}.swatch.visit-path{background:#a4c7ae;border-color:#527c60;border-radius:6px 2px 6px 2px}.actions{gap:16px;margin-left:auto}.devices{border:1px solid #b3bbab;border-radius:9px;padding:2px}.devices button{padding:2px 9px;border-radius:6px;min-height:39px}.devices button[aria-pressed=true]{background:#29392f;color:white}.actions a{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-weight:540;color:#29392f;text-underline-offset:4px}
+.page{max-width:1700px;margin:auto;padding:0 clamp(12px,2.6vw,45px) 22px}.intro{justify-content:space-between;gap:20px;padding:11px 0;font-size:14px}.intro p{margin:0}.intro a{color:#35483b;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}.stage{border:1px solid #b3b9aa;background:#d7d8ce;border-radius:12px;overflow:hidden;min-height:360px;display:flex;align-items:flex-start;justify-content:center}.frame-wrap{position:relative;background:white;overflow:hidden;flex:none}.stage iframe{display:block;position:absolute;top:0;left:0;border:0;background:white;transform-origin:top left}.stage.phone{padding:10px 0 14px}.stage.phone .frame-wrap{border-radius:20px;outline:1px solid #677063;box-shadow:0 4px 14px #313b2c22}a:focus-visible,button:focus-visible,iframe:focus-visible{outline:3px solid #954227;outline-offset:3px}.noscript{padding:24px;background:white}
+@media(max-width:1050px){header{gap:5px 16px}.brand h1{display:none}.actions{gap:10px}.options button{padding-inline:8px}}
+@media(max-width:720px){header{gap:4px 10px;padding:6px 13px}.brand img{width:32px}.brand h1{display:block;font-size:15px}.actions{gap:8px}.devices button{font-size:12px;min-height:38px;padding-inline:6px}.actions a{font-size:13px}.options{order:3;width:100%;gap:5px}.options button{min-height:44px;padding-inline:8px;font-size:13px}.intro{display:block}.intro p{font-size:13px}.intro a{display:none}.page{padding-inline:6px}.stage{border-radius:7px}.stage.phone{padding-top:3px}.stage.phone .frame-wrap{border-radius:6px}.intro{padding-inline:6px}}
+@media(max-width:380px){.brand h1{display:none}.actions{margin-left:auto}.options button{padding-inline:6px;gap:5px}.swatch{height:12px;width:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header>
+  <div class="brand"><img src="../clinic/assets/img/mercymed-logo.png" alt="MercyMed"><h1>Design review</h1></div>
+  <div class="options" role="group" aria-label="Homepage design">
+    <button data-theme="doorways" aria-pressed="true"><i class="swatch" aria-hidden="true"></i>Family Doorways</button>
+    <button data-theme="album" aria-pressed="false"><i class="swatch album" aria-hidden="true"></i>Team Album</button>
+    <button data-theme="visit-path" aria-pressed="false"><i class="swatch visit-path" aria-hidden="true"></i>Visit Planner</button>
+  </div>
+  <div class="actions"><div class="devices" role="group" aria-label="Preview size"><button data-device="desktop" aria-pressed="true">Desktop</button><button data-device="phone" aria-pressed="false">Phone</button></div><a id="expand" href="doorways/index.html?lang=ru">Open full page ↗</a></div>
+</header>
+<main class="page">
+  <div class="intro"><p id="hint" aria-live="polite">Choose a doorway to see how the clinic can help.</p><a href="previews/comparison.jpg">See all three together</a></div>
+  <div class="stage" id="stage"><div class="frame-wrap" id="frame-wrap"><iframe title="Family Doorways interactive homepage" id="frame" src="doorways/index.html?lang=ru"></iframe></div></div>
+  <noscript><p class="noscript"><a href="doorways/index.html">Family Doorways</a> · <a href="album/index.html">Team Album</a> · <a href="visit-path/index.html">Visit Planner</a></p></noscript>
+</main>
+<script>
+const names={'doorways':'Family Doorways','album':'Team Album','visit-path':'Visit Planner'};
+const hints={'doorways':'Choose a doorway to see how the clinic can help.','album':'Tap a photo, pick a specialty, or swipe to meet the next clinician.','visit-path':'Choose who is visiting and why. Watch the visit plan update.'};
+const params=new URLSearchParams(location.search);
+const chosen=params.get('design');
+let concept=Object.hasOwn(names,chosen)?chosen:'doorways';
+let device=['phone','desktop'].includes(params.get('device'))?params.get('device'):(innerWidth<=720?'phone':'desktop');
+const stage=document.getElementById('stage'), wrap=document.getElementById('frame-wrap'), frame=document.getElementById('frame');
+function size(){
+ const room=Math.max(220,stage.clientWidth-2);
+ const width=device==='phone'?Math.min(390,room):Math.max(920,Math.min(room,1600));
+ const scale=Math.min(1,room/width);
+ const visibleH=Math.max(380,innerHeight-stage.getBoundingClientRect().top-18);
+ const outerH=device==='phone'?Math.min(844,visibleH):Math.min(1100,visibleH);
+ frame.style.width=width+'px';frame.style.height=Math.round(outerH/scale)+'px';frame.style.transform='scale('+scale+')';
+ wrap.style.width=Math.round(width*scale)+'px';wrap.style.height=outerH+'px';
+}
+function paint(changePage){
+ document.querySelectorAll('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===concept)));
+ document.querySelectorAll('[data-device]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.device===device)));
+ stage.classList.toggle('phone',device==='phone');const url=concept+'/index.html?lang=ru';
+ if(changePage&&frame.getAttribute('src')!==url)frame.setAttribute('src',url);
+ frame.title=names[concept]+' interactive homepage';document.getElementById('expand').href=url;document.getElementById('hint').textContent=hints[concept];
+ size();
+}
+document.querySelectorAll('[data-theme]').forEach(b=>b.addEventListener('click',()=>{concept=b.dataset.theme;paint(true)}));
+document.querySelectorAll('[data-device]').forEach(b=>b.addEventListener('click',()=>{device=b.dataset.device;paint(false)}));
+new ResizeObserver(size).observe(document.body);window.addEventListener('resize',size);paint(true);
+</script></body></html>

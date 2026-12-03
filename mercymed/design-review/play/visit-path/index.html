@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex"><meta name="theme-color" content="#f5f5e9">
+  <title>Ваш визит в MercyMed</title>
+  <link rel="icon" href="../../clinic/assets/img/favicon.png"><link rel="stylesheet" href="path.css">
+  <script defer src="words.js"></script><script defer src="path.js"></script><script defer src="../../assets/concept-links.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-t="skip">К содержанию</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="diag" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="choice" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="fold" viewBox="0 0 24 24"><path d="m2.5 5.5 6-2 7 2.5 6-2v15l-6 2-7-2.5-6 2Zm6-2v15m7-12.5v15"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
+  </svg>
+  <header class="head wrap"><a class="brand" href="index.html" aria-label="MercyMed"><img src="../../clinic/assets/img/mercymed-logo.png" width="640" height="550" alt="MercyMed"></a><nav id="navigation" aria-label="MercyMed"><a href="../../clinic/services.html" data-t="services">Услуги</a><a href="../../clinic/doctors.html" data-t="doctors">Врачи</a><a href="../../clinic/mobile-clinics.html" data-t="outNav">Выездные клиники</a><a href="../../clinic/contact.html" data-t="contacts">Контакты</a></nav><div class="tools"><select id="language" aria-label="Язык / Тил / Language"><option value="ru">RU</option><option value="ky">KY</option><option value="en">EN</option></select><a class="small-action" href="../../clinic/book.html"><span data-t="request">Запись</span><svg aria-hidden="true"><use href="#diag"/></svg></a><button id="menu-button" aria-expanded="false" aria-controls="navigation" type="button"><span class="sr" data-t="menu">Меню</span><svg aria-hidden="true"><use href="#menu"/></svg></button></div></header>
+  <main id="main" tabindex="-1">
+    <section class="cover" aria-labelledby="welcome"><div class="wrap">
+      <div class="lead"><div><h1 id="welcome"><span data-t="h1a">Ваш визит,</span> <em data-t="h1b">шаг за шагом.</em></h1></div><p data-t="lead">Впервые в MercyMed? Два простых выбора помогут найти нужную консультацию в нашей семейной клинике в Бишкеке.</p></div>
+      <div class="ticket">
+        <div class="guide">
+          <div class="progress" aria-label="Этапы" data-aria="phases"><span id="stage1"></span><i></i><span id="stage2"></span></div>
+          <h2 id="question" tabindex="-1"></h2>
+          <div id="choices"></div>
+          <button type="button" id="undo" hidden><svg aria-hidden="true"><use href="#back"/></svg><span data-t="back">Назад</span></button>
+        </div>
+        <div class="pass" id="pass">
+          <div class="pass-top"><span><svg aria-hidden="true"><use href="#fold"/></svg><span data-t="pass">Маршрут визита</span></span><span class="step-count" id="step-count" aria-hidden="true"></span></div>
+          <div class="pass-mid"><div class="pass-text"><h2 id="route-title"></h2><p id="route-detail"></p></div><img class="pass-img" id="pass-image" width="140" height="140" alt=""></div>
+          <div class="pass-bottom"><a class="pass-link" href="../../clinic/book.html" id="route-link"><span id="route-action"></span><svg aria-hidden="true"><use href="#next"/></svg></a><p data-t="safe">Учебная демонстрация. Запросы не отправляются.</p></div>
+        </div>
+      </div>
+      <div class="sr" role="status" id="announcement"></div>
+      <noscript><p><a href="../../clinic/services.html">Все услуги</a> · <a href="../../clinic/book.html">Демонстрация записи</a></p></noscript>
+    </div></section>
+    <section class="team wrap" aria-labelledby="team-title">
+      <div class="portraits" aria-hidden="true"><div><img src="../../clinic/assets/img/irina-pak.jpg" alt="" width="330" height="330" loading="lazy"></div><div><img src="../../clinic/assets/img/simbat-sadyrbaeva.jpg" alt="" width="330" height="330" loading="lazy"></div></div>
+      <div class="team-copy"><h2 id="team-title" data-t="team">Знакомые лица ещё до встречи</h2><p data-t="staff">Ирина Пак занимается семейной медициной и педиатрией, а Симбат Садырбаева — гинекологией. Посмотрите профили врачей, прежде чем планировать визит.</p><a class="text-link" href="../../clinic/doctors.html"><span data-t="meet">Познакомиться с командой</span><svg aria-hidden="true"><use href="#next"/></svg></a></div>
+    </section>
+    <section class="before"><div class="wrap prep"><div><h2 data-t="prep">Перед выходом</h2><p data-t="prepText">Что удобно уточнить заранее.</p></div><div class="faq">
+      <details open><summary data-t="f1">Кто подтвердит время?</summary><p data-t="a1">Время реального визита подтверждает регистратура. Онлайн-демонстрация лишь показывает, как выглядит запрос.</p></details>
+      <details><summary data-t="f2">На каком языке пройдёт приём?</summary><p data-t="a2">Язык консультации зависит от врача. Уточните в регистратуре нужный язык приёма и документов.</p></details>
+      <details><summary data-t="f3">Как добраться?</summary><p><span data-t="a3">Клиника находится в микрорайоне Тунгуч в Бишкеке, рядом с «Аю Гранд».</span> <a href="../../clinic/contact.html" data-t="contacts">Контакты</a></p></details>
+    </div></div></section>
+    <section class="wrap field"><figure><img src="../../clinic/assets/img/mobile-clinic.jpg" alt="" width="1068" height="1093" loading="lazy"></figure><div><h2 data-t="field">Когда клиника сама в пути</h2><p data-t="outreach">Ещё до открытия клиники в Бишкеке команда MercyMed выезжала в регионы Кыргызстана, чтобы проводить консультации.</p><a class="text-link" href="../../clinic/mobile-clinics.html"><span data-t="outMore">О выездных клиниках</span><svg aria-hidden="true"><use href="#next"/></svg></a></div></section>
+  </main>
+  <footer><div class="wrap foot"><a class="brand" href="index.html" aria-label="MercyMed"><img src="../../clinic/assets/img/mercymed-logo.png" width="640" height="550" alt="MercyMed"></a><div><a href="../../clinic/about.html" data-t="about">О клинике и партнёрстве</a><a href="../../clinic/contact.html" data-t="contacts">Контакты</a><a href="https://www.instagram.com/mercymed.kg/">Instagram</a></div><small data-t="notice">Учебный прототип. Медицинские переводы ждут проверки клиникой.</small></div></footer>
+</body></html>

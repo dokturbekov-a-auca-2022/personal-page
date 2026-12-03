@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services — MercyMed</title>
+  <meta name="description" content="MercyMed is an international family clinic in Bishkek: family medicine, pediatrics, women’s health, tests on site and mobile clinics in the regions.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fff6e8">
+  <meta property="og:title" content="Services — MercyMed">
+  <meta property="og:image" content="assets/img/mercymed-logo.png">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="../fonts/faces.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/family.css">
+</head>
+<body data-page="services" data-title="title.services">
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="svc-hero" aria-labelledby="page-t">
+      <div class="wrap svc-hero-grid">
+        <div class="svc-hero-copy" data-enter>
+          <h1 id="page-t" data-i18n="svc.title"></h1>
+          <p data-i18n="svc.sub"></p>
+          <div class="svc-search">
+            <span data-icon="search"></span>
+            <label class="visually-hidden" for="svc-q" data-i18n="sf.searchLabel"></label>
+            <input id="svc-q" type="search" autocomplete="off" data-i18n-attr="placeholder:sf.search">
+          </div>
+          <div class="chips" data-svc-filters role="group" data-i18n-attr="aria-label:sf.filter"></div>
+        </div>
+        <aside class="start-card" aria-labelledby="start-t">
+          <div class="avatars">
+            <img src="assets/img/irina-pak.jpg" alt="" width="56" height="56">
+            <img src="assets/img/nasyikat-dononbaeva.jpg" alt="" width="56" height="56">
+            <img src="assets/img/jonathan-williams.jpg" alt="" width="56" height="56">
+          </div>
+          <h2 id="start-t" data-i18n="svc.cta.title"></h2>
+          <p data-i18n="svc.cta.sub"></p>
+          <div class="btns">
+            <a class="btn btn--dark" href="book.html?service=family"><span data-i18n="sf.startBtn"></span><span data-icon="arrow"></span></a>
+            <a class="btn btn--light" href="https://wa.me/996770231813" rel="noopener" target="_blank"><span data-i18n="cta.whatsapp"></span><span data-icon="arrow"></span></a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--white svc-list" aria-labelledby="page-t">
+      <div class="wrap svc-layout">
+        <nav class="svc-nav" data-svc-nav data-i18n-attr="aria-label:sf.jump"></nav>
+        <div>
+          <p class="svc-count" data-svc-count aria-live="polite"></p>
+          <div data-services></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="how-t">
+      <div class="wrap">
+        <div class="section-head"><div><h2 id="how-t" data-i18n="sf.how.title"></h2><p data-i18n="sf.how.sub"></p></div></div>
+        <ol class="how-steps">
+          <li><span class="how-num">1</span><span class="opt-icon" data-icon="stethoscope"></span><h3 data-i18n="sf.how.1"></h3><p data-i18n="sf.how.1d"></p></li>
+          <li><span class="how-num">2</span><span class="opt-icon" data-icon="flask"></span><h3 data-i18n="sf.how.2"></h3><p data-i18n="sf.how.2d"></p></li>
+          <li><span class="how-num">3</span><span class="opt-icon" data-icon="message"></span><h3 data-i18n="sf.how.3"></h3><p data-i18n="sf.how.3d"></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cta-t">
+      <div class="wrap">
+        <div class="cta-banner">
+          <div class="logo-badge"><img src="assets/img/mercymed-logo.png" alt="MercyMed" width="150" height="129"></div>
+          <div>
+            <h2 id="cta-t" data-i18n="cta.title"></h2>
+            <p data-i18n="cta.sub"></p>
+            <div class="btns">
+              <a class="btn btn--dark" href="book.html"><span data-i18n="cta.request"></span><span data-icon="arrow"></span></a>
+              <a class="btn btn--light" href="https://wa.me/996770231813" rel="noopener" target="_blank"><span data-i18n="cta.whatsapp"></span><span data-icon="arrow"></span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/family-copy.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

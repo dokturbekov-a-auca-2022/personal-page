@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fbf9f4">
+  <title>Первый визит в MercyMed</title>
+  <link rel="icon" href="../clinic/assets/img/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="language.js"></script>
+  <script defer src="../assets/concept-links.js"></script>
+</head>
+<body>
+  <svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M5.5 18.5 18 6M7 6h11v11"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><ellipse cx="12" cy="12" rx="3.5" ry="8.6"/><path d="M4 9h16M4 15h16"/></symbol>
+    <symbol id="ear" viewBox="0 0 24 24"><path d="M6 10a6 6 0 1 1 12 0c0 4-4 4.5-5.2 7.6-.7 1.9-1.7 3.1-3.7 3.1-1.8 0-3.1-1.2-3.1-3.1M9 10a3 3 0 1 1 6 0c0 1.5-.9 2.1-2 3"/></symbol>
+    <symbol id="icon-care" viewBox="0 0 24 24"><path d="M5 4v5a5 5 0 0 0 10 0V4h-2M5 4h2m3 10v2a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="11.5" r="2.3"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  </svg>
+  <a class="skip" href="#content" data-t="skip">К содержанию</a>
+  <header class="shell site-head">
+    <a class="brand" href="index.html" aria-label="MercyMed"><img src="../clinic/assets/img/mercymed-logo.png" width="640" height="550" alt="MercyMed"></a>
+    <nav class="desktop-nav" aria-label="MercyMed">
+      <a href="../clinic/services.html" data-t="services">Услуги</a><a href="../clinic/doctors.html" data-t="doctors">Врачи</a><a href="../clinic/about.html" data-t="about">О клинике</a><a href="../clinic/contact.html" data-t="contacts">Контакты</a>
+    </nav>
+    <div class="utilities">
+      <label class="language"><svg aria-hidden="true"><use href="#globe"/></svg><select aria-label="Язык / Тил / Language" id="lang"><option value="ru" lang="ru">RU</option><option value="ky" lang="ky">KY</option><option value="en" lang="en">EN</option></select><svg class="down" aria-hidden="true"><use href="#chev"/></svg></label>
+      <a class="btn head-cta" href="../clinic/book.html"><span class="wide-label" data-t="request">Запросить приём</span><span class="small-label" data-t="shortRequest">Запись</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button id="mobile-toggle" class="menu-button" type="button" aria-controls="mobile-nav" aria-expanded="false"><span data-t="menu">Меню</span><svg aria-hidden="true"><use href="#menu"/></svg></button>
+    </div>
+    <nav id="mobile-nav" hidden aria-label="MercyMed">
+      <a href="../clinic/services.html" data-t="services">Услуги</a><a href="../clinic/doctors.html" data-t="doctors">Врачи</a><a href="../clinic/about.html" data-t="about">О клинике</a><a href="../clinic/contact.html" data-t="contacts">Контакты</a><a href="../clinic/book.html" data-t="request">Запросить приём</a>
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">
+    <section class="intro shell" aria-labelledby="welcome">
+      <div class="masthead">
+        <h1 id="welcome"><span data-t="titleA">Первый визит</span><br><span class="accent" data-t="titleB">в MercyMed.</span></h1>
+        <div class="welcome-copy"><p data-t="intro">Семейная клиника в Бишкеке для взрослых и детей. Познакомьтесь с врачами и узнайте, как подготовиться к приёму.</p><a class="quiet-link" href="#prepare"><span data-t="plan">Как проходит первый визит</span><svg class="down-arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </div>
+      <div class="picture-rail">
+        <figure class="hero-photo"><img src="../clinic/assets/img/audiometry.jpg" width="681" height="293" data-alt="hearingAlt" alt="Ребёнок в наушниках проходит проверку слуха." fetchpriority="high"><figcaption><svg aria-hidden="true"><use href="#ear"/></svg><span data-t="photoCaption">Проверка слуха · из презентации клиники</span></figcaption></figure>
+        <aside class="starter"><svg class="hand-icon" aria-hidden="true"><use href="#icon-care"/></svg><div><h2 data-t="startTitle">С какого врача начать?</h2><p data-t="startBody">Семейный врач поможет разобраться с вашим вопросом и предложит следующий шаг.</p></div><a class="btn dark-btn" href="../clinic/book.html?service=family"><span data-t="demo">Посмотреть демо записи</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></aside>
+      </div>
+    </section>
+    <section class="shell choices" id="care" aria-labelledby="care-heading">
+      <div class="side-heading"><h2 id="care-heading" data-t="directions">Направления помощи</h2><a class="quiet-link" href="../clinic/services.html"><span data-t="allServices">Все услуги</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <div class="service-list">
+        <details open><summary><span data-t="adults">Для взрослых</span><svg aria-hidden="true"><use href="#plus"/></svg></summary><div><p data-t="adultBody">Семейная медицина, профилактические осмотры и вопросы женского здоровья. Если нужны анализы или УЗИ, сначала обсудите их с врачом.</p><a href="../clinic/book.html?service=family" data-t="adultLink">Демо консультации для взрослых</a></div></details>
+        <details><summary><span data-t="kids">Для детей</span><svg aria-hidden="true"><use href="#plus"/></svg></summary><div><p data-t="kidBody">Педиатры консультируют семьи по вопросам здоровья ребёнка. В клинике также проводят профилактические осмотры и проверку зрения и слуха.</p><a href="../clinic/book.html?service=pediatrics" data-t="kidLink">Демо приёма у педиатра</a></div></details>
+        <details><summary><span data-t="rehab">Восстановление и движение</span><svg aria-hidden="true"><use href="#plus"/></svg></summary><div><p data-t="rehabBody">В MercyMed есть физическая терапия. В разделе услуг можно познакомиться с направлением и найти специалиста.</p><a href="../clinic/book.html?service=physio" data-t="rehabLink">Демо записи на физическую терапию</a></div></details>
+      </div>
+    </section>
+    <section class="staff-section"><div class="shell">
+      <div class="section-line"><h2 data-t="people">С кем вы встретитесь</h2><a class="quiet-link" href="../clinic/doctors.html"><span data-t="allTeam">Вся команда</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <div class="staff-grid">
+        <article><img src="../clinic/assets/img/irina-pak.jpg" width="330" height="330" loading="lazy" alt="" class="portrait"><div><h3 data-t="irina">Ирина Пак</h3><p data-t="family">Семейная медицина и педиатрия</p></div></article>
+        <article><img src="../clinic/assets/img/simbat-sadyrbaeva.jpg" width="330" height="330" loading="lazy" alt="" class="portrait"><div><h3 data-t="simbat">Симбат Садырбаева</h3><p data-t="gyn">Гинекология</p></div></article>
+        <article><img src="../clinic/assets/img/madison-smith.jpg" width="330" height="330" loading="lazy" alt="" class="portrait"><div><h3 data-t="madison">Мэдисон Смит</h3><p data-t="therapy">Физическая терапия</p></div></article>
+      </div>
+    </div></section>
+    <section class="shell prepare" id="prepare" aria-labelledby="prepare-heading">
+      <div><h2 id="prepare-heading" data-t="visit">Перед визитом</h2><p class="prepare-lead" data-t="visitBody">Три вопроса, которые удобно уточнить заранее.</p></div>
+      <div class="faq">
+        <details open><summary><span data-t="f1">Кто подтвердит приём?</span><svg aria-hidden="true"><use href="#chev"/></svg></summary><p data-t="a1">Время реального приёма подтверждает регистратура. На этом сайте можно пройти демонстрацию запроса с вымышленными данными.</p></details>
+        <details><summary><span data-t="f2">На каком языке пройдёт консультация?</span><svg aria-hidden="true"><use href="#chev"/></svg></summary><p data-t="a2">Это зависит от врача. Сообщите регистратуре, на каком языке вам удобно общаться и на каком нужны документы.</p></details>
+        <details><summary><span data-t="f3">Где находится клиника?</span><svg aria-hidden="true"><use href="#chev"/></svg></summary><p><span data-t="a3">В микрорайоне Тунгуч в Бишкеке, рядом с «Аю Гранд».</span> <a href="../clinic/contact.html" data-t="contacts">Контакты</a></p></details>
+      </div>
+    </section>
+    <aside class="outreach shell"><div class="outreach-inner"><img src="../clinic/assets/img/mobile-clinic.jpg" width="170" height="130" alt="" loading="lazy"><div><h2 data-t="reach">Мобильные клиники</h2><p data-t="reachBody">Ещё до открытия клиники в Бишкеке команда выезжала на консультации в регионы Кыргызстана.</p></div><a class="circle-link" href="../clinic/mobile-clinics.html" aria-label="Мобильные клиники" data-label="reach"><svg aria-hidden="true"><use href="#arrow"/></svg></a></div></aside>
+  </main>
+  <footer><div class="shell foot"><a class="brand" href="index.html" aria-label="MercyMed"><img src="../clinic/assets/img/mercymed-logo.png" width="640" height="550" alt="MercyMed"></a><div class="foot-links"><a href="../clinic/contact.html" data-t="contacts">Контакты</a><a href="../clinic/about.html" data-t="partners">Сотрудничество</a><a href="https://www.instagram.com/mercymed.kg/">Instagram</a></div><p data-t="note">Учебный прототип. Медицинские переводы ожидают проверки клиникой.</p></div></footer>
+</body>
+</html>

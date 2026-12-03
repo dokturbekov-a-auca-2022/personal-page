@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home page versions — MercyMed</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fff6e8">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Rubik:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <style>
+    .vx-top { background: var(--cream); padding-block: 36px 44px; }
+    .vx-top .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; align-items: center; }
+    .vx-top img { height: 96px; width: auto; }
+    .vx-top p { color: var(--muted); font-size: 18px; max-width: 760px; margin-top: 10px; }
+    .vx-top p a { color: var(--link); font-weight: 600; }
+    .vx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-block: 40px 72px; }
+    .vx-card { display: grid; grid-template-rows: auto 1fr; background: var(--surface); border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; color: inherit; text-decoration: none; transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+    .vx-card:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--line-strong), var(--shadow); }
+    .vx-card:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    .vx-shot { position: relative; aspect-ratio: 1440 / 900; overflow: hidden; background: var(--page); border-bottom: 1px solid var(--line); }
+    .vx-shot iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
+    .vx-body { display: grid; gap: 8px; align-content: start; padding: 20px 22px 24px; }
+    .vx-num { justify-self: start; padding: 4px 12px; border-radius: 999px; background: var(--orange); font: 600 13px/1.4 var(--font-body); }
+    .vx-card--base .vx-num { background: var(--ink); color: #fff; }
+    .vx-body h2 { font-size: 22px; }
+    .vx-body p { color: var(--muted); font-size: 15.5px; }
+    .vx-body p b { color: var(--ink); font-weight: 600; }
+    @media (max-width: 1100px) { .vx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .vx-grid { grid-template-columns: minmax(0, 1fr); } .vx-top .wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; } .vx-top img { height: 72px; } }
+  </style>
+</head>
+<body>
+  <header class="vx-top">
+    <div class="wrap">
+      <img src="assets/img/mercymed-logo.png" alt="MercyMed" width="112" height="96">
+      <div>
+        <h1>Home page: 10 versions</h1>
+        <p>Each version keeps the warm family design (cream, orange, round photos, the sun and the dashed ring) but has its own first screen and reworks one or two sections. Open one, then use the ← and → pill at the bottom left to flip through them. All versions work in English, Russian and Kyrgyz, and the booking stays a demo: nothing is sent. Compare with the <a href="index.html">current Home page</a>.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap vx-grid">
+    <a class="vx-card vx-card--base" href="index.html">
+      <div class="vx-shot"><iframe src="index.html" title="Current Home page preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="vx-body"><span class="vx-num">Current</span><h2>Home as it is now</h2><p>The base all ten versions start from.</p></div>
+    </a>
+    <a class="vx-card" href="home-v01.html">
+      <div class="vx-shot"><iframe src="home-v01.html" title="Version 1 preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="vx-body"><span class="vx-num">V1</span><h2>Centred welcome</h2><p><b>Changed:</b> a centred headline with both buttons and a row of seven doctor faces inside the dashed ring; a big-number strip (5.0 on 2GIS, 10 specialists, 6 languages, 10+ years of mobile clinics); reviews moved up.</p><p><b>Why:</b> proof and people first, before any form.</p></div>
+    </a>
+    <a class="vx-card" href="home-v02.html">
+      <div class="vx-shot"><iframe src="home-v02.html" title="Version 2 preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="vx-body"><span class="vx-num">V2</span><h2>Orange brand hero</h2><p><b>Changed:</b> the hero becomes an orange panel with the logo in a white badge, the quick form and the colour stripe; a mission and vision band follows; age groups become a dotted timeline.</p><p><b>Why:</b> the strongest version for being remembered.</p></div>
+    </a>
+    <a class="vx-card" href="home-v03.html">
+      <div class="vx-shot"><iframe src="home-v03.html" title="Version 3 preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="vx-body"><span class="vx-num">V3</span><h2>Photo hero</h2><p><b>Changed:</b> real photos with doctor name tags replace the quick card; booking comes straight after the hero; mobile clinics become a full-width photo with a card on it.</p><p><b>Why:</b> a warmer, more human first screen.</p></div>
+    </a>
+    <a class="vx-card" href="home-v04.html">
+      <div class="vx-shot"><iframe src="home-v04.html" title="Version 4 preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="vx-body"><span class="vx-num">V4</span><h2>Booking in three steps</h2><p><b>Changed:</b> the hero explains the three steps (choose, reception confirms, come in) next to the quick form; booking moves up; a slim booking bar stays at the bottom after the hero.</p><p><b>Why:</b> booking is always one tap away.</p></div>
+    </a>
+    <a class="vx-card" href="home-v05.html">
+      <div class="vx-shot"><iframe src="home-v05.html" title="Version 5 preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="vx-body"><span class="vx-num">V5</span><h2>Services as photo tiles</h2><p><b>Changed:</b> six photo tiles in the hero (children, family, women, tests, check-ups, home visits) each open the booking with that service; booking comes next; the long services panel goes.</p><p><b>Why:</b> answers "what do you treat?" in the first screen.</p></div>
+    </a>
+    <a class="vx-card" href="home-v06.html">
+      <div class="vx-shot"><iframe src="home-v06.html" title="Version 6 preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="vx-body"><span class="vx-num">V6</span><h2>Wall of doctors</h2><p><b>Changed:</b> nine round doctor portraits in the hero; tap a face and the booking opens with that doctor; the doctors become a sideways strip with arrows, higher up the page.</p><p><b>Why:</b> people choose a doctor, not a clinic.</p></div>
+    </a>
+    <a class="vx-card" href="home-v07.html">
+      <div class="vx-shot"><iframe src="home-v07.html" title="Version 7 preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="vx-body"><span class="vx-num">V7</span><h2>Compact</h2><p><b>Changed:</b> age groups as chips in the hero, lower service panels, a row of small doctor faces, a slim dark mobile-clinic banner and review themes in the closing banner; tighter spacing throughout.</p><p><b>Why:</b> less empty space, much less scrolling.</p></div>
+    </a>
+    <a class="vx-card" href="home-v08.html">
+      <div class="vx-shot"><iframe src="home-v08.html" title="Version 8 preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="vx-body"><span class="vx-num">V8</span><h2>Why families choose us</h2><p><b>Changed:</b> a four-point "why" checklist in the hero; a dark story band "from the road to a clinic in Bishkek" with three facts and the mobile-clinic photo.</p><p><b>Why:</b> gives a reason to choose MercyMed, and tells its story.</p></div>
+    </a>
+    <a class="vx-card" href="home-v09.html">
+      <div class="vx-shot"><iframe src="home-v09.html" title="Version 9 preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="vx-body"><span class="vx-num">V9</span><h2>Plan your visit</h2><p><b>Changed:</b> the quick card becomes a visit card with a live "Open now / Closed" status for Bishkek time, address, hours, parking, map and phone; a two-column FAQ before the reviews.</p><p><b>Why:</b> practical answers on the first screen.</p></div>
+    </a>
+    <a class="vx-card" href="home-v10.html">
+      <div class="vx-shot"><iframe src="home-v10.html" title="Version 10 preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="vx-body"><span class="vx-num">V10</span><h2>Your language first</h2><p><b>Changed:</b> three greeting bubbles in the hero (Саламатсызбы! / Здравствуйте! / Hello!) switch the whole site's language; a "Care in your language" band with the six consultation languages.</p><p><b>Why:</b> languages are a real strength of the clinic.</p></div>
+    </a>
+  </main>
+
+  <script>
+    (function () {
+      const fit = () => document.querySelectorAll('.vx-shot').forEach(s => { const f = s.querySelector('iframe'); if (f) f.style.transform = 'scale(' + s.clientWidth / 1440 + ')'; });
+      fit(); window.addEventListener('resize', fit);
+    })();
+  </script>
+</body>
+</html>

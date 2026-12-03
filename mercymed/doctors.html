@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctors — MercyMed</title>
+  <meta name="description" content="MercyMed is an international family clinic in Bishkek: family medicine, pediatrics, women’s health, tests on site and mobile clinics in the regions.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fff6e8">
+  <meta property="og:title" content="Doctors — MercyMed">
+  <meta property="og:image" content="assets/img/mercymed-logo.png">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Rubik:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="doctors" data-title="title.doctors">
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="doc-hero" aria-labelledby="page-t">
+      <div class="wrap doc-hero-grid">
+        <div class="doc-hero-copy" data-enter>
+          <h1 id="page-t" data-i18n-html="dp.h1"></h1>
+          <p data-i18n="dp.sub"></p>
+          <ul class="doc-stats">
+            <li><span data-icon="users"></span><span data-i18n="dp.stat1"></span></li>
+            <li><span data-icon="globe"></span><span data-i18n="dp.stat2"></span></li>
+            <li><span data-icon="message"></span><span data-i18n="dp.stat3"></span></li>
+          </ul>
+          <div class="svc-search">
+            <span data-icon="search"></span>
+            <label class="visually-hidden" for="doc-q" data-i18n="dp.searchLabel"></label>
+            <input id="doc-q" type="search" autocomplete="off" data-i18n-attr="placeholder:dp.search">
+          </div>
+        </div>
+        <div class="doc-wall" aria-hidden="true">
+          <img src="assets/img/irina-pak.jpg" alt="" width="200" height="250">
+          <img src="assets/img/jonathan-williams.jpg" alt="" width="200" height="250">
+          <img src="assets/img/simbat-sadyrbaeva.jpg" alt="" width="200" height="250">
+          <img src="assets/img/lukas-meyer-landholt.jpg" alt="" width="200" height="250">
+          <img src="assets/img/nancy-yau.jpg" alt="" width="200" height="250">
+          <img src="assets/img/nasyikat-dononbaeva.jpg" alt="" width="200" height="250">
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white doc-list" aria-labelledby="docs-list-t">
+      <div class="wrap">
+        <h2 id="docs-list-t" class="visually-hidden" data-i18n-html="docs.title"></h2>
+        <div class="doc-toolbar">
+          <div class="chips" data-doc-filters role="group" data-i18n-attr="aria-label:filter.label"></div>
+          <p class="svc-count" data-doc-count aria-live="polite"></p>
+        </div>
+        <div class="doc-grid" data-doctors-page></div>
+        <p class="note" style="margin-top: 32px">
+          <span data-icon="info"></span><span data-i18n="dp.note"></span>
+        </p>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

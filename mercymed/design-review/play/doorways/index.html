@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex"><meta name="theme-color" content="#fff8eb">
+  <title>MercyMed — семейная клиника в Бишкеке</title>
+  <link rel="icon" href="../../clinic/assets/img/favicon.png">
+  <link rel="stylesheet" href="doorways.css">
+  <script defer src="doorways.js"></script><script defer src="../../assets/concept-links.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="dw-arr" viewBox="0 0 24 24"><path d="M3.5 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="dw-diag" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+    <symbol id="dw-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="dw-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="dw-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="dw-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+  <a class="skip" href="#main" data-t="skip">К содержанию</a>
+  <header class="top frame">
+    <a class="identity" href="index.html" data-home><img src="../../clinic/assets/img/mercymed-logo.png" width="640" height="550" alt="MercyMed"></a>
+    <nav id="nav-main" data-aria="nav"><a href="../../clinic/services.html" data-t="services">Услуги</a><a href="../../clinic/doctors.html" data-t="doctors">Врачи</a><a href="../../clinic/about.html" data-t="about">О клинике</a><a href="../../clinic/contact.html" data-t="contact">Контакты</a></nav>
+    <div class="tools"><label><span class="sr" data-t="language">Язык сайта</span><select id="lang"><option lang="ru" value="ru">RU</option><option lang="ky" value="ky">KY</option><option lang="en" value="en">EN</option></select></label>
+      <a class="button header-book" href="../../clinic/book.html"><span data-t="request">Запись</span><svg aria-hidden="true"><use href="#dw-arr"/></svg></a>
+      <button type="button" id="menu" aria-controls="nav-main" aria-expanded="false" data-aria="menu"><svg aria-hidden="true"><use href="#dw-menu"/></svg></button></div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hello frame" aria-labelledby="hello-title">
+      <div class="welcome"><h1 id="hello-title" data-t="heading">С чего начнём?</h1><p data-t="intro">MercyMed — семейная клиника в Бишкеке. Выберите, кому нужна помощь и что привело вас к нам.</p>
+        <a class="text-link" href="../../clinic/services.html"><span data-t="all">Все услуги клиники</span><svg aria-hidden="true"><use href="#dw-arr"/></svg></a>
+      </div>
+      <div class="building" role="tablist" data-aria="paths">
+        <button id="tab-child" type="button" class="door child" role="tab" aria-selected="true" aria-controls="destination" data-need="child">
+          <span class="leaf"><span class="window"><img src="../../clinic/assets/img/audiometry.jpg" width="681" height="293" alt="" fetchpriority="high"></span>
+            <span class="sign"><span data-t="child">Для детей</span><span class="knob"><svg aria-hidden="true"><use href="#dw-check"/></svg></span></span></span>
+        </button>
+        <button id="tab-adult" type="button" class="door adult" role="tab" aria-selected="false" aria-controls="destination" tabindex="-1" data-need="adult">
+          <span class="leaf"><span class="window"><img src="../../clinic/assets/img/nasyikat-dononbaeva.jpg" width="336" height="336" alt="" fetchpriority="high"></span>
+            <span class="sign"><span data-t="adult">Взрослым</span><span class="knob"><svg aria-hidden="true"><use href="#dw-plus"/></svg></span></span></span>
+        </button>
+        <button id="tab-tests" type="button" class="door tests" role="tab" aria-selected="false" aria-controls="destination" tabindex="-1" data-need="tests">
+          <span class="leaf"><span class="window"><img src="../../clinic/assets/img/laboratory.jpg" width="678" height="452" alt="" fetchpriority="high"></span>
+            <span class="sign"><span data-t="tests">Анализы</span><span class="knob"><svg aria-hidden="true"><use href="#dw-plus"/></svg></span></span></span>
+        </button>
+      </div>
+    </section>
+    <div class="frame">
+      <section class="destination" id="destination" role="tabpanel" aria-labelledby="tab-child" tabindex="0">
+        <div class="destination-copy"><h2 id="path-title">На приём к педиатру</h2><p id="path-desc">Можно обсудить здоровье ребёнка, его рост и профилактические осмотры.</p></div>
+        <a id="path-link" class="button black" href="../../clinic/book.html?service=pediatrics"><span id="path-action">Демо записи к педиатру</span><svg aria-hidden="true"><use href="#dw-arr"/></svg></a>
+      </section>
+      <p class="sr" id="announce" aria-live="polite" aria-atomic="true"></p>
+    </div>
+    <section class="staff frame" aria-labelledby="team-title">
+      <div class="section-copy"><h2 id="team-title" data-t="teamTitle">Давайте знакомиться</h2><p data-t="teamText">В MercyMed работают врачи из Кыргызстана и других стран. Вот несколько специалистов, с которыми вы можете встретиться.</p><a class="text-link" href="../../clinic/doctors.html"><span data-t="teamLink">Вся команда</span><svg aria-hidden="true"><use href="#dw-arr"/></svg></a></div>
+      <div class="people">
+        <figure><div class="portrait cream"><img src="../../clinic/assets/img/irina-pak.jpg" width="340" height="340" loading="lazy" alt=""></div><figcaption><h3 data-t="irina">Ирина Пак</h3><p data-t="family">Семейная медицина и педиатрия</p></figcaption></figure>
+        <figure><div class="portrait terra"><img src="../../clinic/assets/img/simbat-sadyrbaeva.jpg" width="340" height="340" loading="lazy" alt=""></div><figcaption><h3 data-t="simbat">Симбат Садырбаева</h3><p data-t="gyn">Гинекология</p></figcaption></figure>
+      </div>
+    </section>
+    <section class="visit-wrap">
+      <div class="visit frame"><div class="section-copy"><h2 data-t="visit">До первого визита</h2><a class="text-link" href="../../clinic/contact.html"><span data-t="contact">Контакты</span><svg aria-hidden="true"><use href="#dw-arr"/></svg></a></div>
+        <div class="questions">
+          <details open><summary><span data-t="q1">Как подтвердить приём?</span><svg aria-hidden="true"><use href="#dw-plus"/></svg></summary><p data-t="a1">Для настоящего визита дату и время подтверждает регистратура. На сайте можно попробовать демо с вымышленными данными.</p></details>
+          <details><summary><span data-t="q2">Можно выбрать язык консультации?</span><svg aria-hidden="true"><use href="#dw-plus"/></svg></summary><p data-t="a2">Скажите регистратуре, на каком языке вам удобно общаться и получать документы. Доступные языки зависят от врача.</p></details>
+          <details><summary><span data-t="q3">Где вы находитесь?</span><svg aria-hidden="true"><use href="#dw-plus"/></svg></summary><p data-t="a3">В Бишкеке, в микрорайоне Тунгуч, рядом с «Аю Гранд».</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="field frame"><img src="../../clinic/assets/img/mobile-clinic.jpg" width="1068" height="1093" loading="lazy" data-alt="outAlt" alt="Жители собрались у мобильной клиники.">
+      <div><h2 data-t="outreach">Когда врач приезжает к вам</h2><p data-t="out">Ещё до открытия клиники в Бишкеке наша команда проводила консультации в регионах Кыргызстана. Выездные клиники продолжают эту работу.</p><a class="text-link" href="../../clinic/mobile-clinics.html"><span data-t="outlink">О мобильных клиниках</span><svg aria-hidden="true"><use href="#dw-arr"/></svg></a></div>
+    </section>
+  </main>
+  <footer><div class="frame foot">
+    <a class="identity" href="index.html" data-home><img src="../../clinic/assets/img/mercymed-logo.png" alt="MercyMed" width="640" height="550"></a>
+    <div class="foot-links"><a href="../../clinic/contact.html" data-t="contact">Контакты</a><a href="../../clinic/about.html#companies" data-t="partners">Партнёрам</a><a href="https://www.instagram.com/mercymed.kg/">Instagram</a></div>
+    <p data-t="note">Учебный прототип. Медицинские переводы ожидают проверки клиникой.</p>
+  </div></footer>
+</body></html>

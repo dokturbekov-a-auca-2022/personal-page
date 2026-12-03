@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fff7ea">
+  <title>MercyMed · Family comparison</title>
+  <link rel="icon" href="../clinic/assets/img/favicon.png">
+  <style>
+    @font-face{font-family:Golos;src:url("../assets/GolosText.ttf") format("truetype");font-weight:400 900;font-display:swap}
+    *{box-sizing:border-box}
+    body{margin:0;background:#ebe7de;color:#282824;font:500 14px/1.4 Golos,"Segoe UI",sans-serif}
+    .review{display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;min-height:380px}
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding:7px clamp(12px,2.4vw,40px);background:#fff8ed;border-bottom:1px solid #d7cbbd}
+    .id,.group,.actions,.full{display:flex;align-items:center}
+    .id{gap:10px;flex:none}.id img{width:37px;height:auto;mix-blend-mode:multiply}.id h1{font-size:15px;font-weight:650;margin:0}
+    .group{padding:3px;background:#f2eadf;border-radius:30px;gap:1px}
+    button,.full{color:inherit;font:inherit;min-height:44px}
+    button{border:0;border-radius:25px;background:transparent;padding:7px 14px;cursor:pointer}
+    button[aria-pressed="true"]{background:#322f2b;color:white}.versions button[aria-pressed="true"]{background:#f8a229;color:#2e261b}
+    button:hover:not([aria-pressed="true"]){background:#e5dbcf}
+    .actions{gap:14px;margin-left:auto}.full{gap:5px;text-underline-offset:4px;white-space:nowrap}.full svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.7;fill:none}
+    :focus-visible{outline:3px solid #91490e;outline-offset:2px}
+    .stage{min-height:0;min-width:0;display:grid;justify-items:center;align-items:start;padding:8px}
+    .canvas{max-width:100%;overflow:hidden;position:relative;background:#fff7e9;outline:1px solid #c9c2b8;border-radius:5px}
+    .stage[data-device="phone"] .canvas{border-radius:17px;box-shadow:0 7px 18px #5b453119}
+    iframe{display:block;border:0;position:absolute;left:0;top:0;transform-origin:0 0;background:#fff7e9}
+    @media (max-width:920px){.id h1{display:none}.bar{gap:10px}.actions{gap:9px}button{padding-inline:11px}}
+    @media (max-width:645px){.bar{display:grid;grid-template-columns:auto 1fr;padding:6px 10px;gap:5px 8px}.id{grid-column:1;grid-row:1}.id img{width:30px}.versions{grid-column:1 / -1;grid-row:2;justify-self:center}.actions{grid-column:2;grid-row:1}.actions button,.full{font-size:13px}.stage{padding:4px}.stage[data-device="phone"] .canvas{border-radius:6px}}
+    @media (max-width:340px){.bar{padding:4px 6px}.actions{gap:6px}.actions button{padding-inline:8px}.versions button{font-size:13px}}
+  </style>
+</head>
+<body>
+  <div class="review">
+    <header class="bar">
+      <div class="id"><img src="../clinic/assets/img/mercymed-logo.png" width="640" height="550" alt="MercyMed"><h1>Family design review</h1></div>
+      <div class="versions group" role="group" aria-label="Homepage version">
+        <button type="button" data-version="original" aria-pressed="false">Claude’s original</button>
+        <button type="button" data-version="refined" aria-pressed="true">Family refinement</button>
+      </div>
+      <div class="actions">
+        <div class="group" role="group" aria-label="Preview size">
+          <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
+          <button type="button" data-device="phone" aria-pressed="false">Phone</button>
+        </div>
+        <a class="full" id="full" href="refined/index.html?lang=ru">Open full page <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </header>
+    <main class="stage" id="stage" aria-label="Interactive website preview">
+      <div class="canvas" id="canvas"><iframe id="preview" src="refined/index.html?lang=ru" title="MercyMed · Family refinement"></iframe></div>
+    </main>
+  </div>
+  <script>
+    const versions = {original:'Claude’s original',refined:'Family refinement'};
+    const devices = {desktop:1440,phone:390};
+    const argumentsFromUrl = new URLSearchParams(location.search);
+    let version = Object.hasOwn(versions,argumentsFromUrl.get('version')) ? argumentsFromUrl.get('version') : 'refined';
+    let device = Object.hasOwn(devices,argumentsFromUrl.get('device')) ? argumentsFromUrl.get('device') : (innerWidth < 700 ? 'phone' : 'desktop');
+    const stage = document.getElementById('stage');
+    const canvas = document.getElementById('canvas');
+    const preview = document.getElementById('preview');
+    const full = document.getElementById('full');
+    function fit() {
+      const style = getComputedStyle(stage);
+      const availableWidth = Math.max(1,stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
+      const availableHeight = Math.max(1,stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom));
+      const width = devices[device];
+      const scale = Math.min(1, availableWidth / width);
+      const shownHeight = device === 'phone' ? Math.min(844 * scale,availableHeight) : availableHeight;
+      canvas.style.width = (width * scale) + 'px';
+      canvas.style.height = shownHeight + 'px';
+      preview.style.width = width + 'px';
+      preview.style.height = Math.ceil(shownHeight / scale) + 'px';
+      preview.style.transform = 'scale(' + scale + ')';
+    }
+    function select() {
+      document.querySelectorAll('[data-version]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.version === version)));
+      document.querySelectorAll('button[data-device]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.device === device)));
+      const destination = version + '/index.html?lang=ru';
+      stage.dataset.device = device;
+      full.href = destination;
+      preview.title = 'MercyMed · ' + versions[version];
+      if(preview.getAttribute('src') !== destination) preview.setAttribute('src',destination);
+      fit();
+    }
+    document.querySelectorAll('[data-version]').forEach(button => button.addEventListener('click',() => { version = button.dataset.version; select(); }));
+    document.querySelectorAll('button[data-device]').forEach(button => button.addEventListener('click',() => { device = button.dataset.device; select(); }));
+    new ResizeObserver(fit).observe(stage);
+    select();
+  </script>
+  <noscript><p><a href="original/index.html?lang=ru">Claude’s original</a> · <a href="refined/index.html?lang=ru">Family refinement</a></p></noscript>
+</body>
+</html>
