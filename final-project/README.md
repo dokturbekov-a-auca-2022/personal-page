@@ -62,7 +62,9 @@ python -m venv .venv
 .venv\Scripts\python.exe check_live.py --open
 ```
 
-The backend requests `gemini-2.5-flash`. The SDK can read one supported section and propose an edit to that section. Hours, team, services, FAQ, welcome, contact and shared external links are supported. The prompt and relevant public content go to the provider. Never put credentials in a prompt, browser code or Git. The Gemini badge reflects configuration. A successful live test requires an actual response.
+The Antigravity SDK uses `gemini-3.5-flash-lite` by default. Google rejected the course's original model for this new account and recommended [this replacement](https://ai.google.dev/gemini-api/docs/deprecations#gemini-2.5-flash-models). On accounts with access to the original model, set the server environment variable `GEMINI_MODEL=gemini-2.5-flash` to request it.
+
+The SDK can read one supported section and propose an edit to that section. Hours, team, services, FAQ, welcome, contact and shared external links are supported. The prompt and relevant public content go to the provider. Never put credentials in a prompt, browser code or Git. The Gemini badge reflects configuration. A successful live test requires an actual response.
 
 ## Deploy on Render
 

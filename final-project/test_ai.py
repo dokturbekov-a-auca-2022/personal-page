@@ -59,17 +59,24 @@ class AgentTests(unittest.TestCase):
             ("propose_section_edit", section, action, row, json.dumps(fields)),
         ])
 
+    @patch.dict(os.environ, GEMINI_MODEL="")
     def test_approved_tools_and_budget(self):
         _, hours = self.propose("hours", "add", -1, dict(day="Saturday", opens="10:00", closes="14:00"))
         self.assertEqual(hours[:-1], self.data["hours"])
         self.assertEqual(hours[-1], dict(day="Saturday", opens="10:00", closes="14:00", lunch=""))
-        self.assertEqual(self.config.model, "gemini-2.5-flash")
+        self.assertEqual(self.config.model, "gemini-3.5-flash-lite")
         self.assertEqual(self.config.capabilities.enabled_tools, [])
         self.assertFalse(self.config.capabilities.enable_subagents)
         self.assertEqual(self.config.policies, ["deny", "read_cms_data", "propose_section_edit"])
         self.assertEqual(len(self.config.tools), 2)
         self.assertEqual(self.config.budget_config.max_model_calls, 5)
         self.assertFalse(Path(self.config.save_dir).exists())
+
+    @patch.dict(os.environ, GEMINI_MODEL="gemini-2.5-flash")
+    def test_server_can_select_the_course_model(self):
+        self.propose("welcome", "edit", -1, {"headline": "Family medicine in Bishkek"})
+        self.assertEqual(self.config.model, "gemini-2.5-flash")
+        self.assertFalse(self.config.vertex)
 
     def test_doctor_preview_preserves_the_rest(self):
         _, team = self.propose("team", "add", -1, {"name": "Dr. Timur", "role": "Dentist"})

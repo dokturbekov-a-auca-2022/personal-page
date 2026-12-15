@@ -4,11 +4,13 @@ Only app.py issues review tokens and accepts human approval. There is no save
 function, file access or credential argument exposed to the model.
 """
 import json
+import os
 import secrets
 import tempfile
 from copy import deepcopy
 
-MODEL = "gemini-2.5-flash"
+# New Gemini accounts cannot use the older model named in the course slides.
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 FIELDS = {
     "hours": ("day", "opens", "closes", "lunch"),
     "team": ("name", "role"),
@@ -133,7 +135,8 @@ async def ai_proposal(prompt, data, validate):
     with tempfile.TemporaryDirectory(prefix="mercymed-ai-") as folder:
         try:
             config = sdk.LocalAgentConfig(
-                model=MODEL, vertex=False,  # SDK reads GEMINI_API_KEY server-side.
+                model=os.getenv("GEMINI_MODEL", "").strip() or DEFAULT_MODEL,
+                vertex=False,  # SDK reads GEMINI_API_KEY server-side.
                 workspaces=[folder], save_dir=folder, app_data_dir=folder,
                 system_instructions=sdk.CustomSystemInstructions(text=INSTRUCTIONS),
                 capabilities=sdk.CapabilitiesConfig(enabled_tools=[], enable_subagents=False),
