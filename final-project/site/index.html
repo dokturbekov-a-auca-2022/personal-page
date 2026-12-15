@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Family clinic in Bishkek — MercyMed</title>
+  <meta name="description" content="MercyMed is an international family clinic in Bishkek: family medicine, pediatrics, women’s health, tests on site and mobile clinics in the regions.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fff6e8">
+  <meta property="og:title" content="MercyMed — family clinic in Bishkek">
+  <meta property="og:description" content="Care for every age, all under one roof. Doctors from Kyrgyzstan, the USA and Europe.">
+  <meta property="og:image" content="assets/img/mercymed-logo.png">
+  <link rel="icon" href="assets/img/favicon.png">
+  <!-- Page changes animate (motion.css). The opt-in is inline so the browser sees it before the new page first paints,
+       and the page first paints only once app.js has drawn the header (#page-ready, after the scripts), so the header
+       takes part in the change instead of popping in. -->
+  <style>@view-transition { navigation: auto; }</style>
+  <link rel="expect" href="#page-ready" blocking="render">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Rubik:wght@500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/ultimate.css">
+  <link rel="stylesheet" href="assets/css/mercymed.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/hero-callback.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <link rel="preload" as="image" href="assets/img/hero-consultation.jpg">
+</head>
+<body data-page="home" data-title="title.home">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <!-- First screen (Figma design 31): a clinic photo with what MercyMed is, and a card that starts a call-back request
+         at once: search or pick what you need, leave a number, reception calls back (app.js, mountCallback).
+         The photo is a stand-in (Unsplash EiL21cqvo58, Unsplash License) until the clinic has its own. -->
+    <section class="s-hero" aria-labelledby="hero-title">
+      <div class="s-hero-photo" aria-hidden="true"><img src="assets/img/hero-consultation.jpg" alt="" width="1600" height="900" fetchpriority="high"></div>
+      <div class="wrap s-hero-grid">
+        <div class="s-hero-copy" data-enter>
+          <p class="s-hero-eyebrow"><span data-icon="pin"></span><span data-i18n-html="cb.eyebrow"></span></p>
+          <h1 id="hero-title" data-i18n-html="cb.h1"></h1>
+          <p class="s-hero-sub" data-i18n="cb.sub"></p>
+          <a class="s-hero-rating" href="https://2gis.kg/bishkek/firm/70000001080819179" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span><span data-i18n="home.hero.rating"></span></a>
+        </div>
+        <div class="s-hero-panel">
+          <div class="cb-card" data-callback></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="u-why-band" aria-labelledby="why-t">
+      <div class="wrap">
+        <h2 class="visually-hidden" id="why-t" data-i18n="u.why.title"></h2>
+        <div class="u-why">
+          <a class="u-why-item" href="doctors.html"><span class="u-why-icon" data-icon="globe"></span><div><h3 data-i18n="u.why.1.t"></h3><p data-i18n="u.why.1.d"></p></div></a>
+          <a class="u-why-item" href="services.html"><span class="u-why-icon" data-icon="check"></span><div><h3 data-i18n="u.why.2.t"></h3><p data-i18n="u.why.2.d"></p></div></a>
+          <a class="u-why-item u-why-item--accent" href="#tests"><span class="u-why-icon" data-icon="flask"></span><div><h3 data-i18n="u.why.3.t"></h3><p data-i18n="u.why.3.d"></p></div></a>
+          <a class="u-why-item" href="mobile-clinics.html"><span class="u-why-icon" data-icon="truck"></span><div><h3 data-i18n="u.why.4.t"></h3><p data-i18n="u.why.4.d"></p></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="services" aria-labelledby="svc-t">
+      <div class="wrap">
+        <div class="section-head">
+          <div><h2 id="svc-t" data-i18n-html="u.h.svc"></h2><p data-i18n="u.svc.sub"></p></div>
+          <a class="link-arrow" href="services.html"><span data-i18n="cta.allServices"></span><span data-icon="arrow"></span></a>
+        </div>
+        <!-- Open columns (Figma "Services concepts" 02): one column is open at a time (app.js mountColumns).
+             The photos are free Unsplash stand-ins, not MercyMed staff or patients, until the clinic has its own. -->
+        <div class="u-cols">
+          <a class="u-col is-open" href="book.html?service=pediatrics" data-service="pediatrics">
+            <img src="assets/img/help-pediatrics.jpg" alt="" width="1206" height="1100" loading="lazy">
+            <div class="u-col-text">
+              <span class="u-col-icon" data-icon="baby"></span>
+              <h3 data-i18n="panel.pediatrics.t"></h3>
+              <div class="u-col-more">
+                <p data-i18n="panel.pediatrics.d"></p>
+                <div class="u-col-foot"><span class="u-col-count" data-count="pediatrics"></span><span class="u-col-go"><span data-i18n="dp.book"></span><span data-icon="arrow"></span></span></div>
+              </div>
+            </div>
+          </a>
+          <a class="u-col" href="book.html?service=family" data-service="family">
+            <img src="assets/img/help-family.jpg" alt="" width="1778" height="1000" loading="lazy">
+            <div class="u-col-text">
+              <span class="u-col-icon" data-icon="stethoscope"></span>
+              <h3 data-i18n="panel.family.t"></h3>
+              <div class="u-col-more">
+                <p data-i18n="panel.family.d"></p>
+                <div class="u-col-foot"><span class="u-col-count" data-count="family"></span><span class="u-col-go"><span data-i18n="dp.book"></span><span data-icon="arrow"></span></span></div>
+              </div>
+            </div>
+          </a>
+          <a class="u-col" href="book.html?service=womens" data-service="womens">
+            <img src="assets/img/help-womens.jpg" alt="" width="1503" height="1000" loading="lazy">
+            <div class="u-col-text">
+              <span class="u-col-icon" data-icon="venus"></span>
+              <h3 data-i18n="panel.womens.t"></h3>
+              <div class="u-col-more">
+                <p data-i18n="panel.womens.d"></p>
+                <div class="u-col-foot"><span class="u-col-count" data-count="womens"></span><span class="u-col-go"><span data-i18n="dp.book"></span><span data-icon="arrow"></span></span></div>
+              </div>
+            </div>
+          </a>
+          <a class="u-col" href="book.html?service=tests" data-service="tests">
+            <img src="assets/img/help-tests.jpg" alt="" width="1500" height="1000" loading="lazy">
+            <div class="u-col-text">
+              <span class="u-col-icon" data-icon="flask"></span>
+              <h3 data-i18n="panel.tests.t"></h3>
+              <div class="u-col-more">
+                <p data-i18n="panel.tests.d"></p>
+                <div class="u-col-foot"><span class="u-col-count" data-count="tests"></span><span class="u-col-go"><span data-i18n="dp.book"></span><span data-icon="arrow"></span></span></div>
+              </div>
+            </div>
+          </a>
+          <a class="u-col" href="book.html?service=checkup" data-service="checkup">
+            <img src="assets/img/help-checkups.jpg" alt="" width="900" height="1241" loading="lazy">
+            <div class="u-col-text">
+              <span class="u-col-icon" data-icon="clipboard"></span>
+              <h3 data-i18n="panel.checkups.t"></h3>
+              <div class="u-col-more">
+                <p data-i18n="panel.checkups.d"></p>
+                <div class="u-col-foot"><span class="u-col-count" data-count="checkup"></span><span class="u-col-go"><span data-i18n="dp.book"></span><span data-icon="arrow"></span></span></div>
+              </div>
+            </div>
+          </a>
+          <a class="u-col" href="book.html?service=home" data-service="home">
+            <img src="assets/img/help-home.jpg" alt="" width="1777" height="1000" loading="lazy">
+            <div class="u-col-text">
+              <span class="u-col-icon" data-icon="home"></span>
+              <h3 data-i18n="svc.home"></h3>
+              <div class="u-col-more">
+                <p data-i18n="svc.home.d"></p>
+                <div class="u-col-foot"><span class="u-col-count" data-count="home"></span><span class="u-col-go"><span data-i18n="dp.book"></span><span data-icon="arrow"></span></span></div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section night" id="book" aria-labelledby="book-t">
+      <div class="night-photo">
+        <img src="assets/img/clinic-night.jpg" alt="" data-i18n-attr="alt:u.night.alt" width="1200" height="1360" loading="lazy">
+        <span class="night-credit" data-i18n="u.night.credit"></span>
+      </div>
+      <div class="wrap">
+        <div class="night-card">
+          <div class="night-head">
+            <h2 id="book-t" data-i18n="cta.online"></h2>
+            <img src="assets/img/mercymed-logo.png" alt="" width="480" height="411">
+            <p data-i18n="u.night.sub"></p>
+          </div>
+          <div data-booking role="region" data-i18n-attr="aria-label:wz.region"></div>
+          <!-- Screens up to 900 px (responsive.css): two buttons in place of the form above; the same form is on the booking page -->
+          <div class="bk-phone">
+            <a class="btn" href="book.html"><span data-icon="calendar"></span><span data-i18n="cta.online"></span></a>
+            <a class="btn btn--light btn--wa-soft" href="https://wa.me/996770231813" rel="noopener" target="_blank"><span data-icon="whatsapp"></span><span data-i18n="cta.whatsapp"></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="doctors" aria-labelledby="docs-t">
+      <div class="wrap" data-strip>
+        <div class="section-head">
+          <div><h2 id="docs-t" data-i18n-html="docs.title"></h2><p data-i18n="docs.sub"></p></div>
+          <div class="u-strip-ctrl">
+            <button type="button" class="u-arrow" data-strip-dir="-1" data-i18n-attr="aria-label:v.prev"><span data-icon="chevL"></span></button>
+            <span class="u-strip-pos" data-strip-pos aria-live="polite"></span>
+            <button type="button" class="u-arrow" data-strip-dir="1" data-i18n-attr="aria-label:v.next"><span data-icon="chevR"></span></button>
+            <a class="link-arrow" href="doctors.html"><span data-i18n="cta.meetTeam"></span><span data-icon="arrow"></span></a>
+          </div>
+        </div>
+        <div class="u-strip-track" data-strip-track tabindex="0" data-i18n-attr="aria-label:docs.sub"></div>
+        <div class="u-strip-bar" aria-hidden="true"><span data-strip-thumb></span></div>
+      </div>
+    </section>
+
+    <section class="section" id="tests" aria-labelledby="lab-t">
+      <div class="wrap">
+        <div class="u-lab">
+          <div class="u-lab-copy">
+            <h2 id="lab-t" data-i18n-html="u.h.lab"></h2>
+            <p data-i18n="u.lab.sub"></p>
+            <ol class="u-steps">
+              <li><span class="n">1</span><b data-i18n="sf.how.1"></b><span data-i18n="sf.how.1d"></span></li>
+              <li><span class="n">2</span><b data-i18n="sf.how.2"></b><span data-i18n="sf.how.2d"></span></li>
+              <li><span class="n">3</span><b data-i18n="sf.how.3"></b><span data-i18n="sf.how.3d"></span></li>
+            </ol>
+            <a class="btn" href="book.html?service=tests" data-service="tests"><span data-icon="calendar"></span><span data-i18n="cta.online"></span></a>
+            <p class="u-lab-note"><span data-icon="info"></span><span data-i18n="u.lab.confirm"></span></p>
+          </div>
+          <div class="u-lab-visual">
+            <img src="assets/img/laboratory.jpg" alt="" width="678" height="452" loading="lazy">
+            <p class="u-lab-badge"><b>30%</b><span data-i18n="u.lab.off"></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="faq" aria-labelledby="faq-t">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="faq-t" data-i18n-html="u.h.faq"></h2>
+          <a class="link-arrow" href="https://2gis.kg/bishkek/firm/70000001080819179/tab/reviews" rel="noopener" target="_blank"><span>★ 5.0</span><span data-i18n="cta.readReviews"></span><span data-icon="arrow"></span></a>
+        </div>
+        <div class="u-faq">
+          <div class="faq">
+            <details open><summary><span data-i18n="faq.q1"></span><span class="plus" data-icon="plus"></span></summary><p data-i18n="faq.a1"></p></details>
+            <details><summary><span data-i18n="faq.q7"></span><span class="plus" data-icon="plus"></span></summary><p data-i18n="faq.a7"></p></details>
+            <details><summary><span data-i18n="faq.q2"></span><span class="plus" data-icon="plus"></span></summary><p data-i18n="faq.a2"></p></details>
+            <details><summary><span data-i18n="faq.q4"></span><span class="plus" data-icon="plus"></span></summary><p data-i18n="faq.a4"></p></details>
+          </div>
+          <div class="faq">
+            <details><summary><span data-i18n="faq.q3"></span><span class="plus" data-icon="plus"></span></summary><p data-i18n="faq.a3"></p></details>
+            <details><summary><span data-i18n="faq.q5"></span><span class="plus" data-icon="plus"></span></summary><p data-i18n="faq.a5"></p></details>
+            <details><summary><span data-i18n="faq.q8"></span><span class="plus" data-icon="plus"></span></summary><p data-i18n="faq.a8"></p></details>
+            <details><summary><span data-i18n="faq.q6"></span><span class="plus" data-icon="plus"></span></summary><p data-i18n="faq.a6"></p></details>
+          </div>
+        </div>
+        <a class="link-arrow u-faq-more" href="contact.html#faq"><span data-i18n="u.faq.more"></span><span data-icon="arrow"></span></a>
+      </div>
+    </section>
+
+    <section class="section" id="instagram" aria-labelledby="ig-t">
+      <div class="wrap u-ig">
+        <div class="u-ig-copy">
+          <p class="u-ig-handle"><span class="u-ig-badge" data-icon="instagram"></span><span>@mercymed.kg<small data-i18n="u.ig.count"></small></span></p>
+          <h2 id="ig-t" data-i18n-html="u.h.ig"></h2>
+          <p data-i18n="u.ig.sub"></p>
+          <a class="btn btn--light" href="https://www.instagram.com/mercymed.kg/" rel="noopener" target="_blank"><span data-icon="instagram"></span><span data-i18n="u.ig.btn"></span></a>
+        </div>
+        <a class="u-ig-grid" href="https://www.instagram.com/mercymed.kg/" rel="noopener" target="_blank" data-i18n-attr="aria-label:u.ig.aria">
+          <span><img src="assets/img/mobile-clinic.jpg" alt="" width="1068" height="1093" loading="lazy"></span>
+          <span><img src="assets/img/mahabat-alieva.jpg" alt="" width="314" height="368" loading="lazy"></span>
+          <span><img src="assets/img/madison-smith.jpg" alt="" width="373" height="358" loading="lazy"></span>
+          <span><img src="assets/img/nabat-gasimova.jpg" alt="" width="371" height="357" loading="lazy"></span>
+          <span><img src="assets/img/irina-pak.jpg" alt="" width="373" height="353" loading="lazy"></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section section--white" id="visit" aria-labelledby="visit-t">
+      <div class="wrap u-visit">
+        <div class="u-visit-card">
+          <div class="u-visit-top">
+            <img src="assets/img/mercymed-logo.png" alt="MercyMed" width="149" height="128" loading="lazy">
+            <div>
+              <h2 id="visit-t" data-i18n-html="u.h.visit"></h2>
+              <p class="open-status" data-open-status><span class="dot" aria-hidden="true"></span><span data-status-text></span></p>
+            </div>
+          </div>
+          <dl class="u-facts">
+            <div><dt><span data-icon="pin"></span><span class="visually-hidden" data-i18n="ct.addr.t"></span></dt><dd><span data-i18n="ct.addr.d"></span><small data-i18n="ct.addr.n"></small></dd></div>
+            <div><dt><span data-icon="clock"></span><span class="visually-hidden" data-i18n="ct.hours.t"></span></dt><dd><span data-i18n="ct.hours.d"></span><small data-i18n="ct.hours.n"></small></dd></div>
+            <div><dt><span data-icon="check"></span><span class="visually-hidden" data-i18n="ct.access.t"></span></dt><dd><span data-i18n="ct.access.d"></span></dd></div>
+          </dl>
+          <div class="u-phone">
+            <small data-i18n="u.visit.phone"></small>
+            <a class="u-phone-big" href="tel:+996770231813">+996 770 23 18 13</a>
+            <div class="btns">
+              <a class="btn btn--light btn--sm" href="tel:+996770231813"><span data-icon="phone"></span><span data-i18n="u.call"></span></a>
+              <a class="btn btn--wa btn--sm" href="https://wa.me/996770231813" rel="noopener" target="_blank"><span data-icon="whatsapp"></span><span>WhatsApp</span></a>
+              <span data-copy-slot></span>
+            </div>
+          </div>
+          <div class="u-links">
+            <a href="https://2gis.kg/bishkek/firm/70000001080819179" rel="noopener" target="_blank"><span data-icon="pin"></span><span>2GIS</span></a>
+            <a href="https://odoctor.kg/clinics/bishkek/mercymed" rel="noopener" target="_blank"><span data-icon="star"></span><span data-i18n="u.odoctor"></span></a>
+            <a href="https://www.instagram.com/mercymed.kg/" rel="noopener" target="_blank"><span data-icon="instagram"></span><span>Instagram</span></a>
+          </div>
+        </div>
+        <div class="map-card">
+          <div class="map-live" role="region" data-map data-i18n-attr="aria-label:ct.map.aria"></div>
+          <div class="map-panel">
+            <h3 data-i18n="ct.map.t"></h3>
+            <p data-i18n="ct.map.d"></p>
+            <div><a class="btn btn--light" href="https://2gis.kg/bishkek/firm/70000001080819179" rel="noopener" target="_blank"><span data-i18n="cta.openMap"></span><span data-icon="arrow"></span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/i18n-ultimate.js"></script>
+  <script src="assets/js/app.js"></script>
+  <span id="page-ready" hidden></span>
+</body>
+</html>

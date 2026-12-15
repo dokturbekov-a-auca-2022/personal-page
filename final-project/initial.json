@@ -1,0 +1,129 @@
+{
+  "welcome": {
+    "headline": "Tell us what you need. Our clinic will call you back.",
+    "intro": "Search a service, a symptom or a doctor’s name. Reception matches you with the right doctor and calls you back to agree a time."
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "opens": "09:00",
+      "closes": "17:00",
+      "lunch": "12:00-13:00"
+    },
+    {
+      "day": "Tuesday",
+      "opens": "09:00",
+      "closes": "17:00",
+      "lunch": "12:00-13:00"
+    },
+    {
+      "day": "Wednesday",
+      "opens": "09:00",
+      "closes": "17:00",
+      "lunch": "12:00-13:00"
+    },
+    {
+      "day": "Thursday",
+      "opens": "09:00",
+      "closes": "17:00",
+      "lunch": "12:00-13:00"
+    },
+    {
+      "day": "Friday",
+      "opens": "09:00",
+      "closes": "17:00",
+      "lunch": "12:00-13:00"
+    }
+  ],
+  "team": [
+    {
+      "name": "Jonathan Williams",
+      "role": "Chief doctor · Pediatrics",
+      "photo": "jonathan-williams.jpg"
+    },
+    {
+      "name": "Irina Pak",
+      "role": "Pediatrics · Family medicine",
+      "photo": "irina-pak.jpg"
+    },
+    {
+      "name": "Lukas Meyer-Landholt",
+      "role": "Pediatrics · Oncology",
+      "photo": "lukas-meyer-landholt.jpg"
+    },
+    {
+      "name": "Nancy Yau",
+      "role": "Pediatrics",
+      "photo": "nancy-yau.jpg"
+    },
+    {
+      "name": "Nabat Gasimova",
+      "role": "Pediatrics · Intensive care",
+      "photo": "nabat-gasimova.jpg"
+    },
+    {
+      "name": "Nasyikat Dononbaeva",
+      "role": "Internal medicine · Pulmonology",
+      "photo": "nasyikat-dononbaeva.jpg"
+    },
+    {
+      "name": "Simbat Sadyrbaeva",
+      "role": "Gynecology",
+      "photo": "simbat-sadyrbaeva.jpg"
+    },
+    {
+      "name": "Mahabat Alieva",
+      "role": "Director · Doula",
+      "photo": "mahabat-alieva.jpg"
+    },
+    {
+      "name": "Madison Smith",
+      "role": "Physical therapy",
+      "photo": "madison-smith.jpg"
+    },
+    {
+      "name": "Nargiza Islamova",
+      "role": "Ultrasound",
+      "photo": ""
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I book an appointment?",
+      "answer": "Fill in the short form on this website, or just ask on WhatsApp. Reception checks availability and confirms the time with you."
+    },
+    {
+      "question": "Is there a discount on lab tests?",
+      "answer": "Yes. Our partner labs give a 30% discount and MercyMed passes all of it on to you. Ask reception about current terms."
+    },
+    {
+      "question": "Do I need to see a doctor before a test?",
+      "answer": "Yes. Ultrasound, EKG and lab tests are arranged after a consultation, so you only do the ones that help."
+    },
+    {
+      "question": "Which languages do your doctors speak?",
+      "answer": "Kyrgyz, Russian and English every day. Some doctors also consult or write reports in Chinese, German or French."
+    },
+    {
+      "question": "Can I choose a specific doctor?",
+      "answer": "Yes. Choose a doctor when you send your request, and reception will confirm when they are available."
+    },
+    {
+      "question": "Do you make home visits?",
+      "answer": "Yes, when coming to the clinic is hard. Ask reception about availability."
+    },
+    {
+      "question": "Where can I park?",
+      "answer": "Free parking for 50 cars right by the clinic, and a step-free ramp at the entrance."
+    },
+    {
+      "question": "How can I pay?",
+      "answer": "By card, in cash or with a QR code."
+    }
+  ],
+  "contact": {
+    "address": "Isakeev St 18/15, block 3 (Ala-Too residential complex), Oktyabrsky district, Bishkek",
+    "directions": "Near Ayu Grand, in the Tunguch area",
+    "phone": "+996 770 23 18 13"
+  }
+}

@@ -1,0 +1,54 @@
+/* Motion across the site: soft page changes, a crossfade when the language changes, blocks that settle in as they
+   scroll into view, and FAQ answers that open smoothly. The mouse-wheel glide and the reveal timing live in app.js
+   (mountGlide, mountReveal). Each part falls back to the plain page: browsers without view transitions change pages
+   at once, nothing is hidden without JavaScript, and with reduced motion only fades remain. Loaded last on every page. */
+
+/* ---------- Page changes (Chrome and Edge 126+, Safari 18.2+) ---------- */
+/* Slide up: the old page fades out (0.2 s) while the new one rises 28 px into place and fades in over it (0.36 s), so
+   there is never a blank moment between them. The header is its own layer: it stays on screen while the page under
+   it changes, and eases into its place if the old page was scrolled. The opt-in, @view-transition { navigation: auto; }, is an inline <style>
+   in each page's head: from a linked file like this one Chrome sometimes misses it and drops the fade. */
+.site-header { view-transition-name: site-header; }
+.action-bar { view-transition-name: action-bar; }
+/* the dark top bar holds still too, when it is on screen on both sides of the change (app.js sets .vt-pin);
+   scrolled away, it simply fades */
+.util.vt-pin { view-transition-name: util-bar; }
+/* with the phone menu open the header and bars are under the menu, so they must not be lifted above it */
+html:has(.mobile-menu.is-open) :is(.site-header, .action-bar, .util) { view-transition-name: none; }
+
+::view-transition-group(*) { animation-duration: .36s; animation-timing-function: var(--ease-in-out); }
+::view-transition-old(root) { animation: vt-out .2s var(--ease) both; }
+::view-transition-new(root) { animation: vt-rise .36s var(--ease) both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
+@keyframes vt-rise { from { opacity: 0; translate: 0 28px; } }
+
+/* Changing the language crossfades the words in place (0.2 s), header included */
+html.vt-lang :is(.site-header, .action-bar, .util) { view-transition-name: none; }
+html.vt-lang::view-transition-old(root) { animation: vt-out .2s var(--ease) both; }
+html.vt-lang::view-transition-new(root) { animation: vt-in .2s var(--ease) both; }
+
+/* ---------- Blocks below the first screen settle in once (app.js, mountReveal) ---------- */
+[data-reveal] { opacity: 0; }
+@media print { [data-reveal] { opacity: 1 !important; } }
+
+/* ---------- FAQ answers open and close smoothly (Chrome and Edge 131+; elsewhere they open at once) ---------- */
+@supports selector(::details-content) {
+  .faq details { interpolate-size: allow-keywords; }
+  .faq details::details-content {
+    block-size: 0; overflow: clip; opacity: 0;
+    transition: block-size .3s var(--ease), opacity .3s var(--ease), content-visibility .3s allow-discrete;
+  }
+  .faq details[open]::details-content { block-size: auto; opacity: 1; }
+}
+
+/* ---------- Press feedback where it was missing (buttons, tiles and chips in the call-back card already have it) ---------- */
+.pill-nav a, .lang-switch button, .socials a { transition: background-color .15s, transform .12s var(--ease); }
+.pill-nav a:active, .lang-switch button:active, .socials a:active, .chip:active { transform: scale(.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  /* nothing slides: the page and the words still crossfade, answers fade instead of growing */
+  ::view-transition-group(*) { animation-duration: 0s; }
+  ::view-transition-new(root) { animation-name: vt-in; }
+  .faq details::details-content { transition-property: opacity, content-visibility; }
+}

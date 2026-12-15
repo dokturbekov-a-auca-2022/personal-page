@@ -1,0 +1,378 @@
+/* MercyMed responsive layer, loaded last on every page.
+   One website that adapts step by step as the screen gets narrower:
+   - wider than 1180 px: the desktop design, unchanged (apart from the photo fix just below);
+   - 901–1180 px (small laptops, tablets on their side): blocks that used to stack stay side by side, smaller;
+   - 641–900 px (tablets upright, big phones on their side): the phone bar (Book, Call, WhatsApp) appears here,
+     so blocks that only repeat it go, the home page's booking form becomes a short card that opens the
+     booking page, and lists get denser;
+   - up to 640 px (phones): one column, smaller type, compact list rows.
+   Each step builds on the one above it, so the page shortens gradually instead of jumping at one width. */
+
+/* Every size: a photo keeps the shape its CSS gives it. Without this the HTML height attribute wins, and a
+   photo shown narrower than its desktop size keeps its full desktop height and is stretched. */
+:where(img) { height: auto; }
+
+/* Every size: an icon sits in the middle of its button, pill or circle. The icons are filled into
+   <span data-icon> wrappers; as ordinary boxes those were a line of text tall with the icon resting on the
+   text baseline, which put it 2–4 px above the middle. As flex boxes they are exactly as tall as the icon.
+   :where() gives these rules no weight, so a styled holder (a round tile icon that centres its own icon)
+   keeps its own layout. */
+:where([data-icon]) { display: inline-flex; flex: none; }
+:where([data-icon]) > svg { display: block; }
+
+/* The home page's short booking card; shown from 900 px down */
+.bk-phone { display: none; }
+
+/* Top bar: one line at every size, and no item (the phone number above all) breaks in the middle.
+   - 1181–1300 px: "Medical centre" moves up here from beside the logo, so the street address goes
+     (the hero shows it). Russian and Kyrgyz labels are longer, so this holds up to 1439 px in Russian and
+     1599 px in Kyrgyz (where the menu's labels are longest);
+   - up to 1023 px: the 2GIS rating goes (the hero shows it too);
+   - up to 720 px: "Medical centre" on the left, the phone number on the right, as ultimate.css intends;
+     its rule hiding the opening hours there loses to an older 1180 px rule that is more specific, so it is
+     repeated here. */
+.util-item, .util .proto { white-space: nowrap; }
+@media (width > 1180px) and (max-width: 1300px) { .util-left .util-item:nth-child(3) { display: none; } }
+@media (width > 1300px) and (max-width: 1439px) {
+  html:lang(ru) .brand-text { display: none; }
+  html:lang(ru) .util-brand { display: inline-flex; }
+  html:lang(ru) .util-left .util-item:nth-child(3) { display: none; }
+}
+@media (width > 1300px) and (max-width: 1599px) {
+  html:lang(ky) .brand-text { display: none; }
+  html:lang(ky) .util-brand { display: inline-flex; }
+  html:lang(ky) .util-left .util-item:nth-child(3) { display: none; }
+}
+@media (max-width: 1023px) { .util-right a[href*="2gis"] { display: none; } }
+@media (max-width: 720px) { .util-left .util-item:nth-child(2) { display: none; } }
+
+
+/* =========================== 901–1180 px and narrower =========================== */
+@media (max-width: 1180px) {
+  :root { --section: clamp(30px, 4.6vw, 52px); }
+
+  /* Home hero: words and the doctors' circle side by side */
+  .u-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 32px; }
+  .u-orbit { width: min(100%, 340px); }
+  .u-why { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .u-why-item { gap: 10px; padding: 14px; }
+
+  /* Lab and Visit: two columns instead of one */
+  .u-lab { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 32px; }
+  .u-lab-visual { max-width: none; }
+  .u-visit { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+  .u-visit .map-card { min-height: 100%; }
+
+  /* About, Mobile clinics, Book: words beside the photo, cards three across */
+  .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+  /* Services and Doctors pages: the side card and the photo wall stay beside the words,
+     and the lists keep their desktop number of columns */
+  .svc-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 32px; }
+  .doc-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 32px; }
+  .svc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .doc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .doc-body { padding: 14px 16px 16px; }
+  .doc-body h3 { font-size: 18px; }
+
+  /* Footer: logo, text and social links in one row, the four link lists in one row under it */
+  .site-footer { padding-top: 40px; }
+  .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; }
+  .footer-brand { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px; }
+  .footer-brand img { height: 72px; }
+  .footer-bottom { margin-top: 28px; }
+}
+
+
+/* =========================== 641–900 px and narrower =========================== */
+@media (max-width: 900px) {
+  /* Home hero: one column again, with a smaller circle; the four "why" items in one row */
+  .u-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .u-orbit { width: min(100%, 300px); }
+  .u-why { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .u-why-item { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; }
+  .u-why-item p { display: none; }
+  .u-why-item h3 { font-size: 15px; line-height: 1.25; }
+
+  /* Rows of chips scroll sideways instead of wrapping onto three or four lines */
+  .fact-chips, .doc-stats, .doc-pop {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter);
+  }
+  .fact-chips::-webkit-scrollbar, .doc-stats::-webkit-scrollbar, .doc-pop::-webkit-scrollbar { display: none; }
+  .fact-chip, .doc-stats li, .doc-pop > * { flex: none; white-space: nowrap; }
+  /* the row fades out at the screen edge, so a chip cut there reads as "more this way" rather than as a mistake;
+     the fade is as wide as the page margin, so the last chip is clear of it once scrolled to the end */
+  .fact-chips, .doc-stats, .doc-pop, .doc-toolbar .chips {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--gutter)), transparent);
+            mask-image: linear-gradient(to right, #000 calc(100% - var(--gutter)), transparent);
+  }
+
+  /* Home booking: a short card; "Book a visit", doctor and service links open the booking page (app.js) */
+  body[data-page="home"] [data-booking] { display: none; }
+  /* side by side when both labels fit on one line; otherwise each takes a full row (like .hero-btns) */
+  body[data-page="home"] .bk-phone { display: flex; flex-wrap: wrap; gap: 10px; max-width: 560px; }
+  .bk-phone .btn { flex: 1 1 auto; min-width: 0; padding-inline: 12px; }
+
+  /* Home doctors strip: three and a bit cards on screen */
+  .u-strip-track { grid-auto-columns: calc((100% - 2 * 12px) / 3.2); column-gap: 12px; }
+
+  /* Home lab: still two columns, the steps as short rows */
+  .u-lab { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 24px; }
+  .u-steps li { align-items: center; padding: 10px 12px; }
+  .u-steps .n { grid-row: auto; width: 34px; height: 34px; font-size: 16px; }
+  .u-steps li > span:last-child { display: none; }
+
+  /* Home FAQ: three questions in one column, then "More questions" */
+  .u-faq > .faq:nth-child(2) { display: none; }
+  .u-faq > .faq:first-child > details:nth-child(n+4) { display: none; }
+  .u-faq-more { display: inline-flex; margin-top: 8px; }
+
+  /* Home Instagram: the photos in one row */
+  .u-ig-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .u-ig-grid span:first-child { grid-row: auto; }
+  .u-ig-grid span:first-child img { aspect-ratio: 1; }
+
+  /* Home visit: one card. The map card, the logo and the Call / WhatsApp buttons repeat the 2GIS link,
+     the header and the phone bar; the phone number itself stays a call link. */
+  .u-visit { grid-template-columns: minmax(0, 1fr); }
+  .u-visit .map-card, .u-visit-top img, .u-phone .btns { display: none; }
+
+  /* Footer: logo beside its text, Visit and Contact side by side. The Services and Clinic lists repeat the menu,
+     the social links repeat the Contact list, and the language flags are already in the header. */
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+  .footer-brand { grid-template-columns: auto minmax(0, 1fr); }
+  .footer-brand .socials, .footer-col:nth-child(2), .footer-col:nth-child(3), .footer-bottom .lang-switch { display: none; }
+
+  /* Closing banner: no logo (the header shows it) */
+  .cta-banner .logo-badge { display: none; }
+
+  /* Cards and steps stay two or three across */
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .grid-3 { gap: 12px; }
+  .how-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .info-card, .how-steps li { padding: 20px; }
+
+  /* Services page: three tiles across with a two-line description */
+  .svc-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .start-card .avatars { display: none; }
+  .svc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .svc-media { aspect-ratio: 16 / 9; }
+  .svc-tile-body { padding: 14px 14px 16px; gap: 8px; }
+  .svc-tile-body h3 { font-size: 17px; }
+  .svc-tile-body p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; }
+  .svc-tile .svc-who { display: none; }
+  .svc-tile-body .btn { align-self: stretch; padding-inline: 12px; font-size: 14.5px; }
+
+  /* Doctors page: compact rows (photo beside name, role and button), two per line; no photo wall,
+     since the list right below shows every photo */
+  .doc-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .doc-wall { display: none; }
+  .doc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .doc-card:not(.doc-card--cta) { display: grid; grid-template-columns: 112px minmax(0, 1fr); }
+  .doc-card:not(.doc-card--cta) .doc-photo { aspect-ratio: auto; min-height: 140px; }
+  .doc-pill, .doc-helps { display: none; }
+  .doc-initials { font-size: 36px; }
+  .doc-body { justify-content: center; gap: 2px; padding: 12px 12px 12px 14px; }
+  .doc-body h3 { font-size: 17px; }
+  .doc-body .btn { width: auto; align-self: flex-start; margin-top: 8px; min-height: 40px; padding: 8px 14px; font-size: 14px; }
+  .doc-help .doc-card--cta { padding: 20px; }
+
+  /* Contact: smaller map card */
+  .map-card { min-height: 340px; }
+}
+
+/* =========================== Phones: up to 640 px =========================== */
+@media (max-width: 640px) {
+  :root { --section: 30px; }
+  h1 { font-size: 31px; }
+  h2 { font-size: 25px; }
+  .section-head { margin-bottom: 16px; gap: 4px 16px; }
+  .section-head > div { gap: 6px; }
+  .section-head p, .page-hero p, .hero-copy > p, .svc-hero-copy > p, .doc-hero-copy > p { font-size: 15.5px; line-height: 1.5; }
+  .link-arrow { font-size: 15px; }
+
+  /* Sticky header: a little shorter so it takes less of the screen while scrolling */
+  .header-row { padding-block: 8px; }
+  .brand img { height: 50px; }
+  .util { font-size: 12px; }
+
+  .fact-chip, .doc-stats li { padding: 6px 12px; font-size: 13px; }
+
+  /* Shared cards and grids: one column */
+  .split, .grid-2, .grid-3, .how-steps { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .split { gap: 18px; }
+  .split img { aspect-ratio: 16 / 10; border-radius: 24px; }
+  .page-hero { padding-block: 20px 28px; }
+  .page-hero .wrap { gap: 12px; }
+  .info-card { padding: 16px; gap: 8px; }
+  .info-card > .opt-icon { width: 40px; height: 40px; }
+  .info-card p { font-size: 15px; }
+  .info-card .big { font-size: 24px; }
+  .values-card { padding-top: 30px; }
+  .values-card::before { left: 16px; top: 16px; }
+  .how-steps li { padding: 16px; gap: 6px; }
+  .how-steps li > .opt-icon { width: 40px; height: 40px; }
+  .how-steps li > .opt-icon + h3 { margin-right: 36px; }
+  .how-steps p { font-size: 15px; }
+  .how-num { right: 14px; top: 14px; width: 32px; height: 32px; font-size: 15px; }
+  .note { padding: 10px 12px; font-size: 13.5px; }
+
+  /* Closing banner: buttons side by side when both labels fit on one line; otherwise each takes a full row.
+     (Squeezed side by side, "Ask on WhatsApp" broke onto two or three lines in Russian and Kyrgyz.) */
+  .cta-banner { padding: 30px 18px 20px; gap: 12px; }
+  .cta-banner h2 { font-size: 25px; }
+  .cta-banner p { margin-top: 6px; }
+  .cta-banner .btns { flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .cta-banner .btns .btn { width: auto; flex: 1 1 auto; min-width: 0; padding-inline: 12px; font-size: 15px; }
+
+  /* FAQ */
+  .faq summary, .u-faq .faq summary { min-height: 52px; padding: 12px 0; gap: 12px; font-size: 16px; }
+  .faq summary .plus { width: 32px; height: 32px; }
+  .faq details p { padding-bottom: 14px; font-size: 15px; }
+
+  /* Home: first screen */
+  .u-hero { padding-block: 8px 28px; }
+  .u-hero-grid { gap: 16px; }
+  .u-hero .hero-copy { gap: 14px; }
+  .rating-chip { padding: 6px 12px; font-size: 13px; }
+  .rating-chip .stars { letter-spacing: 1px; }
+  /* Side by side when both labels fit on one line; otherwise each takes a full row. Labels never wrap. */
+  .hero-btns { flex-wrap: wrap; gap: 8px; }
+  .hero-btns .btn { flex: 1 1 auto; padding-inline: 12px; font-size: 15px; }
+  .u-orbit { width: min(100%, 240px); }
+  .u-orbit-hint { display: none; } /* each face is a labelled link to book with that doctor */
+  .u-why { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 16px; }
+  .u-why-item { flex-direction: row; align-items: center; gap: 10px; padding: 10px 12px; }
+  .u-why-icon { width: 34px; height: 34px; }
+  .u-why-icon svg { width: 18px; height: 18px; }
+  .u-why-item h3 { font-size: 14px; }
+
+  /* Home: the subtitles under "What we can help with" and "Meet your doctors" (the headings say enough) */
+  #services .section-head p, #doctors .section-head p { display: none; }
+
+  /* Home booking card */
+  body[data-page="home"] .bk-phone { gap: 8px; max-width: none; }
+  .bk-phone .btn { font-size: 15px; }
+
+  /* Home: doctors strip. Arrows stay; the "1–2 of 10" counter goes (the bar shows the position) */
+  .section-head > .u-strip-ctrl { flex-wrap: nowrap; gap: 8px; }
+  .u-strip-pos { display: none; }
+  .u-strip-ctrl .link-arrow { margin-left: 4px; }
+  /* two cards and a glimpse of the third; the button is just its label, so "Book a visit" stays on one line */
+  .u-strip-track { grid-auto-columns: 44%; column-gap: 10px; }
+  .u-doc-body { padding: 10px 10px 12px; gap: 2px; }
+  .u-doc-body h3 { font-size: 15px; }
+  .u-doc-body .doc-role { font-size: 12.5px; margin-bottom: 6px; }
+  .u-doc-body .btn { min-height: 40px; padding: 8px 10px; font-size: 13.5px; }
+  .u-doc-body .btn > svg, .u-doc-body .btn > [data-icon] { display: none; }
+  .u-strip-bar { margin-top: 10px; }
+
+  /* Home: lab in one column; the three steps side by side, number above a short label */
+  .u-lab { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .u-lab-copy { gap: 12px; }
+  .u-lab-copy > p { font-size: 15.5px; }
+  .u-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .u-steps li { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; text-align: center; }
+  .u-steps .n { width: 30px; height: 30px; font-size: 15px; }
+  .u-steps b { font-size: 13px; line-height: 1.25; }
+  .u-lab-note { font-size: 13.5px; }
+  .u-lab-visual { padding: 0 12px 12px 0; }
+  .u-lab-visual img { aspect-ratio: 2 / 1; }
+  .u-lab-badge { width: 100px; height: 100px; border-width: 6px; }
+  .u-lab-badge b { font-size: 28px; }
+  .u-lab-badge span { max-width: 72px; font-size: 10.5px; }
+
+  /* Home: Instagram, four photos in a row */
+  .u-ig { gap: 16px; }
+  .u-ig-copy { gap: 10px; }
+  .u-ig-copy > p { display: none; }
+  .u-ig-handle { font-size: 16px; }
+  .u-ig-badge { width: 40px; height: 40px; }
+  .u-ig-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .u-ig-grid span { border-radius: 14px; }
+  .u-ig-grid span:nth-child(n+5) { display: none; }
+
+  /* Home: visit card */
+  .u-visit-card { padding: 28px 16px 18px; gap: 14px; }
+  .u-visit-top { gap: 12px; }
+  .u-visit-top > div { gap: 8px; }
+  .u-facts > div { grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 9px 0; }
+  .u-facts dd { font-size: 15px; }
+  .u-facts dd small { font-size: 13px; }
+  .u-phone { padding: 12px 14px; gap: 4px; }
+  .u-phone-big { font-size: 22px; padding-block: 9px; margin-block: -9px; } /* a 42px-tall tap area, same look */
+  .u-links { gap: 6px; }
+  .u-links a { padding: 0 12px; font-size: 13.5px; }
+
+  /* Footer */
+  .site-footer { padding-top: 30px; }
+  .footer-grid { gap: 18px 14px; }
+  .footer-brand { gap: 14px; }
+  .footer-brand img { height: 64px; }
+  .footer-brand p { font-size: 13.5px; line-height: 1.45; }
+  .footer-col h2 { margin-bottom: 6px; font-size: 15px; }
+  .footer-col ul { gap: 0; }
+  .footer-col a, .footer-col li { font-size: 13.5px; line-height: 1.45; }
+  .footer-col li { padding-block: 3px; }
+  .footer-col a { min-height: 32px; }
+  .footer-bottom { margin-top: 18px; padding-block: 14px 18px; font-size: 12px; }
+
+  /* Services page: two tiles across, title and photo only (search still finds the details) */
+  .svc-hero { padding-block: 16px 28px; }
+  .svc-hero-copy { gap: 12px; }
+  .svc-search { min-height: 50px; padding: 0 16px; }
+  .svc-search input { height: 48px; font-size: 16px; }
+  .start-card { padding: 18px; gap: 8px; }
+  .start-card h2 { font-size: 21px; }
+  .start-card p { font-size: 15px; }
+  .start-card .btns { flex-wrap: wrap; gap: 8px; margin-top: 4px; } /* same rule as the closing banner */
+  .start-card .btns .btn { flex: 1 1 auto; min-width: 0; padding-inline: 12px; font-size: 14.5px; }
+  .svc-list { padding-top: 24px; }
+  .svc-block + .svc-block { margin-top: 28px; }
+  .svc-block-head { gap: 4px; margin-bottom: 12px; }
+  .svc-block-head h2 { font-size: 22px; }
+  .svc-block-head p { font-size: 14.5px; }
+  .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .svc-sun { width: 56px; height: 56px; border-width: 7px; }
+  .svc-media--tile .svc-sun svg { width: 24px; height: 24px; }
+  .svc-badge { width: 32px; height: 32px; left: 8px; bottom: 8px; }
+  .svc-badge svg { width: 17px; height: 17px; }
+  .svc-tile-body { padding: 10px 10px 12px; gap: 6px; }
+  .svc-tile-body h3 { font-size: 15px; line-height: 1.25; }
+  .svc-tile-body p { display: none; }
+  .svc-tile-body .btn { min-height: 40px; padding: 8px 10px; font-size: 13.5px; }
+
+  /* Doctors page: one row per doctor */
+  .doc-hero { padding-block: 16px 24px; }
+  .doc-hero-copy { gap: 12px; }
+  .doc-list { padding-top: 20px; }
+  .doc-toolbar { gap: 8px; margin-bottom: 14px; }
+  /* the filter chips run to the screen edges like the other chip rows, instead of being cut at the page margin */
+  .doc-toolbar .chips { max-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overscroll-behavior-x: contain; }
+  .doc-toolbar .chips::-webkit-scrollbar { display: none; }
+  .doc-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .doc-card:not(.doc-card--cta) { grid-template-columns: 104px minmax(0, 1fr); }
+  .doc-card:not(.doc-card--cta) .doc-photo { min-height: 132px; }
+  .doc-initials { font-size: 34px; }
+  .doc-body h3 { font-size: 16px; }
+  .doc-role { font-size: 13px; }
+  .doc-body .btn { padding: 8px 12px; font-size: 13.5px; }
+  .doc-help .doc-card--cta { padding: 18px 16px; row-gap: 8px; }
+  .doc-help .doc-card--cta h3 { font-size: 19px; }
+  .doc-help .doc-card--cta p { font-size: 15px; }
+
+  /* Contact page */
+  .contact-list { padding: 2px 16px; }
+  .contact-item { gap: 12px; padding: 14px 0; }
+  .contact-item .opt-icon { width: 40px; height: 40px; }
+  .contact-item strong { font-size: 16px; }
+  .contact-actions { gap: 6px; margin-top: 6px; }
+  .contact-actions .btn { padding: 8px 14px; font-size: 14px; }
+  /* The map above, its text below (not over it), so the pin keeps a useful view */
+  .map-card { min-height: 0; padding: 0; align-content: start; gap: 0; }
+  .map-live { position: relative; inset: auto; height: 240px; }
+  .map-panel { max-width: none; padding: 16px 18px 20px; border-radius: 0; background: none; box-shadow: none; }
+}
+

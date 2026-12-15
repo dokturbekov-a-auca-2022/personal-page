@@ -1,0 +1,142 @@
+/* MercyMed identity layer, loaded last.
+   Everything here comes from the clinic's own logo and brand guide (02-client/Brand-guide.pdf, page 5),
+   so the site reads as one MercyMed design rather than pieces of other sites:
+
+   1. The bands. The logo square is nested bands stepping red → orange 4 → orange 3 → orange 2 → orange 1,
+      with a yellow sun. They appear flat (never as a soft gradient): as a six-colour ribbon on the page top,
+      the key cards and the footer, and as the colours of numbered steps, in the logo's order.
+   2. The sun. A yellow disc in an orange-1 ring, sitting at the lower right of a square or circle, as in the logo.
+      It marks the one thing to notice: the chief doctor in the hero, the 30% lab discount, the clinic on the map.
+   3. The wordmark. "MERCY" in grey and "MED" in red: headings are ink with one key phrase in brand red.
+
+   House rules: two surfaces only (cream page, white cards; cards on a white section turn cream), one card radius,
+   one primary button (orange, "Book a visit"), a white outline button for everything else, WhatsApp green only on
+   WhatsApp actions, round frames for people, no stock photos. */
+
+:root {
+  --b-red: #ed1c24;
+  --b-o4: #f15a29;
+  --b-o3: #f37b21;
+  --b-o2: #f7941d;
+  --b-o1: #fbb040;
+  --b-sun: #fff200;
+  --ribbon: linear-gradient(90deg, var(--b-red) 0 16.67%, var(--b-o4) 16.67% 33.33%, var(--b-o3) 33.33% 50%, var(--b-o2) 50% 66.67%, var(--b-o1) 66.67% 83.33%, var(--b-sun) 83.33% 100%);
+  --card-r: 24px;
+}
+
+/* ---------- 3. Wordmark emphasis: one phrase per heading in the logo's red ---------- */
+h1 em, em.accent { color: var(--b-red); } /* red accent only in each page's top heading; section headings stay ink */
+h2 em { color: inherit; }
+
+/* ---------- 1. The ribbon ---------- */
+body::before { content: ""; display: block; height: 6px; background: var(--ribbon); }
+.mm-ribbon, .u-visit-card, .cta-banner { position: relative; overflow: hidden; }
+.u-visit-card::before, .cta-banner::before, .site-footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--ribbon);
+}
+.site-footer { position: relative; background: var(--cream); border-top: 0; }
+.u-strip-bar span { background: var(--ribbon); }
+
+/* ---------- 2. The sun ---------- */
+.mm-sun, .u-orbit .sun, .u-lab-badge {
+  border-radius: 50%; background: var(--b-sun); border: solid var(--b-o1); box-shadow: none;
+}
+
+/* ---------- Surfaces and cards ---------- */
+.section--tint { background: var(--cream); }
+.u-why-item, .u-steps li, .u-doc, .u-visit-card, .map-card, .cta-banner, .info-card, .how-steps li, .doc-card { border-radius: var(--card-r); }
+.section--white .u-doc, .section--white .u-visit-card, .section--white .map-card,
+.section--white .info-card, .section--white .how-steps li { background: var(--cream); }
+.info-card--dark, .doc-card--ink, .doc-card--orange { background: var(--surface); color: var(--ink); }
+.info-card--dark p, .doc-card--ink p { color: var(--muted); }
+.info-card--dark .opt-icon, .doc-card--ink .opt-icon, .doc-card--orange .opt-icon { background: var(--b-o1); color: var(--ink); }
+.section--white .info-card--dark { background: var(--cream); }
+
+/* ---------- Buttons: one primary, one secondary, green only for WhatsApp ---------- */
+.btn--dark { --bg: var(--surface); --fg: var(--ink); --bg-h: var(--cream); box-shadow: inset 0 0 0 1.5px var(--ink); }
+@media (hover: hover) and (pointer: fine) { .btn--dark:hover { box-shadow: inset 0 0 0 1.5px var(--ink), 0 10px 22px rgba(43, 44, 46, .1); } }
+.btn--light { box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+
+/* ---------- Hero: the orbit becomes the logo's sun ---------- */
+.u-orbit::before { border: 2px solid var(--b-o1); }
+.u-orbit .sun { left: 63%; top: 58%; right: auto; bottom: auto; width: 13%; height: 13%; border-width: 7px; z-index: 2; pointer-events: none; animation: u-pop .4s var(--ease) .3s both; }
+.u-orbit .hero-sticker { top: 77%; }
+.u-why-icon, .u-why-item--accent .u-why-icon { background: var(--b-o1); color: var(--ink); }
+@media (max-width: 640px) {
+  .u-orbit .sun { display: block; border-width: 5px; }
+  .u-orbit .hero-sticker { top: 78%; }
+}
+
+.mini-more { display: grid; place-items: center; width: 32px; height: 32px; margin-left: -8px; border-radius: 50%; border: 2px solid var(--cream); background: var(--surface); font: 600 11.5px/1 var(--font-head); color: var(--ink); }
+
+/* ---------- Numbered steps walk the logo's bands ---------- */
+.u-steps .n {
+  flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--b-o1); color: #161616; font: 600 19px/1 var(--font-head); letter-spacing: 0;
+}
+.u-steps li:nth-child(2) .n { background: var(--b-o2); }
+.u-steps li:nth-child(3) .n { background: var(--b-o3); }
+
+/* ---------- Booking: "Just a question?" bar (the form and its slip are in ultimate.css) ---------- */
+
+/* ---------- Lab: no orange slab; the 30% is the logo's sun on the photo's corner ---------- */
+.u-lab { background: none; padding: 0; border-radius: 0; gap: 56px; }
+.u-lab-copy > p { font-weight: 400; color: var(--muted); }
+.u-steps li { background: var(--surface); }
+.u-steps li > span:last-child { color: var(--muted); }
+.u-lab-note { color: var(--muted); }
+.u-lab-visual { padding: 0 26px 26px 0; }
+.u-lab-visual img { border-radius: var(--card-r); }
+.u-lab-badge { left: auto; right: 0; bottom: 0; width: 164px; height: 164px; border-width: 12px; rotate: none; }
+.u-lab-badge b { font-size: 50px; }
+.u-lab-badge span { max-width: 104px; font-size: 12.5px; }
+@media (max-width: 1000px) { .u-lab { padding: 0; } }
+@media (max-width: 640px) {
+  .u-lab { padding: 0; gap: 28px; }
+  .u-lab-visual { padding: 0 16px 16px 0; }
+  .u-lab-badge { width: 124px; height: 124px; border-width: 8px; left: auto; right: 0; bottom: 0; }
+  .u-lab-badge b { font-size: 34px; }
+  .u-lab-badge span { font-size: 11.5px; max-width: 88px; }
+}
+
+/* ---------- FAQ ---------- */
+.faq summary .plus { background: var(--cream); border-color: var(--line); }
+
+/* ---------- Instagram ---------- */
+.u-ig-badge { border-radius: 50%; background: var(--b-o1); color: var(--ink); }
+
+/* ---------- Visit and map ---------- */
+.u-phone { background: var(--surface); }
+.u-links a { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.u-visit-card { padding-top: 42px; }
+.map-card { align-content: end; }
+
+/* ---------- Closing banner and footer ---------- */
+.cta-banner { padding-top: 50px; }
+.socials a { background: var(--surface); }
+
+/* ---------- Services page: real doctor photos, otherwise a MercyMed tile with the sun ---------- */
+.svc-media--tile { background: var(--tint); color: var(--ink); }
+.svc-sun { width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; background: var(--b-sun); border: 12px solid var(--b-o1); }
+.svc-media--tile .svc-sun svg { width: 40px; height: 40px; stroke-width: 1.7; }
+.svc-badge { border-radius: 50%; background: var(--b-o1); color: var(--ink); box-shadow: none; }
+.svc-media img { object-position: center 22%; }
+.how-steps li > .opt-icon { background: var(--b-o1); color: var(--ink); }
+.how-num { background: var(--surface); color: var(--ink); }
+.how-steps li:nth-child(1) .how-num { background: var(--b-o1); }
+.how-steps li:nth-child(2) .how-num { background: var(--b-o2); }
+.how-steps li:nth-child(3) .how-num { background: var(--b-o3); }
+@media (max-width: 640px) {
+  .svc-sun { width: 68px; height: 68px; border-width: 8px; }
+  .svc-media--tile .svc-sun svg { width: 28px; height: 28px; }
+}
+
+/* ---------- Icons always sit in circles: brand orange for features, tint for details ---------- */
+.contact-item .opt-icon, .doc-card--cta .opt-icon { border-radius: 50%; }
+
+/* ---------- Phone bar: room for "Позвонить" and "WhatsApp" on 375 px phones ---------- */
+@media (max-width: 420px) {
+  .action-bar { gap: 6px; padding-inline: 8px; }
+  .action-bar a { padding: 0 6px; gap: 5px; }
+  .action-bar svg { width: 16px; height: 16px; }
+}

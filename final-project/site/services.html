@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Services — MercyMed</title>
+  <meta name="description" content="MercyMed is an international family clinic in Bishkek: family medicine, pediatrics, women’s health, tests on site and mobile clinics in the regions.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fff6e8">
+  <meta property="og:title" content="Services — MercyMed">
+  <meta property="og:image" content="assets/img/mercymed-logo.png">
+  <link rel="icon" href="assets/img/favicon.png">
+  <!-- Page changes animate (motion.css). The opt-in is inline so the browser sees it before the new page first paints,
+       and the page first paints only once app.js has drawn the header (#page-ready, after the scripts), so the header
+       takes part in the change instead of popping in. -->
+  <style>@view-transition { navigation: auto; }</style>
+  <link rel="expect" href="#page-ready" blocking="render">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Rubik:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/ultimate.css">
+  <link rel="stylesheet" href="assets/css/mercymed.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+</head>
+<body data-page="services" data-title="title.services">
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="svc-hero" aria-labelledby="page-t">
+      <div class="wrap svc-hero-grid">
+        <div class="svc-hero-copy" data-enter>
+          <h1 id="page-t" data-i18n="svc.title"></h1>
+          <p data-i18n="svc.sub"></p>
+          <div class="svc-find">
+            <div class="svc-search">
+              <span data-icon="search"></span>
+              <label class="visually-hidden" for="svc-q" data-i18n="sf.searchLabel"></label>
+              <input id="svc-q" type="search" autocomplete="off" data-i18n-attr="placeholder:sf.search">
+            </div>
+            <!-- Who or what the service is for: a dropdown, so more groups can be added without the page growing -->
+            <div class="svc-filter" data-svc-filter-box>
+              <span data-icon="filter"></span>
+              <label class="visually-hidden" for="svc-f" data-i18n="sf.filter"></label>
+              <select id="svc-f" data-svc-filter></select>
+            </div>
+          </div>
+        </div>
+        <aside class="start-card" aria-labelledby="start-t">
+          <div class="avatars">
+            <img src="assets/img/irina-pak.jpg" alt="" width="56" height="56">
+            <img src="assets/img/nasyikat-dononbaeva.jpg" alt="" width="56" height="56">
+            <img src="assets/img/jonathan-williams.jpg" alt="" width="56" height="56">
+          </div>
+          <h2 id="start-t" data-i18n="svc.cta.title"></h2>
+          <p data-i18n="svc.cta.sub"></p>
+          <div class="btns">
+            <a class="btn" href="book.html?service=family"><span data-i18n="sf.startBtn"></span><span data-icon="arrow"></span></a>
+            <a class="btn btn--light btn--wa-soft" href="https://wa.me/996770231813" rel="noopener" target="_blank"><span data-icon="whatsapp"></span><span data-i18n="cta.whatsapp"></span></a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--white svc-list" aria-labelledby="page-t">
+      <div class="wrap svc-layout">
+        <nav class="svc-nav" data-svc-nav data-i18n-attr="aria-label:sf.jump"></nav>
+        <div>
+          <p class="svc-count" data-svc-count aria-live="polite"></p>
+          <div data-services></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="how-t">
+      <div class="wrap">
+        <div class="section-head"><div><h2 id="how-t" data-i18n="sf.how.title"></h2><p data-i18n="sf.how.sub"></p></div></div>
+        <ol class="how-steps">
+          <li><span class="how-num">1</span><span class="opt-icon" data-icon="stethoscope"></span><h3 data-i18n="sf.how.1"></h3><p data-i18n="sf.how.1d"></p></li>
+          <li><span class="how-num">2</span><span class="opt-icon" data-icon="flask"></span><h3 data-i18n="sf.how.2"></h3><p data-i18n="sf.how.2d"></p></li>
+          <li><span class="how-num">3</span><span class="opt-icon" data-icon="message"></span><h3 data-i18n="sf.how.3"></h3><p data-i18n="sf.how.3d"></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cta-t">
+      <div class="wrap">
+        <div class="cta-banner">
+          <div class="logo-badge"><img src="assets/img/mercymed-logo.png" alt="MercyMed" width="150" height="129"></div>
+          <div>
+            <h2 id="cta-t" data-i18n="cta.title"></h2>
+            <p data-i18n="cta.sub"></p>
+            <div class="btns">
+              <a class="btn" href="book.html"><span data-i18n="cta.online"></span><span data-icon="arrow"></span></a>
+              <a class="btn btn--light btn--wa-soft" href="https://wa.me/996770231813" rel="noopener" target="_blank"><span data-icon="whatsapp"></span><span data-i18n="cta.whatsapp"></span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/i18n-ultimate.js"></script>
+  <script src="assets/js/app.js"></script>
+  <span id="page-ready" hidden></span>
+</body>
+</html>

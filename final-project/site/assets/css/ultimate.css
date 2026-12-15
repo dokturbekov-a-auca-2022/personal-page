@@ -1,0 +1,602 @@
+/* MercyMed "ultimate" layer, loaded after site.css. Built from Dr. Lukas's feedback on the six team sites (2 Dec 2026):
+   a bigger logo that says "medical centre", flags that stay visible on phones, one booking label, a sticky phone bar,
+   one booking form with a WhatsApp preview, compact phone pages and sideways rows with arrows. */
+
+/* WhatsApp green darkened so white button text passes WCAG AA (5.4:1). */
+:root { --wa: #157a40; }
+.btn--wa { --bg-h: #106636; }
+
+/* ---------- Header ---------- */
+.brand { align-items: center; gap: 16px; text-decoration: none; color: var(--ink); }
+.brand img { height: 90px; }
+.brand-text { display: grid; gap: 3px; max-width: 168px; padding-left: 16px; border-left: 2px solid var(--line-strong); }
+.brand-text b { font: 600 17px/1.15 var(--font-head); letter-spacing: -0.01em; }
+.brand-text span { font-size: 13px; line-height: 1.3; color: var(--muted); }
+.util-brand { display: none; color: #fff; font-weight: 600; }
+.header-book svg { width: 18px; height: 18px; }
+
+.lang-switch button { display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; }
+.flag { flex: none; width: 21px; height: 15px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(43, 44, 46, .18); }
+.lang-switch button[aria-pressed="true"] .flag { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .9); }
+.lang-switch--full { align-self: stretch; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lang-switch--full button { justify-content: center; min-height: 48px; font-size: 15px; padding: 0 8px; }
+/* Smallest phones: the flag above the name, so "Кыргызча" fits its third of the menu at 320px */
+@media (max-width: 359px) {
+  .mobile-menu .lang-switch--full { align-self: stretch; } /* still the menu's full width */
+  .lang-switch--full button { flex-direction: column; gap: 4px; min-height: 58px; padding: 6px 4px; font-size: 14px; }
+}
+.mobile-menu-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+@media (max-width: 1400px) { .brand-text { max-width: 150px; } .brand-text b { font-size: 16px; } }
+@media (max-width: 1300px) { .header-row { gap: 14px; } .header-actions { gap: 10px; } .pill-nav a { padding: 0 11px; } }
+@media (max-width: 1180px) {
+  .brand img { height: 70px; }
+  .header-actions .header-book { display: inline-flex; }
+  .util-left .util-item:nth-child(2) { display: inline-flex; }
+  .util-left .util-item:nth-child(3) { display: none; }
+}
+@media (max-width: 900px) { .header-actions .header-book { display: none; } }
+@media (max-width: 720px) {
+  .brand-text { display: none; }
+  .util .wrap { justify-content: space-between; }
+  .util-left { display: flex; }
+  .util-left .util-item { display: none; }
+  .util-left .util-brand { display: inline-flex; }
+}
+@media (max-width: 640px) {
+  .brand img { height: 60px; }
+  .header-actions .menu-btn span { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; }
+}
+@media (max-width: 480px) {
+  .header-actions .lang-switch button { min-width: 40px; padding: 0 9px; }
+  .header-actions .lang-code { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 360px) {
+  .header-actions .menu-btn { padding: 0 11px; }
+  .header-actions .menu-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .brand img { height: 56px; }
+}
+
+/* ---------- Phone action bar ---------- */
+.action-bar { display: none; }
+@media (max-width: 900px) {
+  .action-bar {
+    position: fixed; z-index: 60; left: 0; right: 0; bottom: 0;
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 8px; /* no button narrower than its label */
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, .96); backdrop-filter: saturate(1.4) blur(10px);
+    border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgba(43, 44, 46, .08);
+    transition: transform .28s var(--ease), visibility 0s linear 0s;
+  }
+  /* Tucked away while the hero's own Book and WhatsApp buttons are on screen */
+  .action-bar.is-tucked { transform: translateY(110%); visibility: hidden; transition: transform .28s var(--ease), visibility 0s linear .28s; }
+  .action-bar a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 0 10px; border-radius: 999px; font: 600 15px/1.1 var(--font-body); text-decoration: none; text-align: center; transition: transform .15s var(--ease), background-color .15s; }
+  .action-bar a:active { transform: scale(.97); }
+  .action-bar svg { flex: none; width: 18px; height: 18px; }
+  .ab-book { background: var(--orange); color: var(--ink); }
+  .ab-call { background: var(--cream); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .ab-wa { background: var(--wa); color: #fff; }
+  body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 380px) {
+  .action-bar { gap: 6px; padding-inline: 8px; }
+  .action-bar a { padding: 0 6px; font-size: 14px; }
+  .ab-book svg, .ab-call svg { display: none; } /* the WhatsApp logo stays: it shows at a glance where that button goes */
+}
+
+/* ---------- Hero with the doctors orbit ---------- */
+.u-hero { position: relative; overflow: hidden; padding-block: 24px 44px; }
+.u-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 64px; align-items: center; }
+.u-hero .hero-copy { gap: 20px; max-width: 640px; }
+.hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-btns .btn--wa svg, .hero-btns .btn svg { width: 18px; height: 18px; }
+/* Hero: "Book a visit" is the one solid button; WhatsApp is the light second choice, its icon keeps the WhatsApp green */
+.btn--wa-soft svg { color: var(--wa); }
+.btn--wa-soft .i-whatsapp { color: #25d366; } /* WhatsApp's own green for the logo on light buttons; on green buttons it is white */
+/* Hero facts on wider screens: two even rows of two, so no chip is ever left alone on a line
+   (the widest pair needs 415 px; the narrowest row here is 430 px). Up to 900 px they scroll sideways in one row. */
+@media (width > 900px) { .u-hero .fact-chips { display: grid; grid-template-columns: repeat(2, max-content); justify-content: start; } }
+.u-hero-visual { display: grid; justify-items: center; gap: 4px; min-width: 0; }
+.u-orbit { position: relative; width: min(100%, 500px); aspect-ratio: 1; isolation: isolate; }
+.u-orbit::before { content: ""; position: absolute; inset: 9%; border: 2px dashed var(--orange-1); border-radius: 50%; }
+.u-orbit::after { content: ""; position: absolute; inset: 18%; background: var(--tint); border-radius: 50%; z-index: -1; }
+.u-orbit .sun { right: 3%; top: 3%; bottom: auto; width: 21%; height: 21%; z-index: -2; }
+/* The faces settle in from 92% (not from far smaller), 400 ms each, 40 ms apart: the hero is complete by about 0.7 s */
+@keyframes u-pop { from { opacity: 0; scale: .92; } to { opacity: 1; scale: 1; } }
+.u-face {
+  position: absolute; left: var(--x); top: var(--y); width: var(--s); aspect-ratio: 1; translate: -50% -50%;
+  border-radius: 50%; padding: 5px; background: #fff; box-shadow: var(--shadow);
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), background-color .2s;
+  animation: u-pop .4s var(--ease) both; animation-delay: calc(var(--i, 0) * 40ms + 80ms);
+}
+.u-face img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 25%; }
+@media (hover: hover) and (pointer: fine) { .u-face:hover { transform: translateY(-3px) scale(1.04); box-shadow: var(--shadow-lg); background: var(--orange); } }
+.u-face:focus-visible { outline-offset: 4px; border-radius: 50%; }
+.u-face--main { --x: 50%; --y: 49%; --s: 46%; padding: 8px; background: var(--orange-1); }
+.u-face--1 { --x: 50%; --y: 10%; --s: 19%; --i: 1; }
+.u-face--2 { --x: 86%; --y: 30%; --s: 20%; --i: 2; }
+.u-face--3 { --x: 86%; --y: 69%; --s: 18%; --i: 3; }
+.u-face--4 { --x: 14%; --y: 69%; --s: 20%; --i: 4; }
+.u-face--5 { --x: 14%; --y: 30%; --s: 18%; --i: 5; }
+.u-face-name { position: absolute; left: 50%; top: calc(100% + 6px); translate: -50% 0; padding: 6px 10px; border-radius: 999px; background: var(--ink); color: #fff; font: 600 12.5px/1 var(--font-body); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 3; }
+.u-face:focus-visible .u-face-name { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .u-face:hover .u-face-name { opacity: 1; } }
+@media (max-width: 640px) { .u-face-name { display: none; } } /* no hover on phones; the link's label names the doctor */
+.u-orbit .hero-sticker { display: inline-flex; left: 50%; top: 73%; bottom: auto; translate: -50% 0; transform: rotate(-2deg); white-space: nowrap; animation: u-pop .4s var(--ease) .3s both; }
+.u-orbit-hint { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.u-orbit-hint svg { width: 16px; height: 16px; color: var(--link); }
+
+/* What makes MercyMed different */
+.u-why { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+.u-why-item { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; background: var(--surface); border-radius: 22px; min-width: 0; }
+.u-why-icon { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--tint); color: var(--link); }
+.u-why-icon svg { width: 22px; height: 22px; }
+.u-why-item--accent .u-why-icon { background: var(--orange); color: var(--ink); }
+.u-why-item h3 { font: 600 17px/1.25 var(--font-head); letter-spacing: -0.01em; }
+.u-why-item p { margin-top: 3px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.u-why-item > div { min-width: 0; }
+
+@media (max-width: 1180px) {
+  .u-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .u-orbit { width: min(100%, 440px); }
+  .u-why { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .u-hero { padding-block: 12px 32px; }
+  .hero-btns .btn { flex: 1 1 100%; }
+  .u-orbit { width: min(100%, 360px); }
+  .u-orbit .hero-sticker { top: 74%; font-size: 11px; }
+  .u-why { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 20px; }
+  .u-why-item { align-items: center; gap: 14px; padding: 12px 16px; border-radius: 18px; }
+  .u-why-icon { width: 40px; height: 40px; border-radius: 50%; }
+  .u-why-item h3 { font-size: 16px; }
+  .u-why-item p { font-size: 13.5px; }
+}
+
+/* Press feedback on the cards that are links (their whole surface is the tap target on phones) */
+a.u-why-item:active { transform: scale(.98); transition-duration: .12s; }
+.u-face:active { transform: scale(.96); transition-duration: .12s; }
+
+/* ---------- What we can help with: open columns ----------
+   Six photo columns. One is open with its text; the others keep their name on a white label, so it reads on any photo.
+   app.js opens the column under the mouse or the keyboard focus. Below 1160px there is no room to open one, so the same
+   cards sit in a grid, each with its label. --x is where the photo is held: --x for the narrow column, --x-open when open. */
+.u-cols { --closed: clamp(140px, 11.7cqw, 156px); --open: calc(100cqw - 5 * var(--closed) - 60px); container-type: inline-size; display: flex; gap: 12px; }
+.u-col { position: relative; flex: 0 0 var(--closed); min-width: 0; height: clamp(460px, 40vw, 560px); overflow: hidden; border-radius: var(--card-r); background: var(--sand); color: var(--ink); text-decoration: none; isolation: isolate; transition: flex-basis .45s var(--ease), transform .12s var(--ease); }
+.u-col.is-open { flex-basis: var(--open); color: #fff; }
+.u-col:active { transform: scale(.99); }
+.u-col > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: var(--x, 50%) var(--y, 50%); transition: object-position .45s var(--ease); }
+.u-col.is-open > img { object-position: var(--x-open, 50%) var(--y, 50%); }
+.u-col::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 34%, rgb(20 21 23 / .62) 62%, rgb(20 21 23 / .94)); opacity: 0; transition: opacity .3s; }
+.u-col.is-open::after { opacity: 1; }
+.u-col[data-service="pediatrics"] { --x: 62%; --x-open: 52%; --y: 58%; }
+.u-col[data-service="family"] { --x: 68%; --x-open: 70%; }
+.u-col[data-service="womens"] { --x: 69%; --x-open: 42%; }
+.u-col[data-service="checkup"] { --x: 72%; --x-open: 50%; --y: 28%; }
+.u-col[data-service="home"] { --x: 72%; --x-open: 56%; }
+
+.u-col-text { position: absolute; left: 8px; right: 8px; bottom: 8px; display: grid; justify-items: start; gap: 8px; padding: 12px 8px 14px; background: #fff; border-radius: calc(var(--card-r) - 8px); }
+.u-col-icon { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--b-o1); color: var(--ink); }
+.u-col-icon svg { width: 18px; height: 18px; }
+.u-col h3 { font-size: 16px; line-height: 1.25; overflow-wrap: break-word; }
+.u-col-more { display: none; }
+/* The open text is laid out at its final width at once, so no line re-wraps while the column grows around it */
+.u-col.is-open .u-col-text { left: 0; right: auto; bottom: 0; width: var(--open); gap: 12px; padding: 28px; background: none; border-radius: 0; }
+.u-col.is-open h3 { font-size: 34px; line-height: 1.15; }
+.u-col.is-open .u-col-more { display: grid; gap: 18px; justify-self: stretch; animation: u-col-in .3s .14s var(--ease) both; }
+@keyframes u-col-in { from { opacity: 0; translate: 0 8px; } }
+.u-col-more p { max-width: 44ch; font-size: 16px; line-height: 1.5; color: rgb(255 255 255 / .92); }
+.u-col-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.u-col-count { font-size: 14px; font-weight: 500; color: rgb(255 255 255 / .88); }
+.u-col-go { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; background: var(--orange); color: var(--ink); font-weight: 700; font-size: 15px; white-space: nowrap; }
+.u-col-go svg { display: block; width: 18px; height: 18px; transition: transform .18s var(--ease); }
+@media (hover: hover) and (pointer: fine) { .u-col:hover .u-col-go svg { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .u-col, .u-col > img, .u-col::after { transition: none; } .u-col.is-open .u-col-more { animation: none; } }
+
+/* No room to open a column: a grid, every card with its label */
+@media (max-width: 1159px) {
+  .u-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .u-col, .u-col.is-open { height: 270px; color: var(--ink); }
+  .u-col.is-open::after { opacity: 0; }
+  .u-col.is-open > img, .u-col > img { object-position: var(--x-open, 50%) var(--y, 50%); }
+  .u-col .u-col-text, .u-col.is-open .u-col-text { left: 8px; right: 8px; bottom: 8px; width: auto; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 10px; padding: 10px 12px; background: #fff; border-radius: calc(var(--card-r) - 8px); }
+  .u-col h3, .u-col.is-open h3 { font-size: 16px; line-height: 1.25; }
+  .u-col.is-open .u-col-more { display: none; }
+}
+@media (max-width: 640px) {
+  .u-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .u-col, .u-col.is-open { height: 136px; border-radius: 18px; }
+  .u-col .u-col-text, .u-col.is-open .u-col-text { left: 6px; right: 6px; bottom: 6px; column-gap: 8px; padding: 6px 8px; border-radius: 13px; }
+  .u-col-icon { width: 28px; height: 28px; }
+  .u-col-icon svg { width: 15px; height: 15px; }
+  .u-col h3, .u-col.is-open h3 { font-size: 14px; line-height: 1.2; }
+}
+/* The narrowest cards: the name takes the whole label, so long Russian and Kyrgyz words are not cut */
+@media (max-width: 359px), (min-width: 641px) and (max-width: 760px) {
+  .u-col .u-col-text, .u-col.is-open .u-col-text { grid-template-columns: minmax(0, 1fr); }
+  .u-col-icon { display: none; }
+}
+
+/* ---------- Booking: Figma concept 62, "the sign at night" ----------
+   A photo of the clinic's lit sign fills the right of the section and its black carries on behind the form, which sits
+   on a cream card with the logo's six colours along the top. Under 1160 px the photo is a band above the card. */
+.section.night { position: relative; overflow: clip; padding-block: 52px; background: #050506; }
+.night-photo { position: absolute; inset: 0 0 auto calc(max(var(--gutter), (100% - var(--wrap)) / 2) + clamp(520px, 45vw, 600px) - 52px); height: min(100%, 960px); } /* a very tall card must not blow the photo up */
+.night-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 18% 45%; }
+.night-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #050506, rgb(5 5 6 / 0) 120px), linear-gradient(0deg, #050506, rgb(5 5 6 / 0) 96px); }
+.night-credit { position: absolute; z-index: 1; right: 14px; top: 14px; padding: 3px 10px; border-radius: 999px; background: rgb(0 0 0 / .7); color: #fff; font-size: 12.5px; font-weight: 600; }
+.night .wrap { position: relative; }
+.night-card { width: clamp(520px, 45vw, 600px); max-width: 100%; padding: 38px 36px 24px; border-radius: 28px; color: var(--ink); box-shadow: 0 20px 56px rgb(0 0 0 / .45);
+  background: linear-gradient(90deg, #ed1c24 0 16.66%, #f15a29 0 33.33%, #f37b21 0 50%, #f7941d 0 66.66%, #fbb040 0 83.33%, #fff200 0) top / 100% 10px no-repeat, var(--cream); }
+.night-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: start; margin-bottom: 20px; }
+.night-head :is(h1, h2) { font: 800 42px/1.1 var(--font-head); letter-spacing: -.01em; }
+.night-head img { grid-area: 1 / 2 / span 2; width: 66px; height: auto; }
+.night-head p { font-size: 15px; line-height: 1.45; color: var(--muted); }
+
+.bk-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; border-radius: 16px; outline: none; }
+@keyframes u-flash { 0%, 100% { outline-color: transparent; } 20%, 60% { outline-color: var(--orange); } }
+.bk-form.is-flash { outline: 3px solid transparent; outline-offset: 14px; animation: u-flash 1.4s var(--ease); }
+.night-card .bkd-set { gap: 6px; }
+.night-card .bkd-set legend { margin-bottom: 6px; }
+/* Two fields in a row share their label, field and error lines, so the fields stay level when a label wraps */
+.night-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+.night-two > .bkd-set { grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+.night-two label { align-self: end; margin-bottom: 6px; }
+.night-card .bkd-chips { gap: 7px; }
+.night-card .bkd-chip span { min-height: 44px; padding: 0 14px; font-size: 14px; }
+.night-card .bkd-chip input:checked + span { background: var(--orange); border-color: var(--orange); color: var(--ink); font-weight: 600; }
+.night-card .bkd-select select { min-height: 46px; border-radius: 12px; }
+.night-card .bkd-select select.is-empty { border: 1.5px solid var(--line); }
+.night-card :is(input[data-typed], textarea) { width: 100%; min-width: 0; min-height: 46px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
+.night-card textarea[data-typed] { padding-block: 10px; line-height: 1.4; resize: none; field-sizing: content; }
+.night-card :is(input, textarea)::placeholder { color: #76787b; opacity: 1; }
+.night-card :is(input[data-typed], textarea, select):focus-visible { outline: 3px solid var(--link); outline-offset: 1px; }
+.night-card :is(input[data-typed], textarea, select)[aria-invalid="true"] { border-color: #a3170f; }
+.night-card .btn--wa { min-height: 58px; font-size: 17px; }
+.night-after, .night-privacy { font-size: 13px; line-height: 1.45; color: var(--muted); text-align: center; }
+.night-privacy { display: flex; justify-content: center; gap: 7px; margin-top: -8px; }
+.night-privacy svg { flex: none; width: 14px; height: 14px; margin-top: 2px; }
+@media (hover: hover) and (pointer: fine) { .night-card .bkd-chip span { min-height: 38px; } }
+
+.bk-err { display: flex; align-items: center; gap: 8px; margin-top: 6px; color: #a3170f; font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.bk-err svg { flex: none; width: 18px; height: 18px; }
+.bk-err[hidden], [data-syn-note][hidden] { display: none; }
+.bk-status:empty { display: none; }
+.bk-status { display: flex; gap: 8px; align-items: flex-start; padding: 12px 14px; border-radius: 16px; background: #e3f5e9; color: #145a32; font-size: 14.5px; font-weight: 600; }
+.bk-status svg { flex: none; margin-top: 2px; }
+.copy-btn { font-variant-numeric: tabular-nums; }
+.copy-btn.is-copied { --bg: var(--tint); box-shadow: inset 0 0 0 2px var(--orange); }
+
+@media (max-width: 1159px) {
+  .section.night { padding-block: 0 36px; }
+  .night-photo { position: relative; inset: auto; height: clamp(240px, 52vw, 440px); }
+  .night-photo img { object-position: 50% 30%; }
+  .night-photo::after { background: linear-gradient(0deg, #050506, rgb(5 5 6 / 0) 96px); }
+  .night .wrap { margin-top: -32px; }
+  .night-card { width: 100%; max-width: 640px; margin-inline: auto; }
+}
+@media (max-width: 640px) {
+  .night-card { padding: 30px 18px 20px; border-radius: 22px; }
+  .night-head { gap: 6px 12px; margin-bottom: 16px; }
+  .night-head :is(h1, h2) { font-size: 30px; }
+  .night-head img { width: 52px; }
+}
+@media (max-width: 560px) {
+  .night-two { display: flex; flex-direction: column; gap: 14px; }
+}
+@media (max-width: 359px) {
+  .night-head :is(h1, h2) { font-size: 27px; }
+  .night-card .bkd-chip span { padding: 0 11px; }
+}
+
+/* ---------- Doctors strip ---------- */
+.section-head > .u-strip-ctrl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; max-width: none; }
+.u-strip-ctrl .link-arrow { margin-left: 10px; }
+.u-arrow { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); display: grid; place-items: center; cursor: pointer; transition: background-color .15s, border-color .15s, transform .15s var(--ease); }
+.u-arrow svg { width: 22px; height: 22px; }
+@media (hover: hover) and (pointer: fine) { .u-arrow:hover:not(:disabled) { background: var(--orange); border-color: var(--orange); transform: translateY(-1px); } }
+.u-arrow:active:not(:disabled) { transform: translateY(1px); }
+.u-arrow:disabled { opacity: .35; cursor: default; }
+.u-strip-pos { min-width: 70px; text-align: center; font-size: 14.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.u-strip-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 20px) / 4); column-gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding: 4px 2px 10px; margin: -4px -2px 0; }
+.u-strip-track::-webkit-scrollbar { display: none; }
+.u-doc { scroll-snap-align: start; display: flex; flex-direction: column; min-width: 0; background: var(--surface); border-radius: 28px; overflow: hidden; transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+@media (hover: hover) and (pointer: fine) { .u-doc:hover { transform: translateY(-2px); box-shadow: var(--shadow); } }
+.u-doc-photo { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: var(--sand); }
+.u-doc-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transition: transform .4s var(--ease); }
+@media (hover: hover) and (pointer: fine) { .u-doc:hover .u-doc-photo img { transform: scale(1.03); } }
+.u-doc-body { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 18px; }
+.u-doc-body h3 { font-size: 19px; }
+.u-doc-body .doc-role { margin-bottom: 10px; }
+.u-doc-body .btn { margin-top: auto; align-self: flex-start; }
+/* Doctor cards: a light "Book a visit" that turns orange while its card is hovered (one solid orange per screen, not ten) */
+@media (hover: hover) and (pointer: fine) { .u-doc:hover .btn--light, .doc-card:not(.doc-card--cta):hover .btn--light { --bg: var(--orange); --bg-h: var(--orange-hover); box-shadow: none; } }
+/* The progress bar follows the scroll 1:1 (moved with transform by app.js, no transition, so it never trails the finger) */
+.u-strip-bar { position: relative; height: 4px; margin-top: 16px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.u-strip-bar span { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 2px; background: var(--orange); }
+@media (max-width: 1180px) { .u-strip-track { grid-auto-columns: calc((100% - 2 * 16px) / 3); column-gap: 16px; } }
+@media (max-width: 900px) { .u-strip-track { grid-auto-columns: calc((100% - 16px) / 2.3); } }
+@media (max-width: 640px) {
+  .u-strip-track { grid-auto-columns: 58%; column-gap: 12px; }
+  .u-doc { border-radius: 22px; }
+  .u-doc-body { padding: 12px 12px 14px; }
+  .u-doc-body h3 { font-size: 16px; }
+  .u-doc-body .doc-role { font-size: 13px; margin-bottom: 8px; }
+  .u-doc-body .btn { align-self: stretch; padding-inline: 12px; font-size: 14px; }
+  .u-arrow { width: 44px; height: 44px; }
+}
+
+/* ---------- Lab band ---------- */
+.u-lab { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; align-items: center; padding: 48px 56px; border-radius: 48px; background: var(--orange); }
+.u-lab-copy { display: grid; gap: 18px; justify-items: start; min-width: 0; }
+.u-lab-copy > p { font-size: 18px; font-weight: 500; max-width: 580px; }
+.u-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; width: 100%; }
+.u-steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 2px 14px; padding: 14px 16px; border-radius: 20px; background: rgba(255, 255, 255, .6); }
+.u-steps .n { grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; font: 600 17px/1 var(--font-head); }
+.u-steps b { font: 600 17px/1.3 var(--font-head); }
+.u-steps li > span:last-child { font-size: 14.5px; line-height: 1.45; }
+.u-lab-note { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 500; }
+.u-lab-note svg { flex: none; width: 18px; height: 18px; }
+.u-lab-visual { position: relative; min-width: 0; }
+.u-lab-visual img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; border-radius: 32px; }
+.u-lab-badge { position: absolute; left: -26px; bottom: -22px; width: 168px; height: 168px; border-radius: 50%; background: var(--yellow); display: grid; place-content: center; justify-items: center; text-align: center; box-shadow: var(--shadow-lg); rotate: -8deg; }
+.u-lab-badge b { font: 600 54px/.95 var(--font-head); letter-spacing: -0.04em; }
+.u-lab-badge span { max-width: 118px; margin-top: 4px; font-size: 13px; font-weight: 600; line-height: 1.2; }
+@media (max-width: 1000px) {
+  .u-lab { grid-template-columns: minmax(0, 1fr); padding: 32px; gap: 32px; border-radius: 36px; }
+  .u-lab-visual { max-width: 520px; }
+}
+@media (max-width: 640px) {
+  .u-lab { padding: 24px 18px 28px; border-radius: 30px; }
+  .u-lab-copy > p { font-size: 16.5px; }
+  .u-lab-copy .btn { width: 100%; }
+  .u-lab-badge { left: 12px; bottom: -18px; width: 124px; height: 124px; }
+  .u-lab-badge b { font-size: 40px; }
+  .u-lab-badge span { font-size: 11.5px; max-width: 92px; }
+}
+
+/* ---------- FAQ in two columns ---------- */
+.u-faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; align-items: start; }
+.u-faq .faq summary { font-size: 18px; }
+@media (max-width: 900px) { .u-faq { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Instagram ---------- */
+.u-ig { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
+.u-ig-copy { display: grid; gap: 16px; justify-items: start; min-width: 0; }
+.u-ig-handle { display: inline-flex; align-items: center; gap: 12px; font: 600 18px/1.2 var(--font-head); }
+.u-ig-badge { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--ink); color: #fff; }
+.u-ig-badge svg { width: 26px; height: 26px; }
+.u-ig-handle small { display: block; font: 500 14px/1.3 var(--font-body); color: var(--muted); }
+.u-ig-copy > p { color: var(--muted); font-size: 17px; }
+.u-ig-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; border-radius: 24px; }
+.u-ig-grid span { overflow: hidden; border-radius: 20px; background: var(--sand); }
+.u-ig-grid span:first-child { grid-row: span 2; }
+.u-ig-grid img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 25%; transition: transform .4s var(--ease); }
+.u-ig-grid span:first-child img { aspect-ratio: auto; }
+@media (hover: hover) and (pointer: fine) { .u-ig-grid:hover img { transform: scale(1.03); } }
+@media (max-width: 900px) { .u-ig { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+
+/* ---------- Visit ---------- */
+.u-visit { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 24px; align-items: stretch; }
+.u-visit-card { display: grid; gap: 22px; align-content: start; padding: 36px 40px; border-radius: 36px; background: var(--surface); min-width: 0; }
+.u-visit-top { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.u-visit-top img { height: 128px; width: auto; }
+.u-visit-top > div { display: grid; gap: 12px; justify-items: start; min-width: 0; }
+.open-status { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--sand); font-size: 14.5px; font-weight: 600; }
+.open-status .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #b8443a; }
+.open-status[data-state="open"] .dot { background: #157a40; }
+.open-status[data-state="lunch"] .dot { background: var(--orange); }
+.u-facts { display: grid; margin: 0; }
+.u-facts > div { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.u-facts > div:last-child { border-bottom: 0; }
+.u-facts dt { color: var(--link); padding-top: 2px; }
+.u-facts dt svg { width: 22px; height: 22px; }
+.u-facts dd { margin: 0; font-weight: 500; }
+.u-facts dd small { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
+.u-phone { display: grid; gap: 10px; padding: 18px 20px; border-radius: 24px; background: var(--tint); }
+.u-phone small { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.u-phone-big { justify-self: start; font: 600 30px/1.1 var(--font-head); letter-spacing: -0.01em; text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .u-phone-big:hover { text-decoration: underline; text-underline-offset: 5px; } }
+.u-phone .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.u-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.u-links a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--cream); font-size: 14.5px; font-weight: 600; text-decoration: none; transition: background-color .15s; }
+@media (hover: hover) and (pointer: fine) { .u-links a:hover { background: var(--tint); } }
+.u-links svg { width: 17px; height: 17px; color: var(--link); }
+.u-visit .map-card { min-height: 100%; border-radius: 36px; }
+@media (max-width: 1000px) { .u-visit { grid-template-columns: minmax(0, 1fr); } .u-visit .map-card { min-height: 320px; } }
+@media (max-width: 640px) {
+  .u-visit-card { padding: 24px 18px; border-radius: 28px; }
+  .u-visit-top img { height: 96px; }
+  .u-phone-big { font-size: 25px; }
+  .u-phone .btns .btn { flex: 1 1 auto; }
+}
+
+/* ---------- Doctors page: popular searches and the tags note ---------- */
+.doc-pop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.doc-pop > span { font-size: 14px; font-weight: 600; color: var(--muted); }
+.chip--sm { min-height: 44px; padding: 0 14px; font-size: 14px; background: var(--surface); }
+.syn-note { margin-bottom: 20px; }
+
+/* ---------- Closing banner: the logo stands on its own, with no shape behind it ---------- */
+.cta-banner { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.logo-badge { width: auto; height: auto; border-radius: 0; background: none; box-shadow: none; }
+.logo-badge img { width: 190px; }
+.cta-banner .btn--light { --bg: var(--cream); }
+@media (max-width: 900px) { .logo-badge img { width: 140px; } }
+
+/* ---------- Contact page extras ---------- */
+.contact-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.contact-item .contact-actions a { color: inherit; min-height: 44px; }
+.contact-item .contact-actions .btn--wa { color: #fff; }
+
+/* ---------- Why items are links; the FAQ "more" link ---------- */
+a.u-why-item { color: inherit; text-decoration: none; transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+@media (hover: hover) and (pointer: fine) { a.u-why-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); } }
+@media (hover: hover) and (pointer: fine) { a.u-why-item:hover h3 { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; } }
+.u-faq-more { display: none; }
+
+/* ---------- Shorter phone pages (Dr. Lukas: compact phone versions) ---------- */
+@media (max-width: 640px) {
+  .u-why-item p { display: none; }
+  .u-steps li { align-items: center; padding: 10px 12px; }
+  .u-steps .n { grid-row: auto; width: 34px; height: 34px; font-size: 15px; }
+  .u-steps li > span:last-child { display: none; }
+  .u-lab-visual img { aspect-ratio: 16 / 10; border-radius: 24px; }
+  .u-faq > .faq:nth-child(2) { display: none; }
+  .u-faq-more { display: inline-flex; margin-top: 8px; }
+  .u-visit .map-card { display: none; }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+/* ---------- Header fit in all three languages (Kyrgyz labels are the longest) ---------- */
+.header-actions .lang-switch button { min-width: 42px; padding: 0 10px; }
+.header-actions .lang-code { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 1500px) { .pill-nav a { padding: 0 14px; } }
+@media (width > 1180px) and (max-width: 1300px) {
+  .brand-text { display: none; }
+  .util-brand { display: inline-flex; }
+}
+
+/* ---------- Services page: two columns on phones ---------- */
+@media (max-width: 640px) {
+  .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .svc-tile { border-radius: 22px; }
+  .svc-tile-body { padding: 12px 12px 14px; gap: 6px; }
+  .svc-tile-body h3 { font-size: 16px; }
+  .svc-tile-body p { font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .svc-tile .svc-who { display: none; }
+  .svc-badge { left: 10px; bottom: 10px; width: 38px; height: 38px; border-radius: 12px; }
+  .svc-badge svg { width: 20px; height: 20px; }
+  .svc-media--tile svg { width: 48px; height: 48px; }
+  .svc-tile-body .btn { padding-inline: 10px; font-size: 14px; }
+}
+@media (max-width: 340px) { .svc-grid { grid-template-columns: minmax(0, 1fr); } }
+/* Narrow desktops (1181–1260 px): tighter header so Russian and Kyrgyz labels fit */
+@media (width > 1180px) and (max-width: 1260px) {
+  .brand img { height: 76px; }
+  .header-row, .header-actions { gap: 8px; }
+  .pill-nav a { padding: 0 9px; font-size: 14.5px; }
+  .header-actions .lang-switch button { min-width: 38px; padding: 0 8px; }
+  .header-actions .header-book { padding-inline: 16px; }
+}
+@media (max-width: 900px) { .util-right a[href*="instagram"] { display: none; } }
+@media (max-width: 720px) { .util .proto, .util-right a:not(.util-phone) { display: none; } }
+/* Long Kyrgyz button labels wrap inside the doctors-page cards */
+.doc-card--cta .btn { white-space: normal; text-align: center; }
+
+/* ---------- Icon beside its heading, not a tile stacked above it ---------- */
+.info-card, .how-steps li { grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; }
+.info-card > *, .how-steps li > * { grid-column: 1 / -1; }
+.info-card > .opt-icon, .how-steps li > .opt-icon { grid-row: 1; grid-column: 1; align-self: center; width: 48px; height: 48px; border-radius: 50%; }
+.info-card > .opt-icon + *, .how-steps li > .opt-icon + * { grid-row: 1; grid-column: 2; align-self: center; margin: 0; }
+.how-steps li > .opt-icon + h3 { margin-right: 48px; } /* clear the step number */
+
+/* ---------- Top bar: inset text, a little shorter tap rows ---------- */
+.util .wrap { min-height: 0; padding-block: 5px; }
+.util a.util-item { min-height: 32px; }
+
+/* ---------- Booking drawer: Figma booking concept 20 ----------
+   A <dialog> that slides in from the right when a "Book a visit" link is clicked (app.js). Header and send button stay
+   put; the fields scroll between them. */
+.bkd { position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; border: 0; width: min(560px, 100%); max-width: 100%; height: 100%; max-height: 100%; overflow: hidden; background: var(--cream); color: var(--ink); box-shadow: -12px 0 40px rgb(0 0 0 / .22); translate: 100% 0; transition: translate .28s cubic-bezier(.32,.72,0,1), overlay .28s allow-discrete, display .28s allow-discrete; }
+.bkd[open] { translate: 0 0; transition-duration: .42s; }
+@starting-style { .bkd[open] { translate: 100% 0; } }
+.bkd::backdrop { background: rgb(20 21 23 / 0); transition: background-color .28s, overlay .28s allow-discrete, display .28s allow-discrete; }
+.bkd[open]::backdrop { background: rgb(20 21 23 / .55); }
+@starting-style { .bkd[open]::backdrop { background: rgb(20 21 23 / 0); } }
+.bkd-sheet { display: flex; flex-direction: column; height: 100%; }
+.bkd-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: max(18px, env(safe-area-inset-top)) 28px 14px; }
+.bkd-head h2 { font-size: 28px; }
+.bkd-x { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: transform .12s var(--ease); }
+.bkd-x:active { transform: scale(.94); }
+.bkd-x svg { width: 20px; height: 20px; }
+.bkd-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 15px; padding: 4px 28px 22px; overflow-y: auto; overscroll-behavior: contain; }
+.bkd-set { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.bkd-set :is(legend, label:not(.bkd-chip), .bkd-label) { padding: 0; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.bkd-set legend { margin-bottom: 8px; }
+.bkd-set small { font-weight: 500; }
+.bkd-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.bkd-chip { position: relative; display: inline-flex; }
+.bkd-chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.bkd-chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-size: 15px; font-weight: 500; pointer-events: none; transition: background-color .15s, border-color .15s, color .15s, transform .12s var(--ease); }
+.bkd-chip input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+.bkd-chip input:active + span { transform: scale(.97); }
+.bkd-chip input:focus-visible + span { outline: 3px solid var(--link); outline-offset: 2px; }
+.bkd-select { position: relative; display: block; }
+.bkd-select select { width: 100%; min-height: 50px; padding: 0 44px 0 16px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; text-overflow: ellipsis; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.bkd-select select.is-empty { border: 2px solid var(--orange); color: var(--muted); }
+.bkd-select svg { position: absolute; right: 14px; top: 50%; width: 18px; height: 18px; translate: 0 -50%; color: var(--muted); pointer-events: none; }
+.bkd-err { display: flex; align-items: center; gap: 8px; margin-top: -10px; font-size: 14px; font-weight: 600; color: var(--link); }
+.bkd-err[hidden] { display: none; }
+.bkd-err svg { flex: none; width: 18px; height: 18px; }
+.bkd-hint { display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.bkd-hint svg { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--link); }
+.bkd-msg { border-radius: 16px; background: #fff; }
+.bkd-msg summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; padding: 0 16px; font-weight: 600; font-size: 15px; list-style: none; cursor: pointer; }
+.bkd-msg summary::-webkit-details-marker { display: none; }
+.bkd-msg summary svg { flex: none; width: 18px; height: 18px; transition: rotate .2s var(--ease); }
+.bkd-msg[open] summary svg { rotate: 180deg; }
+.bkd-msg > p { padding: 0 16px 8px; font-size: 15px; }
+.bkd-msg dl { margin: 0; padding: 0 16px 10px; }
+.bkd-msg dl div { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.bkd-msg dt { color: var(--muted); }
+.bkd-msg dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.bkd-msg .form-note { padding-bottom: 12px; }
+.bkd-foot { display: grid; gap: 8px; justify-items: center; padding: 16px 28px max(18px, env(safe-area-inset-bottom)); background: #fff; text-align: center; }
+.bkd-foot .btn { justify-self: stretch; }
+.bkd-body > * { flex: none; }
+/* With a mouse the controls can be a little shorter, so more of the form shows at once */
+@media (hover: hover) and (pointer: fine) { .bkd-chip span { min-height: 40px; } .bkd-select select { min-height: 46px; } }
+.bkd-status:empty { display: none; }
+.bkd-status { font-size: 14px; font-weight: 600; }
+.bkd-status svg { width: 16px; height: 16px; vertical-align: -3px; }
+.bkd-ask { font-size: 14px; color: var(--muted); }
+.bkd-ask a { font-weight: 600; color: var(--link); }
+@media (max-width: 640px) {
+  .bkd-head, .bkd-body { padding-inline: 18px; }
+  .bkd-foot { padding-inline: 18px; }
+  .bkd-head h2 { font-size: 24px; }
+}
+/* A short screen (a phone on its side): the whole sheet scrolls, so the fields are not squeezed into a slot */
+@media (max-height: 560px) {
+  .bkd-sheet { overflow-y: auto; overscroll-behavior: contain; }
+  .bkd-body { flex: none; overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) { .bkd, .bkd[open], .bkd::backdrop { translate: 0 0; transition: none; } }
+
+/* ---------- Online booking: the three steps (in the drawer) that say what sending does ---------- */
+.how3 { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0 0 24px; padding: 0; list-style: none; }
+.how3 li { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+.how3 b { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--b-o1); color: var(--ink); font-family: var(--font-head); font-size: 15px; }
+.bk-status span a, .bkd-status a { color: inherit; font-weight: 700; }
+.bkd .how3 { flex-wrap: nowrap; gap: 10px; margin: 0; }
+.bkd .how3 li { flex: 1; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 12px; border-radius: 14px; background: #fff; font-size: 13px; line-height: 1.3; }
+.bkd .how3 b { width: 26px; height: 26px; font-size: 13px; }
+.bkd-title { margin-top: 4px; font: 600 18px/1.2 var(--font-head); }
+.bkd-set :is(input:not([type="radio"]), textarea) { width: 100%; min-height: 50px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; }
+.bkd-set textarea { padding-block: 13px; resize: none; field-sizing: content; }
+.bkd-set input[type="date"] { -webkit-appearance: none; appearance: none; }
+.bkd-set :is(input, textarea)[aria-invalid="true"], .bkd select[aria-invalid="true"] { border: 2px solid #a3170f; }
+.bkd-set .bkd-err { margin-top: 0; }
+.bkd-err { color: #a3170f; }
+.bkd-how { font-size: 13px; line-height: 1.45; color: var(--muted); }
+.bkd-how[hidden] { display: none; }
+.bkd-status { display: flex; gap: 8px; align-items: flex-start; justify-self: stretch; padding: 12px 14px; border-radius: 14px; background: #e3f5e9; color: #145a32; text-align: left; }
+.bkd-status:empty { display: none; }
+.cb-open a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; color: var(--link); }
+.cb-open svg { width: 18px; height: 18px; }
+@media (max-width: 640px) { .how3 { flex-direction: column; gap: 8px; margin-bottom: 18px; } .bkd .how3 { flex-direction: row; } .bkd .how3 li { padding: 8px; font-size: 12px; } }
+/* "Онлайн жазылуу" is a long button: on laptops the Kyrgyz header tightens so it stays in one row */
+@media (min-width: 1280px) and (max-width: 1399px) {
+  html[lang="ky"] .header-row { gap: 8px; }
+  html[lang="ky"] .pill-nav a { padding-inline: 9px; font-size: 14.5px; }
+  html[lang="ky"] .header-book { padding-inline: 14px; font-size: 15px; }
+}
+/* Short phones: more room for the fields; the WhatsApp question is also on the page itself */
+@media (max-height: 700px) and (max-width: 640px) { .bkd-ask { display: none; } }
+
+/* Times: half-hour buttons in even columns. "Any time" takes two, so 8 columns (4 on phones) fill exactly */
+.bk-times .bkd-chips { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 7px 6px; }
+.bk-times .bkd-chip:first-child { grid-column: span 2; }
+.bk-times .bkd-chip span { flex: 1; justify-content: center; padding: 0 2px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 560px) { .bk-times .bkd-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

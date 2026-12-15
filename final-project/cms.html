@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MercyMed · Staff editor</title>
+  <link rel="icon" href="/site/assets/img/favicon.png">
+  <link rel="stylesheet" href="/cms.css">
+  <script defer src="/studio.js"></script>
+  <script defer src="/media.js"></script>
+  <script defer src="/links.js"></script>
+  <script defer src="/editor.js"></script>
+</head>
+<body>
+  <div class="bar">
+    <div class="identity group">
+      <span class="brandMark" data-icon="flower"></span>
+      <h1>MercyMed <span>Editor</span></h1>
+      <span class="rule"></span>
+      <button id="pages" aria-expanded="false" aria-controls="choosePage" title="Switch page"><span data-icon="file"></span><span id="pageTitle">Home</span><span data-icon="down"></span></button>
+    </div>
+    <div class="group screens" aria-label="Preview width">
+      <button id="desktop" title="Desktop" aria-label="Desktop preview" aria-pressed="true" data-icon="desktop"></button>
+      <button id="tablet" title="Tablet" aria-label="Tablet preview" aria-pressed="false" data-icon="tablet"></button>
+      <button id="mobile" title="Phone" aria-label="Phone preview" aria-pressed="false" data-icon="phone"></button>
+    </div>
+    <div class="group tools">
+      <button id="status" disabled>Connecting…</button>
+      <div class="group history">
+        <button id="undo" disabled data-icon="undo" aria-label="Undo" title="Undo (Ctrl+Z)"></button>
+        <button id="redo" disabled data-icon="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"></button>
+      </div>
+      <button id="toggle" aria-expanded="true" aria-controls="panel" title="Hide editor and browse the preview"><span data-icon="eye" id="toggleIcon"></span><span id="toggleText">Preview</span></button>
+    </div>
+  </div>
+  <div id="workspace">
+    <div id="stage" aria-label="Website preview"></div>
+    <div id="panel" aria-label="Staff editor" role="region">
+      <div id="choosePage" hidden></div>
+      <div id="special" hidden></div>
+      <div id="normal">
+        <div class="assistant">
+          <div class="group head">
+            <button id="showAsk" aria-expanded="true" aria-controls="askBox"><span data-icon="spark"></span><span>Ask AI in Plain English</span><span class="badge" id="mode">…</span></button>
+            <button class="link" id="examples" aria-expanded="false">Examples</button>
+          </div>
+          <div id="askBox">
+            <div class="composer group">
+              <textarea id="prompt" rows="1" maxlength="500" aria-label="Describe one change" placeholder="Set Saturday 10:00 to 14:00"></textarea>
+              <button class="blue" id="ask" title="Preview this request" aria-label="Preview request" data-icon="up"></button>
+            </div>
+            <div id="ideas" hidden></div>
+          </div>
+        </div>
+        <div id="modes" class="group" aria-label="Editing tools">
+          <button id="sectionsMode" aria-pressed="true" data-icon="layers">Content</button>
+          <button id="photosMode" aria-pressed="false" data-icon="picture">Photos</button>
+          <button id="linksMode" aria-pressed="false" data-icon="link">Links</button>
+          <button id="search" data-icon="search" aria-label="Search the editor" title="Find text, photos, links or pages (Ctrl+K)"></button>
+        </div>
+        <div class="group switcher">
+          <span id="pageContext">Home</span>
+          <div id="languages" class="group" aria-label="Edit language"></div>
+        </div>
+        <div class="scroll" id="scroll">
+          <div id="content"></div>
+        </div>
+      </div>
+      <div id="foot">
+        <div id="notice" role="status" aria-live="polite">Loading the clinic…</div>
+        <div class="group" id="actions" hidden>
+          <button id="cancel">Cancel</button>
+          <button id="review">Review</button>
+          <button class="blue" id="approve" disabled>Approve &amp; Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
