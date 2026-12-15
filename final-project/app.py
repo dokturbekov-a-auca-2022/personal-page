@@ -1,7 +1,7 @@
 """COM360 • MercyMed. Local mode needs only Python 3.10+ after site setup."""
 import argparse
 import content as website
-from cms_ai import ai_proposal, sdk_available
+from cms_ai import ai_proposal, sdk_available, model_name
 from gallery import Gallery, MAX_BYTES, valid_name
 import asyncio
 import base64
@@ -193,6 +193,33 @@ def offline_proposal(prompt, data):
         section = "contact" if field in data["contact"] else "welcome"
         return section, {**data[section], field: m[2]}
     raise ValueError("Offline mode understands the examples in the panel. Choose one or use the fields below.")
+def public_ai_error(exc):
+    """Return only fixed messages. SDK exceptions can include private request data."""
+    details = str(exc).lower()
+    if isinstance(exc, asyncio.TimeoutError) or "deadline_exceeded" in details:
+        return "Gemini timed out. Try a shorter request or edit the fields directly."
+    if "429" in details or "resource_exhausted" in details or "quota exceeded" in details:
+        return "Gemini reached its request or quota limit. Try later or edit directly."
+    if "404" in details or "model not found" in details:
+        return "The configured Gemini model is unavailable. Use the fields until the model is updated."
+    if "403" in details or "401" in details or "api_key_invalid" in details:
+        return "Gemini denied access. Ask the site owner to check the server credentials."
+    if "503" in details or "overloaded" in details:
+        return "Gemini is temporarily busy. Try again in a minute or edit directly."
+    return "AI is unavailable. Try again later or edit directly."
+
+
+def health_info():
+    result = {"status": "ready", "mode": "offline" if OFFLINE else "gemini"}
+    commit = os.getenv("RENDER_GIT_COMMIT", "")
+    if re.fullmatch(r"[0-9a-f]{40}", commit):
+        result["commit"] = commit[:12]
+    if not OFFLINE:
+        model = model_name()
+        result["model"] = model if model in {"gemini-3.5-flash-lite", "gemini-2.5-flash"} else "custom"
+    return result
+
+
 def propose(prompt, data):
     reject(not isinstance(prompt, str) or not 1 <= len(prompt.strip()) <= 500,
            "Enter a request of up to 500 characters.")
@@ -216,7 +243,7 @@ def propose(prompt, data):
         raise
     except Exception as exc:
         print("AI request failed:", type(exc).__name__, flush=True)
-        raise ValueError("AI is unavailable. Check the server key or edit directly.") from None
+        raise ValueError(public_ai_error(exc)) from None
     finally:
         AI_LOCK.release()
 def saved_path(owner):
@@ -339,7 +366,7 @@ class Handler(BaseHTTPRequestHandler):
         return True
     def do_GET(self):
         if self.path == "/healthz":
-            return self.reply(200, {"status": "ready", "mode": "offline" if OFFLINE else "gemini"})
+            return self.reply(200, health_info())
         if not self.authorize():
             return
         path = unquote(urlsplit(self.path).path)

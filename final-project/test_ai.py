@@ -3,6 +3,7 @@ import asyncio
 import json
 import os
 import sys
+from collections import deque
 from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -128,6 +129,25 @@ class AgentTests(unittest.TestCase):
     def test_sdk_import_is_optional(self):
         with patch.object(cms_ai, "_sdk", side_effect=ImportError):
             self.assertFalse(cms_ai.sdk_available())
+
+    def test_health_reports_only_public_model_and_revision(self):
+        with patch.object(app, "OFFLINE", False), patch.dict(os.environ, GEMINI_MODEL="",
+                RENDER_GIT_COMMIT="bc" * 20, GEMINI_API_KEY="private-value"):
+            self.assertEqual(app.health_info(), {"mode": "gemini", "status": "ready",
+                "model": "gemini-3.5-flash-lite", "commit": "bc" * 6})
+            os.environ.update(GEMINI_MODEL="private-value", RENDER_GIT_COMMIT="private-value")
+            self.assertEqual(app.health_info(), {"mode": "gemini", "status": "ready", "model": "custom"})
+
+    def test_provider_errors_never_echo_the_request(self):
+        with patch.object(app, "OFFLINE", False), patch.object(app, "AI_REQUESTS", deque()), patch("builtins.print"):
+            for error, expected in [(asyncio.TimeoutError(), "timed out"), (RuntimeError("429"), "quota"),
+                    (RuntimeError("HTTP 404"), "model"), (RuntimeError("403"), "denied"),
+                    (RuntimeError("503"), "busy"), (RuntimeError("unknown"), "AI is unavailable")]:
+                error.args = (*error.args, "private-value")
+                with self.subTest(expected=expected), patch.object(app, "ai_proposal", side_effect=error):
+                    with self.assertRaisesRegex(ValueError, expected) as failure:
+                        app.propose("Add Dr. Timur as Dentist", self.data)
+                    self.assertNotIn("private-value", str(failure.exception))
 
     def test_invalid_time_is_rejected_before_gemini(self):
         with patch.object(app, "OFFLINE", False), patch.object(app, "ai_proposal") as agent:

@@ -38,6 +38,10 @@ After a successful proposal, stop and wait for staff review.
 """
 
 
+def model_name():
+    return os.getenv("GEMINI_MODEL", "").strip() or DEFAULT_MODEL
+
+
 def _sdk():
     # Lazy import keeps the standard-library-only offline launcher functional.
     from google import antigravity
@@ -135,7 +139,7 @@ async def ai_proposal(prompt, data, validate):
     with tempfile.TemporaryDirectory(prefix="mercymed-ai-") as folder:
         try:
             config = sdk.LocalAgentConfig(
-                model=os.getenv("GEMINI_MODEL", "").strip() or DEFAULT_MODEL,
+                model=model_name(),
                 vertex=False,  # SDK reads GEMINI_API_KEY server-side.
                 workspaces=[folder], save_dir=folder, app_data_dir=folder,
                 system_instructions=sdk.CustomSystemInstructions(text=INSTRUCTIONS),
