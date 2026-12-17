@@ -2,90 +2,57 @@
 
 Askar Dokturbekov · AUCA COM360 · Individual final project
 
-[Watch or download the one-minute walkthrough](https://raw.githubusercontent.com/dokturbekov-a-auca-2022/personal-page/main/final-project/demo/MercyMed-CMS.mp4) · [Captions](demo/MercyMed-CMS.srt) · [Deploy on Render](https://render.com/deploy?repo=https://github.com/dokturbekov-a-auca-2022/personal-page)
+## Run on Windows, macOS or Linux
 
-The walkthrough uses Chrome screenshots and Microsoft David computer narration. Its example prompts run offline. Live Gemini requires the separate setup below.
-
-## Try the editor
-
-On Windows, extract the entire archive and double-click **Start-MercyMed.cmd** in **final-project**. Leave the terminal open. The launcher tries port 8792, then an available local port. Alternatively, run these commands in this folder with Python 3.10 or newer.
+Open a terminal inside `final-project` with Python 3.10 or newer.
 
 ```sh
+python app.py --setup
 python app.py --offline --open
 ```
 
-1. Choose a page in the top bar. **Edit Site** reveals the controls and **Preview** hides them so you can browse normally.
-2. Click a blue dashed area. Hover shows **Edit**. A solid border marks the selection. The controls move below the preview on a small screen.
-3. Change the wording, upload a photo or pick a link destination. Changes appear in the preview. Direct editing never calls an AI service.
-4. Use **Review** to compare the saved and proposed versions. **Approve & Save** applies the validated changes together. **Cancel** discards the current draft. Undo and redo are available during the editing session.
-5. Reload to see saved changes. Open `/site/index.html` in the same browser to view the saved site on its own. If another tab saved a newer version, reload before approving again.
+The first command checks the templates, content and example requests. The second starts the built-in Python server and opens the editor. The usual address is [http://127.0.0.1:8000/cms.html](http://127.0.0.1:8000/cms.html). Leave the terminal open while editing. Press Ctrl+C to stop. Opening the HTML file directly will show unfilled template fields.
 
-## What can staff change?
+## Edit and review
 
-| Area | How to try it |
+1. Choose a section, then an outlined item. A solid blue border identifies the selected item. The controls appear below the preview on a phone.
+2. Edit the fields, use **+ Add**, or choose **Remove**. Manual editing uses zero AI tokens. Photos accept a clinic filename, an HTTPS image address or a JPEG or PNG upload up to 512 KB.
+3. Press **Preview changes** to send the form to Python. The page refreshes and shows the saved and proposed versions. Check removals here too.
+4. **Approve & Save** commits the reviewed change. **Cancel** discards it. A new preview replaces your old preview. A draft expires after 30 minutes.
+5. **View saved site** opens the saved English content in this browser. **Edit site** reopens the panel.
+
+The editor covers opening hours, team cards, services, FAQ and contact details, plus welcome text and links. An omitted weekday is closed. Use 24-hour times and an optional break such as `12:00-13:00`.
+
+## Try the three class examples
+
+Enter each request separately in **Ask AI in Plain English** and choose **Preview request**.
+
+| Request | What to check |
 | --- | --- |
-| Opening hours | Add or remove a day, set start and end times or edit a lunch break. A missing day is closed. |
-| Team cards | Add, edit or remove a doctor. Use a portrait or initials. |
-| Service catalog | Change names, descriptions and groups. New entries direct visitors to reception. |
-| Frequently asked questions | Add, correct or remove a question and its answer. |
-| Contact details | Change the phone number, address or directions. |
-| Homepage introduction | Change the main heading and introduction. |
-| Text and buttons | Search the seven pages with Ctrl+K or click the text. Keep any placeholders in braces. |
-| Photos | Replace a particular image and edit its alternative text. |
-| Shared photos and logo | Replace a source image wherever it appears. |
-| Links and buttons | Change the label or destination of a link. |
-| Shared external links | Update Instagram, directions and O-Doctor. |
+| Set Saturday 10:00 to 14:00 | Saturday appears in the preview. Cancel, then check the saved hours. |
+| Add Dr. Timur as Dentist | Approve the new card, reload and check the team list. |
+| Set Saturday 10:00 to 27:00 | Python blocks 27:00 before contacting the model. |
 
-Choose **EN**, **RU** or **KY** to change localized wording. Shared wording can occur on several pages. Structured additions use English until translated. Hours, phone numbers and shared images apply across languages. Changing a card does not create an appointment schedule or change the map pin. The editor keeps the team's page layouts and booking logic.
+Offline mode recognizes fixed examples and patterns. For live requests, install `python -m pip install -r requirements.txt`, set `GEMINI_API_KEY` privately in the server environment, and run `python app.py --open`. Check the Gemini badge. The existing project uses `gemini-3.5-flash-lite`. Set `GEMINI_MODEL=gemini-2.5-flash` to use the course example if your account supports it. Keep keys and patient data out of the repository and prompts.
 
-Uploads accept JPEG, PNG and static WebP up to 4 MiB. Canceling leaves the saved page untouched. An uploaded file may remain in the gallery for later use. Use public demonstration content only. Do not enter medical records or private contact information.
+The Antigravity SDK can read selected text with `read_cms_data` and propose one change with `propose_section_edit`. It cannot save. Python validates all changes again at approval.
 
-## Plain-English requests
+## Five CMS files and the team site
 
-Open **Ask AI in Plain English** at the top of the panel. A selected field collapses the prompt so there is room to edit. Click the prompt heading to expand it again. The **Offline** badge means a small parser handles specific examples.
-
-| Try this | Expected result |
+| File | Responsibility |
 | --- | --- |
-| Set Saturday 10:00 to 14:00 | Saturday appears in the preview. |
-| Set Saturday 10:00 to 27:00 | The time is rejected before a model call. |
-| Add Dr. Timur as Dentist | A new preview card appears. Cancel to discard it. |
-| Set headline to Family care in Bishkek | The homepage heading updates. |
-| Add FAQ Is there parking? Yes, parking is free. | A question appears for review. |
-| Set directions to Near Ayu Grand in Tunguch | The contact directions update. |
-| Rename service Family medicine to Family consultations | The service keeps its original ID. |
+| `cms.html` | Page and panel templates, fields and review buttons |
+| `cms.css` | Flexbox layout, editable borders, hover states and mobile layout |
+| `app.py` | Server, native HTML form submission, public content defaults, validation, previews, storage and AI tools |
+| `requirements.txt` | Pinned Antigravity SDK for live mode |
+| `README.md` | Setup and test instructions |
 
-For live requests use Python 3.12, an internet connection and a dedicated Gemini API key. These Windows commands install the pinned Google Antigravity SDK, request the key without displaying it, test two real proposals in disposable storage and launch the editor if both pass. On Linux or macOS use `.venv/bin/python` in place of `.venv\Scripts\python.exe`.
+The separate [team website](site/) is preserved as supplied for the assignment. Python reads only its original image assets and can use the same revision's public images if those are missing. The CMS never serves the team's scripts. Both views block scripts in the browser. Python wraps the controls in ordinary HTML POST forms so all actions work with scripting disabled.
 
-```powershell
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe check_live.py --open
-```
+The saved view is a server-rendered English preview of the editable clinic content. The original site's interactive booking, search, translations and map widgets stay in the original team project. Saving changes here affects the CMS database only. It does not publish to the team's public domain.
 
-The Antigravity SDK uses `gemini-3.5-flash-lite` by default. Google rejected the course's original model for this new account and recommended [this replacement](https://ai.google.dev/gemini-api/docs/deprecations#gemini-2.5-flash-models). On accounts with access to the original model, set the server environment variable `GEMINI_MODEL=gemini-2.5-flash` to request it.
+## Hosting
 
-The SDK can read one supported section and propose an edit to that section. Hours, team, services, FAQ, welcome, contact and shared external links are supported. The prompt and relevant public content go to the provider. Never put credentials in a prompt, browser code or Git. The Gemini badge reflects configuration. A successful live test requires an actual response.
+Render can use root directory `final-project`, build command `python -m pip install -r requirements.txt && python app.py --setup`, start command `python -u app.py` and health path `/healthz`. Set the Gemini key as a private environment variable and `CMS_REQUIRE_AI=1` to require live mode. Render uses `0.0.0.0` and the supplied `PORT`.
 
-## Deploy on Render
-
-The repository root includes [render.yaml](../render.yaml). Open the deployment link above, select the free plan and enter `GEMINI_API_KEY` only in Render's private environment field. The blueprint sets `CMS_REQUIRE_AI=1` to stop a misconfigured live deployment. It runs the offline tests during the build. Check `/healthz`, then try an actual prompt, review, cancel and save. The health endpoint alone cannot test model access.
-
-For a manual Python web service, use branch `main`, root directory `final-project`, build command `python -m pip install -r requirements.txt && python app.py --setup && python -B -m unittest -q` and start command `python -u app.py`. Copy the environment settings from the blueprint. The server binds to `0.0.0.0` on `PORT` or 8000. The local launcher binds only to loopback.
-
-In public demo mode each browser gets a separate copy. Saves survive a reload in that browser. Free instance storage can be cleared by a restart or redeploy. For lasting shared storage, use a persistent directory via `CMS_DATA` and a single process. For a private staff instance set `CMS_PASSWORD` and use the username `staff`. The public demo limits live requests and shares the provider quota. Use a restricted project key with a suitable quota.
-
-## How one edit works
-
-- **cms.html** and **cms.css** define the staff controls. Flexbox and media queries arrange the panel. The preview iframe is created outside the panel by **editor.js** so the team's original page styles stay separate.
-- **editor.js**, **media.js** and **links.js** connect click targets to form fields. **studio.js** tracks the draft, history and review. **placements.js** and **bridge.js** connect the site preview to the editor.
-- **app.py** handles HTTP. A direct edit goes to `/api/preview`. A typed request goes to `/api/ask`. Live requests pass through **cms_ai.py** and its two tools, `read_cms_data` and `propose_section_edit`. Neither tool can save.
-- Python validates the proposal and signs the exact content, browser identity and saved revision. **Approve & Save** sends that preview to `/api/approve`. The server checks it again and replaces a JSON file under **drafts**. Cancel sends no approval.
-- **initial.json** and **catalog.json** supply starting values. **content.py** builds the preview script in memory. **gallery.py** handles image validation and storage. The files in **site** are the [unchanged team snapshot](https://github.com/dokturbekov-a-auca-2022/mercymed-ultimate/tree/fdba7a000a958e4892c5cc6dad88af996d397ef3). No edit writes to that folder or publishes to the team website.
-
-## Checks
-
-```sh
-python -B -m unittest -v
-```
-
-These tests cover markup restrictions, validation, staff approval, conflicting tabs, visitor isolation, uploads, localization and simulated agent calls. Install Node.js for the JavaScript runtime checks. To exercise a real configured key separately run `python check_live.py`. An optional browser suite uses temporary data and requires `python -m pip install playwright`, `python -m playwright install chromium` and then `python browser_smoke.py`.
+Local saves use SQLite in `~/.mercymed-com360`, outside the project. Set `CMS_DATA` to a persistent writable directory on a host for durable saves. Ephemeral disks can reset on restart or redeploy. Public Render demos and `CMS_DEMO=1` separate visitors by browser cookie. For shared staff access use HTTPS and set `CMS_PASSWORD` privately with username `staff`. Use the local default on your own computer only.
