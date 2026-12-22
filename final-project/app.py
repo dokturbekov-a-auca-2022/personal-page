@@ -254,7 +254,7 @@ def validate(section, content):
 
 
 # The model sees public text fields only. It can never approve its own changes.
-DEFAULT_MODEL = "gemini-2.5-flash"  # The model required by the course.
+DEFAULT_MODEL = "gemini-3.5-flash-lite"  # Google refuses gemini-2.5-flash for this key. GEMINI_MODEL can change it.
 FIELDS = {
     "hours": ("day", "opens", "closes", "lunch"),
     "team": ("name", "role"),

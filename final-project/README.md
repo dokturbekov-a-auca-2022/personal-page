@@ -18,7 +18,7 @@ python app.py --offline --open
 
 The first command checks the code. The second opens http://127.0.0.1:8000/cms.html. Press Ctrl+C to stop. Do not open `cms.html` directly, because Python fills in the page.
 
-For live AI, install the SDK in a virtual environment, set `GEMINI_API_KEY` in the terminal and run `python app.py`. The model is `gemini-2.5-flash`. The badge beside Ask AI says Gemini or Offline.
+For live AI, install the SDK in a virtual environment, set `GEMINI_API_KEY` in the terminal and run `python app.py`. The course asks for `gemini-2.5-flash`, but Google does not offer it to this project's key, so the model is `gemini-3.5-flash-lite`. Set `GEMINI_MODEL` to use another one. The badge beside Ask AI says Gemini or Offline.
 
 ## Use it
 
