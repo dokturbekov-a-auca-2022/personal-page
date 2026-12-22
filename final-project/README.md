@@ -2,57 +2,100 @@
 
 Askar Dokturbekov · AUCA COM360 · Individual final project
 
-## Run on Windows, macOS or Linux
+Reception staff open the real MercyMed website, click a blue box, change it, check a preview and save. No coding is needed.
 
-Open a terminal inside `final-project` with Python 3.10 or newer.
+- Live editor: https://mercymed-askar-cms.onrender.com/cms.html
+- Clean visitor site: https://mercymed-askar-cms.onrender.com/site/index.html
+
+## Run it on Windows, macOS or Linux
+
+Open a terminal in `final-project` with Python 3.10 or newer. Offline mode needs no installation and no key.
 
 ```sh
 python app.py --setup
 python app.py --offline --open
 ```
 
-The first command checks the templates, content and example requests. The second starts the built-in Python server and opens the editor. The usual address is [http://127.0.0.1:8000/cms.html](http://127.0.0.1:8000/cms.html). Leave the terminal open while editing. Press Ctrl+C to stop. Opening the HTML file directly will show unfilled template fields.
+The first command checks the code. The second opens http://127.0.0.1:8000/cms.html. Press Ctrl+C to stop. Do not open `cms.html` directly, because Python fills in the page.
 
-## Edit and review
+For live AI, install the SDK in a virtual environment, set `GEMINI_API_KEY` in the terminal and run `python app.py`. The model is `gemini-2.5-flash`. The badge beside Ask AI says Gemini or Offline.
 
-1. Choose a section, then an outlined item. A solid blue border identifies the selected item. The controls appear below the preview on a phone.
-2. Edit the fields, use **+ Add**, or choose **Remove**. Manual editing uses zero AI tokens. Photos accept a clinic filename, an HTTPS image address or a JPEG or PNG upload up to 512 KB.
-3. Press **Preview changes** to send the form to Python. The page refreshes and shows the saved and proposed versions. Check removals here too.
-4. **Approve & Save** commits the reviewed change. **Cancel** discards it. A new preview replaces your old preview. A draft expires after 30 minutes.
-5. **View saved site** opens the saved English content in this browser. **Edit site** reopens the panel.
+## Use it
 
-The editor covers opening hours, team cards, services, FAQ and contact details, plus welcome text and links. An omitted weekday is closed. Use 24-hour times and an optional break such as `12:00-13:00`.
+1. Click a dashed blue box on the page, or a section button in the panel. The chosen box gets a solid border.
+2. Change the fields, or press **+ Add new** or **Remove**. This uses 0 AI tokens.
+3. Press **Preview changes**. The page shows the result, and visitors still see the saved page.
+4. Press **Approve & Save**, or **Cancel** to keep the old content. A preview expires after 30 minutes.
+5. Press **Close editor** to see the clean visitor site.
 
-## Try the three class examples
+| Section | Add, edit, remove | Where it appears |
+| --- | --- | --- |
+| Opening hours | Yes | Home, Contact, header and footer |
+| Team cards | Yes | Home and Doctors |
+| Services (extra 1) | Yes | Services and footer |
+| FAQ (extra 2) | Yes | Home and Contact |
+| Contact (extra 3) | Yes | Home, Contact, header and footer |
+| Welcome, Links | Edit only | Home and all matching links |
 
-Enter each request separately in **Ask AI in Plain English** and choose **Preview request**.
+The main address and phone can be edited but not removed, because the header needs them.
 
-| Request | What to check |
+## Class examples
+
+Type these into **Ask AI in Plain English**. They also work offline.
+
+| Request | Result |
 | --- | --- |
-| Set Saturday 10:00 to 14:00 | Saturday appears in the preview. Cancel, then check the saved hours. |
-| Add Dr. Timur as Dentist | Approve the new card, reload and check the team list. |
-| Set Saturday 10:00 to 27:00 | Python blocks 27:00 before contacting the model. |
+| Set Saturday 10:00 to 14:00 | Saturday appears in the preview |
+| Add Dr. Timur as Dentist | One new team card appears in the preview |
+| Set Saturday 10:00 to 27:00 | Blocked fake time, before any AI call |
 
-Offline mode recognizes fixed examples and patterns. For live requests, install `python -m pip install -r requirements.txt`, set `GEMINI_API_KEY` privately in the server environment, and run `python app.py --open`. Check the Gemini badge. The existing project uses `gemini-3.5-flash-lite`. Set `GEMINI_MODEL=gemini-2.5-flash` to use the course example if your account supports it. Keep keys and patient data out of the repository and prompts.
+## Files
 
-The Antigravity SDK can read selected text with `read_cms_data` and propose one change with `propose_section_edit`. It cannot save. Python validates all changes again at approval.
-
-## Five CMS files and the team site
-
-| File | Responsibility |
+| File | Job |
 | --- | --- |
-| `cms.html` | Page and panel templates, fields and review buttons |
-| `cms.css` | Flexbox layout, editable borders, hover states and mobile layout |
-| `app.py` | Server, native HTML form submission, public content defaults, validation, previews, storage and AI tools |
-| `requirements.txt` | Pinned Antigravity SDK for live mode |
-| `README.md` | Setup and test instructions |
+| `cms.html` | Page and panel templates. Only class HTML tags |
+| `cms.css` | Flexbox layout, blue boxes and phone layout |
+| `app.py` | Server, page filling, checks, previews, storage and AI tools |
+| `requirements.txt` | Google Antigravity SDK |
+| `README.md` | This guide |
 
-The separate [team website](site/) is preserved as supplied for the assignment. Python reads only its original image assets and can use the same revision's public images if those are missing. The CMS never serves the team's scripts. Both views block scripts in the browser. Python wraps the controls in ordinary HTML POST forms so all actions work with scripting disabled.
+`site/` is the team's website and is never changed. Python reads its pages, words and pictures, puts in the saved content and sends the result. The CMS uses no JavaScript, so the team's scripts are not run either.
 
-The saved view is a server-rendered English preview of the editable clinic content. The original site's interactive booking, search, translations and map widgets stay in the original team project. Saving changes here affects the CMS database only. It does not publish to the team's public domain.
+Two things to know when reading the code. Python wraps the panel fields in an HTML `form` tag, because a form is how a browser sends data without JavaScript. The page itself keeps the team's own tags, icons and styles.
 
-## Hosting
+## How a save works
 
-Render can use root directory `final-project`, build command `python -m pip install -r requirements.txt && python app.py --setup`, start command `python -u app.py` and health path `/healthz`. Set the Gemini key as a private environment variable and `CMS_REQUIRE_AI=1` to require live mode. Render uses `0.0.0.0` and the supplied `PORT`.
+1. The browser sends the form with POST. Opening a page uses GET and never changes data.
+2. `validate()` checks the change. The same rules are used for staff, for the AI and again at approval.
+3. The change waits as a preview for this browser only.
+4. **Approve & Save** checks the version number, so an old tab cannot overwrite newer work. Then only that one section is replaced.
 
-Local saves use SQLite in `~/.mercymed-com360`, outside the project. Set `CMS_DATA` to a persistent writable directory on a host for durable saves. Ephemeral disks can reset on restart or redeploy. Public Render demos and `CMS_DEMO=1` separate visitors by browser cookie. For shared staff access use HTTPS and set `CMS_PASSWORD` privately with username `staff`. Use the local default on your own computer only.
+The AI has two tools. `read_cms_data` reads one section and `propose_section_edit` suggests one change. It cannot save.
+
+## Supabase
+
+Online, approved content is kept in one Supabase row, so it stays after Render restarts and is the same on every device. Run this once in the Supabase SQL Editor:
+
+```sql
+create table if not exists public.cms_state (
+  id text primary key,
+  data jsonb not null
+);
+alter table public.cms_state enable row level security;
+```
+
+Do not add a row by hand. The first save creates the row `mercymed`. Row level security has no public policy, so only the server's secret key can read or write.
+
+Offline mode, or missing Supabase settings, uses SQLite in `~/.mercymed-com360`. Set `CMS_DATA` to use another folder.
+
+## Render
+
+- Root directory `final-project`, build `pip install -r requirements.txt`, start `python -u app.py`, health path `/healthz`
+- Environment: `GEMINI_API_KEY`, `GEMINI_MODEL`, `SUPABASE_URL`, `SUPABASE_KEY`. Keep the values in Render only.
+- `/healthz` shows the commit, the AI model and the storage in use.
+
+## Limits
+
+- The editor is public so that it can be graded. Anyone with the link can change the shared content. Set `CMS_PASSWORD` in Render after grading to ask for a login (username `staff`). This also locks the visitor pages.
+- The CMS shows the English site. The team's search, booking form, map, language buttons and doctor filters need JavaScript, so this version shows links, a phone number and a photo there instead.
+- Never type patient information into the editor or the AI box.

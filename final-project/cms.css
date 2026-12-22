@@ -1,8 +1,8 @@
 /* MercyMed Staff CMS. Every class starts with cms- so the team's design is not changed. */
 
 /* 1. Layout: the team page on the left, the staff panel on the right */
-.cms-body { margin: 0; padding: 0; }
-.cms-shell { display: flex; height: 100vh; box-sizing: border-box; background: #eaf2fb; }
+.cms-body { display: flex; flex-direction: column; height: 100vh; margin: 0; padding: 0; overflow-y: hidden; }
+.cms-shell { display: flex; flex: 1; width: 100%; height: 0; background: #eaf2fb; }
 .cms-stage { flex: 1; width: 0; overflow-y: auto; background: #fff6e8; }
 .cms-panel {
   width: 380px;
@@ -58,6 +58,8 @@ a.cms-button, a.cms-tab, a.menu-btn { color: transparent; }
 .cms-input { width: 100%; box-sizing: border-box; margin: 0; padding: 11px; border: 1px solid #9db8d3; border-radius: 9px; background: white; color: #17324d; font: 16px/1.4 Arial, sans-serif; }
 .cms-input:hover { border-color: #1b66c4; }
 .cms-check { width: 20px; height: 20px; margin: 0; }
+.cms-ask .cms-form { flex-direction: row; align-items: stretch; gap: 8px; }
+.cms-ask .cms-input { flex: 1; width: 0; }
 .cms-line { display: flex; align-items: center; gap: 10px; }
 
 /* 5. Messages and the before / after comparison */
@@ -79,9 +81,14 @@ a.cms-edit { color: transparent; }
 .cms-edit > .cms-tag { display: none; justify-content: center; padding: 5px 12px; background: #1259b5; color: white; font: bold 13px/1.4 Arial, sans-serif; }
 .cms-edit:hover > .cms-tag, .cms-selected > .cms-tag { display: flex; }
 
+/* The browser scrolls to this empty spot, a little above the selected box. */
+.cms-spot { display: flex; height: 24px; margin-top: -24px; }
+.cms-text > .cms-spot { margin-bottom: -2px; }
+
 /* 7. Rows that Python writes on the team page */
 .cms-text { display: flex; flex-direction: column; gap: 2px; }
-.cms-edit.cms-text { display: flex; flex: 1; padding: 10px 14px; margin-bottom: 8px; }
+.cms-edit.cms-text { display: flex; flex: 1; align-items: stretch; padding: 10px 14px; margin-bottom: 8px; }
+.cms-stage .faq > .cms-text { margin-bottom: 14px; }
 .cms-value { font-weight: 600; color: #2b2c2e; }
 .cms-note { font-size: 14px; color: #5f6163; }
 .cms-icon { color: #a84a00; }
@@ -90,14 +97,23 @@ a.cms-edit { color: transparent; }
 .cms-hero > * { color: white; }
 .cms-hero:hover, .cms-selected.cms-hero { background: #1d4676; }
 .cms-edit.cms-links { display: flex; flex-wrap: wrap; gap: 12px; padding: 12px; }
+.cms-links > span { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 20px; background: white; }
+.cms-links svg { width: 18px; height: 18px; }
 .cms-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
 .cms-banner { padding: 12px 20px; background: #1259b5; color: white; font: bold 15px/1.4 Arial, sans-serif; }
 .cms-open { display: flex; justify-content: flex-end; padding: 6px 20px; background: #eaf2fb; }
 .cms-open .cms-button { padding: 7px 14px; }
 
 .cms-help-cards { margin-top: 20px; gap: 20px; }
-/* The page has less room beside the panel, so the editor hides two extras. */
-.cms-stage .brand-text, .cms-stage .svc-nav { display: none; }
+.map-live { overflow-y: hidden; }
+.site-footer .footer-col { display: block; }
+/* The page has less room beside the panel, so the editor hides extras and lets cards wrap. */
+.cms-stage .util, .cms-stage .brand-text, .cms-stage .svc-nav { display: none; }
+.cms-stage .doc-grid, .cms-stage .svc-grid { display: flex; flex-wrap: wrap; }
+.cms-stage .doc-card { width: 210px; }
+.cms-stage .doc-help .doc-card { width: auto; }
+.cms-stage .svc-tile { width: 250px; }
+.cms-stage .s-hero-grid, .cms-stage .u-visit, .cms-stage .contact-list + div { display: flex; flex-direction: column; align-items: stretch; }
 .cms-stage .svc-layout { display: flex; }
 .cms-stage .svc-layout > div { width: 100%; }
 
@@ -108,4 +124,5 @@ a.cms-edit { color: transparent; }
   .cms-panel { flex: 3; width: 100%; height: 0; border-left: 0; border-top: 3px solid #1259b5; }
   .cms-top { padding: 8px 14px; }
   .cms-box { margin: 10px; padding: 14px; }
+  .cms-stage .doc-card, .cms-stage .svc-tile { width: 100%; }
 }

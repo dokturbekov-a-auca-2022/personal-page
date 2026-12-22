@@ -21,6 +21,7 @@ from copy import deepcopy
 from email.parser import BytesParser
 from email.policy import default
 from html import escape
+from http.client import HTTPException
 from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -44,7 +45,7 @@ NAMES = dict(hours="day", team="name", services="name", faq="question", contact=
 MAIN_CONTACTS = ("address", "phone")  # The page header needs these two. Edit them instead of removing.
 PHONE = re.compile(r"\+996(?:[ -]?[0-9]){9}")
 LABELS = dict(day="Day of the week", opens="Opens", closes="Closes",
-              lunch="Break (optional, e.g. 12:00-13:00)", photo="Photo filename or HTTPS address",
+              lunch="Break (optional, e.g. 12:00-13:00)", photo="Photo (paste a web address or choose a file)",
               role="Role or specialty", intro="Introduction", label="Label (e.g. Email)", value="Text to show",
               note="Small note (optional)",
               map="Map link", instagram="Instagram", doctor="Online booking link", name="Name")
@@ -246,6 +247,7 @@ Use propose_section_edit with only the changed fields as a JSON object string.
 For lists use the zero-based row index to edit or remove. Use -1 for additions
 or single objects. For removal send an empty object. Do not change other rows.
 Hours use a full English day name and 24-hour HH:MM. Missing days are closed.
+If the saved break does not fit inside the new hours, send lunch as empty text.
 To open a missing day, add a row with day, opens and closes. To close, remove it.
 New doctors need name and role. Preserve the title Dr. if supplied.
 For services keep the existing group unless explicitly asked to change it.
@@ -307,11 +309,12 @@ def _edit(section, current, action, row, fields):
     return result
 
 
-async def ai_proposal(prompt, data, validate):
+async def ai_proposal(prompt, data):
     """Return one validated (section, content) pair without modifying saved data."""
     selected = None
     proposal = None
     ambiguous = False
+    problem = "Request one specific change in a single section."
 
     async def read_cms_data(section: str) -> str:
         """Read hours, team, welcome, contact, faq, services or links. List indexes start at 0."""
@@ -334,14 +337,14 @@ async def ai_proposal(prompt, data, validate):
         """Suggest edit, add or remove. Pass a zero-based row, -1 to add or edit a
         single object, and a JSON object string of changed fields. Never saves.
         """
-        nonlocal proposal, ambiguous
+        nonlocal proposal, ambiguous, problem
         if proposal is not None:
             ambiguous = True
             return "Stop. Only one proposal is allowed."
         if selected is None or section != selected:
             return "Read the matching section first."
         try:
-            if not isinstance(fields_json, str) or len(fields_json) > 4096:
+            if len(fields_json) > 4096:
                 return "Send a small JSON object string."
             fields = json.loads(fields_json)
             candidate = _edit(section, data[section], action, row, fields)
@@ -349,7 +352,8 @@ async def ai_proposal(prompt, data, validate):
             if clean == data[section]:
                 return "This already matches the current page."
         except (TypeError, ValueError, RecursionError) as exc:
-            return "Invalid proposal. " + str(exc)[:200]
+            problem = str(exc)[:200]
+            return "Invalid proposal. " + problem
         proposal = section, clean
         return "Proposal ready for human review."
 
@@ -369,7 +373,9 @@ async def ai_proposal(prompt, data, validate):
                 policies=[policy.deny_all(), *[policy.allow(tool.__name__) for tool in tools]],
                 budget_config=sdk.types.BudgetConfig(
                     max_model_calls=5, max_tool_calls=4, max_total_tokens=24000,
-                    max_output_tokens=4096),
+                    max_output_tokens=12000),
+                retry_config=sdk.types.RetryConfig(
+                    api_retry=sdk.types.ModelAPIRetryConfig(max_retries=1)),
             )
             async with sdk.Agent(config) as agent:
                 response = await agent.chat(prompt)
@@ -378,7 +384,7 @@ async def ai_proposal(prompt, data, validate):
             # SDK exception messages may contain credentials or provider details.
             raise RuntimeError("AI request failed.") from exc
     if proposal is None or ambiguous:
-        raise ValueError("Request one specific change in a single section.")
+        raise ValueError(problem)
     return proposal
 
 
@@ -402,17 +408,17 @@ def offline_proposal(prompt, data):
         start, end = clock(start.zfill(5)), clock(end.zfill(5))
         rows = [r for r in data["hours"] if r["day"] != day]
         lunch = next((r["lunch"] for r in data["hours"] if r["day"] == day), "")
+        if not start < lunch[:5] < lunch[6:] < end:
+            lunch = ""      # The old break does not fit inside the new hours.
         rows.append(dict(day=day, opens=start, closes=end, lunch=lunch))
         return "hours", rows
     if (m := match(r"(?:close|remove)\s+(\w+)\.?")) and m[1].title() in DAYS:
-        day = m[1].title()
-        reject(day not in DAYS, "Choose a weekday.")
-        return "hours", [r for r in data["hours"] if r["day"] != day]
+        return "hours", [r for r in data["hours"] if r["day"] != m[1].title()]
     if m := match(r"add\s+faq\s+(.+?\?)\s*(?:\||:|[-–])?\s*(.+)"):
         return "faq", data["faq"] + [dict(question=m[1], answer=m[2])]
     if m := match(r"add (?:a )?(?:new )?([\w -]+) (?:named|called) (.+?)\.?"):
         return "team", data["team"] + [dict(name=m[2], role=m[1].capitalize(), photo="")]
-    if m := match(r"add\s+(.+?)\s+as\s+(.+?)\.?"):
+    if m := match(r"add\s+(.+?)\s+as\s+(?:an?\s+)?(.+?)\.?"):
         return "team", data["team"] + [dict(name=m[1], role=m[2], photo="")]
     if m := match(r"remove\s+(.+)"):
         return "team", [r for r in data["team"] if r["name"].casefold() != m[1].casefold()]
@@ -428,15 +434,16 @@ def offline_proposal(prompt, data):
 def public_ai_error(exc):
     """Return only fixed messages. SDK exceptions can include private request data."""
     details = str(exc).lower()
+    codes = re.findall(r"\b\d{3}\b", details)
     if isinstance(exc, asyncio.TimeoutError) or "deadline_exceeded" in details:
         return "Gemini timed out. Try a shorter request or edit the fields directly."
-    if "429" in details or "resource_exhausted" in details or "quota exceeded" in details:
+    if "429" in codes or "resource_exhausted" in details or "quota exceeded" in details:
         return "Gemini reached its request or quota limit. Try later or edit directly."
-    if "404" in details or "model not found" in details:
+    if "404" in codes or "model not found" in details:
         return "The configured Gemini model is unavailable. Use the fields until the model is updated."
-    if "403" in details or "401" in details or "api_key_invalid" in details:
+    if "403" in codes or "401" in codes or "api_key_invalid" in details:
         return "Gemini denied access. Ask the site owner to check the server credentials."
-    if "503" in details or "overloaded" in details:
+    if "503" in codes or "overloaded" in details:
         return "Gemini is temporarily busy. Try again in a minute or edit directly."
     return "AI is unavailable. Try again later or edit directly."
 
@@ -448,8 +455,7 @@ def health_info():
     if re.fullmatch(r"[0-9a-f]{40}", commit):
         result["commit"] = commit[:12]
     if not OFFLINE:
-        model = model_name()
-        result["model"] = model if model in {"gemini-3.5-flash-lite", "gemini-2.5-flash"} else "custom"
+        result["model"] = model_name()
     return result
 
 
@@ -471,7 +477,7 @@ def propose(prompt, data):
                     AI_REQUESTS.popleft()
                 reject(len(AI_REQUESTS) >= 6, "AI is busy. Use the fields or try again in a minute.")
                 AI_REQUESTS.append(now)
-        return asyncio.run(asyncio.wait_for(ai_proposal(prompt, data, validate), timeout=50))
+        return asyncio.run(asyncio.wait_for(ai_proposal(prompt, data), timeout=50))
     except ValueError:
         raise
     except Exception as exc:
@@ -577,7 +583,7 @@ def hours_text(rows, breaks=True):
 
 def closed_text(rows):
     closed = [day for day in DAYS if day not in [row["day"] for row in rows]]
-    return days_text(closed) + " closed." if closed else ""
+    return days_text(closed) + " closed." if rows and closed else ""
 
 
 def open_now(rows):
@@ -599,35 +605,41 @@ def contact_item(data, item_id):
 def swaps(data):
     """Old text on the team page and the saved text that takes its place everywhere."""
     links, phone = data["links"], contact_item(data, "phone")["value"]
-    digits = re.sub(r"\D", "", phone)
-    street = contact_item(data, "address")["value"].split(",")[0]
-    handle = urlsplit(links["instagram"]).path.strip("/").split("/")[0] or "Instagram"
+    address = contact_item(data, "address")
+    street = address["value"].split(",")[0]
+    handle = urlsplit(links["instagram"]).path.strip("/").split("/")[0]
+    count = len(data["team"])
+    people = "1 specialist" if count == 1 else f"{count} specialists"
     pairs = {
-        "+996 770 23 18 13": phone, "996770231813": digits, "@mercymed.kg": "@" + handle,
-        '"https://www.instagram.com/mercymed.kg/"': f'"{links["instagram"]}"',
-        '"https://2gis.kg/bishkek/firm/70000001080819179"': f'"{links["map"]}"',
-        '"https://odoctor.kg/clinics/bishkek/mercymed"': f'"{links["doctor"]}"',
+        "+996 770 23 18 13": phone,
+        "996770231813": re.sub(r"\D", "", phone),
+        "@mercymed.kg": "@" + handle if handle else "Instagram",
         "Mon–Fri 9:00–17:00, lunch 12:00–13:00": hours_text(data["hours"]),
         "Mon–Fri 9:00–17:00": hours_text(data["hours"], breaks=False),
-        "Isakeev St 18/15": street,
-        "Ten specialists": f'{len(data["team"])} specialists' if len(data["team"]) != 10 else "Ten specialists",
-        "10 specialists": f'{len(data["team"])} specialists',
+        "10 specialists": people,
     }
-    return {old: escape(new, quote=False) for old, new in pairs.items()}
+    if count != 10:
+        pairs["Ten specialists"] = people
+    if address != SEED["contact"][0]:
+        pairs["Isakeev St 18/15, block 3"] = address["value"]
+        pairs["Oktyabrsky district, Bishkek"] = address["note"]
+        pairs["Isakeev St 18/15, near Ayu Grand"] = street
+        pairs["Isakeev St 18/15"] = street
+    pairs = {old: escape(new) for old, new in pairs.items()}
+    for key, old in SEED["links"].items():      # Quotes make sure that the whole address matches.
+        pairs[f'"{old}"'] = f'"{escape(links[key])}"'
+    if links["map"] != SEED["links"]["map"]:
+        pairs[f'"{SEED["links"]["map"]}/tab/reviews"'] = f'"{escape(links["map"])}"'
+    return pairs
 
 
 def fill(page, data):
     """Do the work of the team's scripts: words, icons, links and picture addresses."""
-    words = dict(WORDS)
-    if data["contact"] != SEED["contact"]:
-        address = contact_item(data, "address")
-        words["footer.addr1"], words["footer.addr2"] = address["value"], address["note"]
-        words["cta.sub"] = "Mon–Fri 9:00–17:00 · Isakeev St 18/15"
     page = re.sub(r"<script.*?</script>|<style>.*?</style>|<link rel=\"(?:expect|preload)\".*?>", "", page, flags=re.S)
-    page = re.sub(r' data-i18n="([^"]+)"([^>]*)></', lambda m: m[2] + ">" + escape(words[m[1]], quote=False) + "</", page)
-    page = re.sub(r' data-i18n-html="([^"]+)"([^>]*)></', lambda m: m[2] + ">" + words[m[1]] + "</", page)
-    page = re.sub(r' data-i18n-attr="([\w-]+):([^"]+)"', lambda m: f' {m[1]}="{escape(words[m[2]])}"', page)
-    page = re.sub(r' data-icon="(\w+)"([^>]*)></', lambda m: m[2] + ">" + icon(m[1]) + "</", page)
+    page = re.sub(r' data-i18n="([^"]+)"([^>]*)></', lambda m: m[2] + ">" + escape(WORDS[m[1]], quote=False) + "</", page)
+    page = re.sub(r' data-i18n-html="([^"]+)"([^>]*)></', lambda m: m[2] + ">" + WORDS[m[1]] + "</", page)
+    page = re.sub(r' data-i18n-attr="([\w-]+):([^"]+)"', lambda m: f' {m[1]}="{escape(WORDS[m[2]])}"', page)
+    page = re.sub(r' data-icon="(\w+)"([^>]*)></', lambda m: f' data-icon="{m[1]}"{m[2]}>' + icon(m[1]) + "</", page)
     pairs = swaps(data)
     page = re.sub("|".join(re.escape(old) for old in pairs), lambda m: pairs[m[0]], page)
     state, text = open_now(data["hours"])
@@ -691,8 +703,8 @@ def footer(data):
     </div>
     <div class="footer-col"><h2 data-i18n="footer.services"></h2><ul>{services}</ul></div>
     <div class="footer-col"><h2 data-i18n="footer.clinic"></h2><ul>
-      {link("doctors.html", "nav.doctors")}{link("book.html", "nav.book")}{link("mobile-clinics.html", "nav.mobile")}
-      {link("about.html#companies", "footer.companies")}{link("about.html", "nav.about")}</ul></div>
+      {link("services.html", "nav.services")}{link("doctors.html", "nav.doctors")}{link("book.html", "nav.book")}{link("mobile-clinics.html", "nav.mobile")}
+      {link("about.html#companies", "footer.companies")}{link("about.html", "nav.about")}{link("contact.html", "nav.contact")}</ul></div>
     <div class="footer-col"><h2 data-i18n="footer.visit"></h2><ul>
       <li data-i18n="footer.addr1"></li><li data-i18n="footer.addr2"></li><li data-i18n="footer.hours"></li>
       <li data-i18n="footer.lab"></li>{getting_here}</ul></div>
@@ -754,10 +766,10 @@ def box(view, section, row, css, content):
     selected = section == view["section"] and row in view["rows"]
     css += " cms-edit cms-selected" if selected else " cms-edit"
     if selected and row == view["rows"][0]:
-        content = content.replace(">", '><span id="cms-item"></span>', 1)   # The browser scrolls to this spot.
+        content = content.replace(">", '><span class="cms-spot" id="cms-item"></span>', 1)   # The browser scrolls to this spot.
     if view["mode"] == "draft":
         css = css if selected else css.removesuffix(" cms-edit")
-        tag = '<span class="cms-tag">New</span>' if selected else ""
+        tag = '<span class="cms-tag">Preview</span>' if selected else ""
         return f'<div class="{css}">{content}{tag}</div>'
     address = f'/cms.html?p={view["page"]}&amp;s={section}&amp;row={row}#cms-item'
     return f'<a class="{css}" href="{address}">{content}<span class="cms-tag">Edit</span></a>'
@@ -822,7 +834,8 @@ def contact(view, i, row):
 
 def opening_hours(view):
     rows = view["data"]["hours"]
-    summary = text_lines(f"{hours_text(rows)}. {closed_text(rows)}", WORDS["ct.hours.n"])
+    summary = ('<p class="cms-note">Opening hours</p>'
+               + text_lines(f"{hours_text(rows)}. {closed_text(rows)}", WORDS["ct.hours.n"]))
     if view["mode"] == "site":
         return f'<div class="cms-text">{summary}</div>'
 
@@ -948,7 +961,7 @@ def form(contents, **hidden):
     # A native POST form carries each action to Python without JavaScript.
     inputs = "".join(f'<input type="hidden" name="{key}" value="{escape(str(value))}">'
                      for key, value in hidden.items())
-    return ('<form class="cms-form" action="/cms.html" method="post" '
+    return ('<form class="cms-form" action="/cms.html#cms-item" method="post" '
             'enctype="multipart/form-data">' + inputs + contents + '</form>')
 
 
@@ -962,7 +975,7 @@ def field(key, value):
         label = "Group: " + ", ".join(GROUPS.values())
     common = f'class="cms-input" name="{key}" aria-label="{label}" maxlength="{LIMITS[key]}"'
     if key in ("answer", "intro", "description", "headline"):
-        element = f'<textarea {common} rows="3">{escape(value)}</textarea>'
+        element = f'<textarea {common} rows="4">{escape(value)}</textarea>'
     else:
         element = f'<input {common} value="{escape(value)}">'
     if key == "photo":
@@ -993,7 +1006,7 @@ def comparison(section, old, new):
             f'<div class="cms-compare cms-new"><h3>After you save</h3>{new_text}</div>')
 
 
-def editor(section, value, index, hidden, submitted):
+def editor(section, value, index, hidden, submitted, notice):
     multiple = section in NAMES
     adding = index == -1
     item = {} if adding else entries(value)[index]
@@ -1014,8 +1027,7 @@ def editor(section, value, index, hidden, submitted):
     for key, title in TITLES.items():
         style = "cms-tab cms-active" if key == section else "cms-tab"
         tabs += f'<a class="{style}" href="/cms.html?s={key}#cms-item"><span>{title}</span></a>'
-    notice = hidden.pop("notice")
-    hint = ("Offline mode understands the example requests in the README."
+    hint = ("Offline mode knows a few example requests."
             if OFFLINE else "Ask for one change. Never type patient information.")
     title = "Add to " + TITLES[section] if adding else "Edit " + TITLES[section]
     if multiple and not adding:
@@ -1061,8 +1073,8 @@ def staff_page(data, revision, csrf, query, draft=None, submitted=None, error=""
         elif index >= len(value):
             index = 0 if value else -1
         view = dict(mode="edit", data=data, section=section, rows=[index])
-        hidden = dict(csrf=csrf, version=revision, s=section, row=index, notice=notice)
-        panel = editor(section, value, index, hidden, submitted or {})
+        hidden = dict(csrf=csrf, version=revision, s=section, row=index)
+        panel = editor(section, value, index, hidden, submitted or {}, notice)
     name = query.get("p") if query.get("p") in PAGES and not draft else PAGE_OF[section]
     view["page"] = name
     page = fill_page(name, view)
@@ -1098,8 +1110,8 @@ def supabase(method, query="", body=None):
     headers = {"apikey": key, "Content-Type": "application/json", "Prefer": "return=representation"}
     if key.startswith("eyJ"):       # Older Supabase keys also need this header.
         headers["Authorization"] = "Bearer " + key
-    request = Request(address, method=method, headers=headers, data=emit(body).encode() if body else None)
     try:
+        request = Request(address, method=method, headers=headers, data=emit(body).encode() if body else None)
         with urlopen(request, timeout=15) as response:
             return json.loads(response.read())
     except HTTPError as error:
@@ -1107,8 +1119,8 @@ def supabase(method, query="", body=None):
             return []
         print("Supabase answered with code", error.code, flush=True)
         raise OSError("Supabase refused the request.") from None
-    except ValueError:
-        raise OSError("Supabase sent an unreadable answer.") from None
+    except (OSError, HTTPException, ValueError):
+        raise OSError("Supabase did not answer.") from None
 
 
 def database():
@@ -1170,9 +1182,10 @@ def review(db, browser, token, revision):
 
 
 def manual(section, current, fields):
-    """Edit a copy. Browser input never chooses database keys or filenames."""
+    """Apply the staff form to a copy of one section."""
     multiple = section in NAMES
-    index = int(fields.get("row", "0"))
+    row = fields.get("row", "0")
+    index = int(row) if re.fullmatch(r"-1|[0-9]{1,2}", row) else -2
     reject(index < -1 or index >= len(entries(current)) or (not multiple and index != 0),
            "Choose an existing item or add one.")
     value = deepcopy(current)
@@ -1207,17 +1220,23 @@ def process(db, owner, browser, csrf, fields):
            "Session changed. Reload the editor.")
     action = fields.get("action")
     if action in ("approve", "cancel"):
-        # Recheck the version and consume the review token in a single transaction.
+        # Recheck the version, save, then delete the preview so it works only once.
         with db:
-            db.execute("BEGIN IMMEDIATE")
+            if not CLOUD:       # Supabase checks the version itself, in save().
+                db.execute("BEGIN IMMEDIATE")
             version, content = saved(db, owner)
             token, section, proposed = review(db, browser, fields.get("token", ""), version)
+            before = content[section]
             if action == "approve":
                 content[section] = validate(section, proposed)
                 save(db, owner, version, content)
             db.execute("DELETE FROM preview WHERE browser=? AND token=?", (browser, token))
+        # Return to the entry that staff were working on.
+        old = entries(before if action == "approve" else proposed)
+        new = entries(proposed if action == "approve" else before)
+        row = next((i for i, item in enumerate(new) if item not in old), 0)
         status = "saved" if action == "approve" else "cancelled"
-        return f"/cms.html?s={section}&status={status}#cms-item"
+        return f"/cms.html?s={section}&row={row}&status={status}#cms-item"
     version, content = saved(db, owner)
     reject(str(version) != fields.get("version"), "A newer version was saved. Reload and try again.")
     if action == "ask":
@@ -1259,6 +1278,9 @@ def read_form(headers, stream):
 
 
 class Handler(BaseHTTPRequestHandler):
+    timeout = 20            # Do not wait forever for a slow browser.
+    new_cookie = False
+
     def log_message(self, *args):
         # Do not log requests, draft URLs or patient information.
         pass
@@ -1280,7 +1302,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("WWW-Authenticate", 'Basic realm="MercyMed"')
         if location:
             self.send_header("Location", location)
-        if getattr(self, "new_cookie", False):
+        if self.new_cookie:
             secure = "; Secure" if os.getenv("RENDER") else ""
             self.send_header("Set-Cookie", "mm_staff=" + self.browser +
                              "; Path=/; Max-Age=2592000; HttpOnly; SameSite=Lax" + secure)
@@ -1346,9 +1368,13 @@ class Handler(BaseHTTPRequestHandler):
             self.handle_page()
         except (ConnectionError, TimeoutError):
             pass
+        except (KeyError, TypeError, ValueError):
+            self.reply("This address or form is not valid.", code=400)
         except (OSError, sqlite3.Error):
-            self.reply("The clinic database is not answering, so the save is not confirmed. "
-                       "Go back, reload the page and check it before trying again.", code=503)
+            text = "The clinic database is not answering. Please try again in a minute."
+            if self.command == "POST":
+                text += " Your save is not confirmed, so check the page before you save again."
+            self.reply(text, code=503)
 
     do_POST = do_GET
 
@@ -1383,7 +1409,7 @@ def main():
     OFFLINE = args.offline or not os.environ.get("GEMINI_API_KEY") or not sdk_available()
     if not args.offline and OFFLINE and os.getenv("CMS_REQUIRE_AI") == "1":
         parser.error("Install requirements.txt and set GEMINI_API_KEY on the server.")
-    CLOUD = not args.offline and bool(os.getenv("SUPABASE_URL") and os.getenv("SUPABASE_KEY"))
+    CLOUD = not args.offline and all(os.getenv(name, "").strip() for name in ("SUPABASE_URL", "SUPABASE_KEY"))
     if CLOUD:
         DEMO = False    # Supabase holds one shared clinic record for all devices.
     setup()
