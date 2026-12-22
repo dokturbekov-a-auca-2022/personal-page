@@ -1,102 +1,111 @@
-/* The CMS and its saved view use only this stylesheet. */
-* { box-sizing: border-box; }
-body { margin: 0; background: #edf3f8; color: #152f47; font: 16px/1.5 Arial, sans-serif; }
-h1, h2, h3, p { margin: 0; }
-h1 { font: bold 32px/1.2 Arial, sans-serif; }
-h2 { font: bold 21px/1.3 Arial, sans-serif; }
-h3 { font-size: 17px; }
-a { color: #12549e; }
-a:hover { color: #062d61; }
-.shell { max-width: 1320px; margin: 0 auto; padding: 22px 32px 44px; }
-.top, .row, .brand, .tabs, .workspace, .actions, .card, .line {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+/* MercyMed Staff CMS. Every class starts with cms- so the team's design is not changed. */
+
+/* 1. Layout: the team page on the left, the staff panel on the right */
+.cms-body { margin: 0; padding: 0; }
+.cms-shell { display: flex; height: 100vh; box-sizing: border-box; background: #eaf2fb; }
+.cms-stage { flex: 1; width: 0; overflow-y: auto; background: #fff6e8; }
+.cms-panel {
+  width: 380px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  border-left: 1px solid #c9dcf0;
+  background: #eaf2fb;
+  color: #17324d;
+  font: 15px/1.5 Arial, sans-serif;
 }
-.top, .row, .line { justify-content: space-between; flex-wrap: wrap; }
-.top { margin-bottom: 20px; }
-.brand { gap: 16px; flex-wrap: wrap; }
-.logo { width: 112px; max-width: 100%; }
-.strong { font-weight: bold; }
-.muted { color: #52687d; font-size: 14px; }
-.tabs, .actions { flex-wrap: wrap; gap: 8px; }
-.tabs { margin-bottom: 16px; }
-.tab, .quiet, .primary, .danger, .tag {
+
+/* 2. Panel blocks */
+.cms-top, .cms-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.cms-top { padding: 14px 18px; background: #0f4c96; color: white; }
+.cms-top .cms-help { color: #d5e6fa; }
+.cms-box { display: flex; flex-direction: column; gap: 12px; margin: 12px; padding: 16px; border: 1px solid #d3e2f2; border-radius: 16px; background: white; }
+.cms-ask { background: #f3f8ff; border: 1px solid #a9cbf2; }
+.cms-title { font: bold 18px/1.3 Arial, sans-serif; }
+.cms-heading { font: bold 18px/1.3 Arial, sans-serif; color: #12365c; }
+.cms-help { font-size: 13px; color: #4c647c; }
+.cms-badge { padding: 3px 10px; border-radius: 20px; background: #d8e8fc; color: #0f4c96; font: bold 12px/1.5 Arial, sans-serif; }
+
+/* 3. Buttons and section tabs */
+.cms-button, .cms-tab {
   display: flex;
   align-items: center;
   justify-content: center;
-  font: bold 14px/1.4 Arial, sans-serif;
-  border: 1px solid #ccdae6;
+  box-sizing: border-box;
+  padding: 11px 16px;
+  border: 1px solid #b9cfe6;
   border-radius: 10px;
   background: white;
-  color: #16477c;
-  padding: 10px 14px;
+  color: #0f4c96;
+  font: bold 14px/1.4 Arial, sans-serif;
 }
-.tab:hover, .quiet:hover { border-color: #256cc0; background: #e5f1ff; }
-.active, .primary { background: #135db5; border-color: #135db5; color: white; }
-.active:hover, .primary:hover { background: #084588; color: white; }
-.danger { color: #9d2936; border-color: #efcbd2; }
-.danger:hover { background: #ffedf0; }
-.tag { border: 0; padding: 5px 9px; font-size: 12px; color: #165a83; background: #e0edff; }
-.workspace { align-items: flex-start; gap: 20px; }
-.page, .panel, .block, .manual, .assistant, .fields, .field, .copy, .compare {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.page, .panel { background: white; border: 1px solid #d5e0ed; border-radius: 18px; }
-.page { flex: 1; padding: 28px; gap: 28px; }
-.panel { width: 390px; max-width: 100%; }
-.manual, .assistant { padding: 22px; gap: 14px; }
-.assistant { background: #f5f9ff; border-bottom: 1px solid #d5e0ed; border-radius: 18px 18px 0 0; }
-.fields { gap: 14px; }
-.field { gap: 5px; }
-.field span { font-size: 14px; font-weight: bold; }
-input, textarea {
-  width: 100%;
-  min-width: 0;
-  border: 1px solid #acc1d6;
-  border-radius: 9px;
-  padding: 10px;
-  font: 16px/1.4 Arial, sans-serif;
-  background: white;
-  color: #192f46;
-}
-.check { width: 18px; height: 18px; }
-.block { gap: 12px; }
-.block h2 { margin-bottom: 6px; }
-.card { flex-wrap: wrap; border: 1px solid #e4ecf3; padding: 16px; border-radius: 14px; }
-.person { width: 74px; max-width: 100%; border-radius: 14px; }
-.hero { width: 100%; border-radius: 12px; }
-.copy { flex: 1 1 185px; gap: 4px; }
-.welcome { background: #fff6e8; padding: 20px; }
-.eyebrow { color: #155896; font-size: 13px; font-weight: bold; }
-.editable { border: 2px dashed #9bc6f2; color: #193858; }
-.edit { display: none; }
-.editable:hover { background: #f0f7ff; border-color: #2872ca; }
-.editable:hover .edit { display: flex; }
-.selected, .selected:hover { border: 2px solid #176acd; background: #edf6ff; }
-.selected .edit { display: flex; }
-.edit { font: bold 13px Arial, sans-serif; color: #1059ae; }
-.notice, .error, .compare {
-  border-radius: 12px;
-  padding: 14px 16px;
-  background: #e2f5ea;
-  color: #115437;
-}
-.notice { margin-bottom: 16px; }
-.error { margin: 12px; background: #ffeded; color: #92222b; }
-.compare { gap: 6px; max-height: 360px; overflow-y: auto; }
-.before { color: #4e6174; background: #f3f6f9; }
-.compare .card { background: white; border: 0; padding: 10px; }
-.compare .hero { width: 100%; }
+/* Links are transparent so that their underline is hidden. The span inside has the colour. */
+a.cms-button, a.cms-tab, a.menu-btn { color: transparent; }
+.cms-button > span, .cms-tab > span { color: #0f4c96; }
+.cms-active > span { color: white; }
+.menu-btn > span { color: #2b2c2e; }
+.cms-button:hover, .cms-tab:hover { background: #e3effd; border-color: #1b66c4; }
+.cms-primary, .cms-active { background: #1259b5; border-color: #1259b5; color: white; }
+.cms-primary:hover, .cms-active:hover { background: #0b417f; color: white; }
+.cms-danger { color: #a32634; border-color: #ecc5cb; }
+.cms-danger:hover { background: #fdecee; border-color: #a32634; }
+.cms-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.cms-tab { padding: 8px 11px; font-size: 13px; }
+
+/* 4. Form fields */
+.cms-form, .cms-field { display: flex; flex-direction: column; gap: 14px; margin: 0; }
+.cms-field { gap: 5px; }
+.cms-label { font-size: 13px; font-weight: bold; color: #28455f; }
+.cms-input { width: 100%; box-sizing: border-box; margin: 0; padding: 11px; border: 1px solid #9db8d3; border-radius: 9px; background: white; color: #17324d; font: 16px/1.4 Arial, sans-serif; }
+.cms-input:hover { border-color: #1b66c4; }
+.cms-check { width: 20px; height: 20px; margin: 0; }
+.cms-line { display: flex; align-items: center; gap: 10px; }
+
+/* 5. Messages and the before / after comparison */
+.cms-good, .cms-bad { margin: 14px 14px 0; padding: 13px 16px; border-radius: 12px; font-weight: bold; }
+.cms-good { background: #dcf3e5; color: #0f5432; }
+.cms-bad { background: #fde5e7; color: #8c1d2a; }
+.cms-compare { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 12px; background: #f1f4f7; }
+.cms-new { background: #e2f0ff; }
+.cms-compare h3 { font: bold 13px/1.4 Arial, sans-serif; color: #4c647c; }
+.cms-photo { width: 84px; border-radius: 10px; }
+
+/* 6. Blue boxes on the page: dashed, then hover, then solid when selected.
+      The text inside has its own colour, because the link itself is transparent. */
+.cms-edit { box-sizing: border-box; border: 2px dashed #6ea8e8; border-radius: 14px; }
+a.cms-edit { color: transparent; }
+.cms-edit > * { color: #2b2c2e; }
+.cms-edit:hover { border-color: #1b66c4; background: #e8f2ff; }
+.cms-selected, .cms-selected:hover { border: 3px solid #1259b5; background: #e8f2ff; }
+.cms-edit > .cms-tag { display: none; justify-content: center; padding: 5px 12px; background: #1259b5; color: white; font: bold 13px/1.4 Arial, sans-serif; }
+.cms-edit:hover > .cms-tag, .cms-selected > .cms-tag { display: flex; }
+
+/* 7. Rows that Python writes on the team page */
+.cms-text { display: flex; flex-direction: column; gap: 2px; }
+.cms-edit.cms-text { display: flex; flex: 1; padding: 10px 14px; margin-bottom: 8px; }
+.cms-value { font-weight: 600; color: #2b2c2e; }
+.cms-note { font-size: 14px; color: #5f6163; }
+.cms-icon { color: #a84a00; }
+.cms-hero { display: flex; flex-direction: column; gap: 18px; }
+.cms-edit.cms-hero { padding: 14px; }
+.cms-hero > * { color: white; }
+.cms-hero:hover, .cms-selected.cms-hero { background: #1d4676; }
+.cms-edit.cms-links { display: flex; flex-wrap: wrap; gap: 12px; padding: 12px; }
+.cms-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.cms-banner { padding: 12px 20px; background: #1259b5; color: white; font: bold 15px/1.4 Arial, sans-serif; }
+.cms-open { display: flex; justify-content: flex-end; padding: 6px 20px; background: #eaf2fb; }
+.cms-open .cms-button { padding: 7px 14px; }
+
+.cms-help-cards { margin-top: 20px; gap: 20px; }
+/* The page has less room beside the panel, so the editor hides two extras. */
+.cms-stage .brand-text, .cms-stage .svc-nav { display: none; }
+.cms-stage .svc-layout { display: flex; }
+.cms-stage .svc-layout > div { width: 100%; }
+
+/* 8. Phone and tablet: page on top, panel below, each one scrolls */
 @media (max-width: 900px) {
-  .workspace { flex-direction: column; }
-  .page, .panel { width: 100%; }
-  .shell { padding: 14px; }
-  .page, .manual, .assistant { padding: 16px; }
-  .card { padding: 12px; }
-  h1 { font-size: 26px; }
-  .tab { padding: 9px 11px; }
-  .actions { align-items: flex-start; }
+  .cms-shell { flex-direction: column; }
+  .cms-stage { flex: 2; width: 100%; height: 0; }
+  .cms-panel { flex: 3; width: 100%; height: 0; border-left: 0; border-top: 3px solid #1259b5; }
+  .cms-top { padding: 8px 14px; }
+  .cms-box { margin: 10px; padding: 14px; }
 }

@@ -25,12 +25,12 @@ from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from string import Template
+from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.getenv("CMS_DATA", str(Path.home() / ".mercymed-com360")))
-PICTURES = ROOT / "site" / "assets" / "img"
-PINNED = "https://raw.githubusercontent.com/dokturbekov-a-auca-2022/mercymed-ultimate/fdba7a000a958e4892c5cc6dad88af996d397ef3/assets/img/"
 PASSWORD = os.getenv("CMS_PASSWORD")
 DEMO = bool(os.getenv("RENDER") or os.getenv("CMS_DEMO")) and not PASSWORD
 OFFLINE = True
@@ -40,13 +40,16 @@ LOCK = threading.Lock()
 DAYS = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split()
 TITLES = dict(hours="Opening hours", team="Team cards", services="Services",
               faq="FAQ", contact="Contact", welcome="Welcome", links="Links")
-NAMES = dict(hours="day", team="name", services="name", faq="question")
+NAMES = dict(hours="day", team="name", services="name", faq="question", contact="label")
+MAIN_CONTACTS = ("address", "phone")  # The page header needs these two. Edit them instead of removing.
+PHONE = re.compile(r"\+996(?:[ -]?[0-9]){9}")
 LABELS = dict(day="Day of the week", opens="Opens", closes="Closes",
               lunch="Break (optional, e.g. 12:00-13:00)", photo="Photo filename or HTTPS address",
-              role="Role or specialty", intro="Introduction", directions="Directions (optional)",
-              map="Map link", instagram="Instagram", doctor="Online booking link", phone="Phone")
+              role="Role or specialty", intro="Introduction", label="Label (e.g. Email)", value="Text to show",
+              note="Small note (optional)",
+              map="Map link", instagram="Instagram", doctor="Online booking link", name="Name")
 LIMITS = dict(day=9, opens=5, closes=5, lunch=11, name=90, role=110, photo=1600,
-              question=180, answer=600, phone=26, address=180, directions=140,
+              question=180, answer=600, label=60, value=180, note=140,
               headline=95, intro=260, id=40, group=50, description=460,
               instagram=1600, map=1600, doctor=1600)
 MAX_PHOTO = 512 * 1024
@@ -86,11 +89,11 @@ SEED = {
         {"question": "Where can I park?", "answer": "Free parking for 50 cars right by the clinic, and a step-free ramp at the entrance."},
         {"question": "How can I pay?", "answer": "By card, in cash or with a QR code."},
     ],
-    "contact": {
-        "address": "Isakeev St 18/15, block 3 (Ala-Too residential complex), Oktyabrsky district, Bishkek",
-        "directions": "Near Ayu Grand, in the Tunguch area",
-        "phone": "+996 770 23 18 13"
-    },
+    "contact": [
+        {"id": "address", "label": "Address", "value": "Isakeev St 18/15, block 3 (Ala-Too residential complex), Oktyabrsky district, Bishkek", "note": "Near Ayu Grand, in the Tunguch area"},
+        {"id": "phone", "label": "Phone and WhatsApp", "value": "+996 770 23 18 13", "note": "Kyrgyz, Russian and English at reception"},
+        {"id": "access", "label": "Getting here", "value": "Free parking for 50 cars and a step-free ramp. Pay by card, cash or QR code.", "note": ""},
+    ],
     "services": [
         {"id": "family", "group": "g1", "name": "Family medicine", "description": "Everyday illness and long-term conditions for adults and families."},
         {"id": "pediatrics", "group": "g1", "name": "Pediatrics", "description": "Newborns to teenagers: growth, development and everyday illness."},
@@ -173,7 +176,7 @@ def validate(section, content):
                 reject(image_data(decoded) != val, "Invalid photo.")
                 continue
             val = row[field] = " ".join(val.split())
-            reject(not val and field not in ("photo", "lunch", "directions"), label + " is required.")
+            reject(not val and field not in ("photo", "lunch", "note"), label + " is required.")
             reject(len(val) > LIMITS[field] or any(c in val for c in "<>\x00"),
                    f"{label} must be plain text up to {LIMITS[field]} characters.")
         if section == "hours":
@@ -190,15 +193,17 @@ def validate(section, content):
             reject(any(not any(ch.isalpha() for ch in row[f]) for f in ("name", "role")),
                    "Include a name and a role in words.")
         elif section == "contact":
-            reject(not re.fullmatch(r"\+996(?:[ -]?[0-9]){9}", row["phone"]),
+            reject((row["id"] == "phone" or row["value"].startswith("+")) and not PHONE.fullmatch(row["value"]),
                    "Use +996 followed by nine digits.")
-            reject(len(row["address"]) < 5, "Write a complete street address.")
+            reject(len(row["value"]) < (5 if row["id"] == "address" else 2), "Write the full contact detail.")
         elif section == "faq":
             reject(len(row["question"]) < 4 or len(row["answer"]) < 2, "Complete the question and answer.")
         elif section == "welcome":
             reject(len(row["headline"]) < 4 or len(row["intro"]) < 8, "Write a headline and a short introduction.")
         elif section == "services":
             reject(len(row["name"]) < 2 or len(row["description"]) < 3, "Describe the service.")
+            row["group"] = next((key for key, name in GROUPS.items() if name.casefold() == row["group"].casefold()), row["group"])
+            reject(row["group"] not in GROUPS, "Choose a group: " + ", ".join(GROUPS.values()) + ".")
         elif section == "links":
             for value in row.values():
                 check_link(value)
@@ -208,6 +213,11 @@ def validate(section, content):
             key = row[NAMES[section]].casefold()
             reject(key in seen, "This entry is already on the page.")
             seen.add(key)
+    if section in ("services", "contact"):
+        ids = [row["id"] for row in rows]
+        reject(len(set(ids)) != len(ids) or not all(re.fullmatch(r"[a-z0-9]+", i) for i in ids), "Check the entry IDs.")
+        reject(section == "contact" and not set(MAIN_CONTACTS) <= set(ids),
+               "The page needs the main address and phone. Edit them instead of removing them.")
     if section == "hours":
         rows.sort(key=lambda row: DAYS.index(row["day"]))
     reject(len(emit(rows)) > 3000000, "Keep the photos in this section under 2 MB combined.")
@@ -215,12 +225,12 @@ def validate(section, content):
 
 
 # The model sees public text fields only. It can never approve its own changes.
-DEFAULT_MODEL = "gemini-3.5-flash-lite"  # Override with GEMINI_MODEL for the course model.
+DEFAULT_MODEL = "gemini-2.5-flash"  # The model required by the course.
 FIELDS = {
     "hours": ("day", "opens", "closes", "lunch"),
     "team": ("name", "role"),
     "welcome": ("headline", "intro"),
-    "contact": ("phone", "address", "directions"),
+    "contact": ("label", "value", "note"),
     "faq": ("question", "answer"),
     "services": ("name", "description", "group"),
     "links": ("instagram", "map", "doctor"),
@@ -239,6 +249,9 @@ Hours use a full English day name and 24-hour HH:MM. Missing days are closed.
 To open a missing day, add a row with day, opens and closes. To close, remove it.
 New doctors need name and role. Preserve the title Dr. if supplied.
 For services keep the existing group unless explicitly asked to change it.
+Groups are g1 Consultations, g2 Tests, g3 Prevention and g4 Other care.
+Contact items have a label, a value and an optional note. Never remove the main
+address or phone. Edit their value instead.
 After a successful proposal, stop and wait for staff review.
 """
 
@@ -279,6 +292,9 @@ def _edit(section, current, action, row, fields):
         if section == "services":
             fields["id"] = "extra" + secrets.token_hex(6)
             fields.setdefault("group", "g1")
+        if section == "contact":
+            fields["id"] = "extra" + secrets.token_hex(6)
+            fields.setdefault("note", "")
         if section == "hours":
             fields.setdefault("lunch", "")
         result.append(fields)
@@ -400,11 +416,13 @@ def offline_proposal(prompt, data):
         return "team", data["team"] + [dict(name=m[1], role=m[2], photo="")]
     if m := match(r"remove\s+(.+)"):
         return "team", [r for r in data["team"] if r["name"].casefold() != m[1].casefold()]
-    if m := match(r"(?:set|change)\s+(?:the\s+)?(address|phone|directions|headline|intro)\s+(?:to\s+)?(.+)"):
-        field = m[1].lower()
-        section = "contact" if field in data["contact"] else "welcome"
-        return section, {**data[section], field: m[2]}
-    raise ValueError("Offline mode understands the examples in the panel. Choose one or use the fields below.")
+    if m := match(r"(?:set|change)\s+(?:the\s+)?(address|phone)\s+(?:to\s+)?(.+)"):
+        rows = deepcopy(data["contact"])
+        contact_item({"contact": rows}, m[1].lower())["value"] = m[2]
+        return "contact", rows
+    if m := match(r"(?:set|change)\s+(?:the\s+)?(headline|intro)\s+(?:to\s+)?(.+)"):
+        return "welcome", {**data["welcome"], m[1].lower(): m[2]}
+    raise ValueError("Offline mode understands the example requests only. Use the fields below for other changes.")
 
 
 def public_ai_error(exc):
@@ -425,6 +443,7 @@ def public_ai_error(exc):
 
 def health_info():
     result = {"status": "ready", "mode": "offline" if OFFLINE else "gemini"}
+    result["storage"] = "supabase" if CLOUD else "local"
     commit = os.getenv("RENDER_GIT_COMMIT", "")
     if re.fullmatch(r"[0-9a-f]{40}", commit):
         result["commit"] = commit[:12]
@@ -462,97 +481,474 @@ def propose(prompt, data):
         AI_LOCK.release()
 
 
-# The page, staff panel and review controls all live in cms.html.
-def templates():
-    source = (ROOT / "cms.html").read_text(encoding="utf-8")
-    pages = re.split(r"<!-- (\w+) -->", source)
-    return {name: Template(html.strip()) for name, html in zip(["page"] + pages[1::2], pages[::2])}
+# ---------------------------------------------------------------------------
+# The team's website. Python reads the original files and never writes to them.
+# The team's scripts normally fill in the words, so Python fills them in instead.
+# ---------------------------------------------------------------------------
+SITE = ROOT / "site"
+PAGES = ("index.html", "services.html", "doctors.html", "mobile-clinics.html",
+         "about.html", "contact.html", "book.html")
+# The page where staff see each section, and the section offered on each page.
+PAGE_OF = dict(hours="index.html", team="doctors.html", services="services.html",
+               faq="contact.html", contact="contact.html", welcome="index.html", links="index.html")
+SECTION_ON = {"doctors.html": "team", "services.html": "services", "contact.html": "contact"}
+# Where to scroll when no single box is selected, for example after a removal.
+PLACE = dict(hours='class="cms-text cms-hours"', team='class="doc-grid"', services='class="svc-grid"',
+             faq='class="faq"', contact='class="contact-list"', welcome='class="s-hero"', links='class="u-links')
+FILES = {"/site/assets/" + file.relative_to(SITE / "assets").as_posix(): file
+         for file in (SITE / "assets").rglob("*") if file.suffix in (".css", ".jpg", ".png")}
+# The team's own picture and icon for each service. New services get the heart icon.
+SERVICE_ART = dict(
+    family=("irina-pak.jpg", "stethoscope"), pediatrics=("jonathan-williams.jpg", "baby"),
+    pedspec=("svc-pediatric.jpg", "heart"), internal=("nasyikat-dononbaeva.jpg", "lungs"),
+    gyn=("simbat-sadyrbaeva.jpg", "venus"), ultrasound=("svc-ultrasound.jpg", "scan"),
+    ekg=("svc-ekg.jpg", "ekg"), lab=("", "flask"), vision=("", "eye"), checkups=("", "clipboard"),
+    certs=("stethoscope.jpg", "file"), home=("svc-home-visit.jpg", "home"),
+    physio=("madison-smith.jpg", "physio"), birth=("mahabat-alieva.jpg", "heart"))
 
 
-HTML = templates()
+def read_words():
+    """Collect the team's English words, such as nav.home = Home."""
+    words = {}
+    for name in ("i18n.js", "i18n-ultimate.js"):
+        english = False
+        for line in (SITE / "assets" / "js" / name).read_text(encoding="utf-8").splitlines():
+            language = re.match(r"\s*(en|ru|ky): ", line)
+            if language:
+                english = language[1] == "en"
+            if english:
+                for key, text in re.findall(r"'([\w.-]+)': '((?:[^'\\]|\\.)*)'", line):
+                    words[key] = text.replace("\\'", "'")
+    # These sentences described forms that need the team's scripts.
+    words["u.night.sub"] = "Message or call reception and they will agree a time with you."
+    words["bp.privacy"] = "This page does not save or send your details."
+    words["u.svc.sub"] = "Choose a service to see how to book a visit."
+    words["docs.sub"] = "Ten specialists, one team. Ask reception for a visit with any of them."
+    return words
+
+
+def read_icons():
+    source = (SITE / "assets" / "js" / "app.js").read_text(encoding="utf-8")
+    icons = dict(re.findall(r"^    (\w+): '(<.*>)',?$", source, re.M))
+    icons["whatsapp"] = re.search(r"whatsapp: '(<path.*?>)'", source)[1]
+    return icons
+
+
+WORDS = read_words()
+ICONS = read_icons()
+
+
+def icon(name):
+    look = ('viewBox="-2 -2 28 28" fill="currentColor"' if name == "whatsapp" else
+            'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" '
+            'stroke-linecap="round" stroke-linejoin="round"')
+    return f'<svg {look} aria-hidden="true">{ICONS[name]}</svg>'
+
+
+def cut(page, start, end, new):
+    """Replace everything from the text start up to the text end."""
+    first = page.index(start)
+    last = page.index(end, first)
+    return page[:first] + new + page[last:]
+
+
+# Short sentences made from the saved data.
+def days_text(days):
+    """Turn [Monday, Tuesday, Wednesday, Saturday] into Mon–Wed, Sat."""
+    groups = []
+    for day in days:
+        if groups and DAYS.index(day) == DAYS.index(groups[-1][-1]) + 1:
+            groups[-1].append(day)
+        else:
+            groups.append([day])
+    return ", ".join(g[0][:3] if len(g) == 1 else g[0][:3] + "–" + g[-1][:3] for g in groups)
+
+
+def hours_text(rows, breaks=True):
+    """Put days with equal hours together: Mon–Fri 9:00–17:00, lunch 12:00–13:00."""
+    same = {}
+    for row in rows:
+        text = row["opens"].removeprefix("0") + "–" + row["closes"].removeprefix("0")
+        if breaks and row["lunch"]:
+            text += ", lunch " + row["lunch"].replace("-", "–")
+        same.setdefault(text, []).append(row["day"])
+    return "; ".join(days_text(days) + " " + text for text, days in same.items()) or "Closed all week"
+
+
+def closed_text(rows):
+    closed = [day for day in DAYS if day not in [row["day"] for row in rows]]
+    return days_text(closed) + " closed." if closed else ""
+
+
+def open_now(rows):
+    """Compare the saved hours with the time in Bishkek (UTC+6)."""
+    now = time.gmtime(time.time() + 6 * 3600)
+    minute = time.strftime("%H:%M", now)
+    for row in rows:
+        if row["day"] == DAYS[now.tm_wday] and row["opens"] <= minute < row["closes"]:
+            if row["lunch"] and row["lunch"][:5] <= minute < row["lunch"][6:]:
+                return "lunch", "Lunch break, back at " + row["lunch"][6:]
+            return "open", "Open now, until " + row["closes"]
+    return "closed", "Closed now"
+
+
+def contact_item(data, item_id):
+    return next(row for row in data["contact"] if row["id"] == item_id)
+
+
+def swaps(data):
+    """Old text on the team page and the saved text that takes its place everywhere."""
+    links, phone = data["links"], contact_item(data, "phone")["value"]
+    digits = re.sub(r"\D", "", phone)
+    street = contact_item(data, "address")["value"].split(",")[0]
+    handle = urlsplit(links["instagram"]).path.strip("/").split("/")[0] or "Instagram"
+    pairs = {
+        "+996 770 23 18 13": phone, "996770231813": digits, "@mercymed.kg": "@" + handle,
+        '"https://www.instagram.com/mercymed.kg/"': f'"{links["instagram"]}"',
+        '"https://2gis.kg/bishkek/firm/70000001080819179"': f'"{links["map"]}"',
+        '"https://odoctor.kg/clinics/bishkek/mercymed"': f'"{links["doctor"]}"',
+        "Mon–Fri 9:00–17:00, lunch 12:00–13:00": hours_text(data["hours"]),
+        "Mon–Fri 9:00–17:00": hours_text(data["hours"], breaks=False),
+        "Isakeev St 18/15": street,
+        "Ten specialists": f'{len(data["team"])} specialists' if len(data["team"]) != 10 else "Ten specialists",
+        "10 specialists": f'{len(data["team"])} specialists',
+    }
+    return {old: escape(new, quote=False) for old, new in pairs.items()}
+
+
+def fill(page, data):
+    """Do the work of the team's scripts: words, icons, links and picture addresses."""
+    words = dict(WORDS)
+    if data["contact"] != SEED["contact"]:
+        address = contact_item(data, "address")
+        words["footer.addr1"], words["footer.addr2"] = address["value"], address["note"]
+        words["cta.sub"] = "Mon–Fri 9:00–17:00 · Isakeev St 18/15"
+    page = re.sub(r"<script.*?</script>|<style>.*?</style>|<link rel=\"(?:expect|preload)\".*?>", "", page, flags=re.S)
+    page = re.sub(r' data-i18n="([^"]+)"([^>]*)></', lambda m: m[2] + ">" + escape(words[m[1]], quote=False) + "</", page)
+    page = re.sub(r' data-i18n-html="([^"]+)"([^>]*)></', lambda m: m[2] + ">" + words[m[1]] + "</", page)
+    page = re.sub(r' data-i18n-attr="([\w-]+):([^"]+)"', lambda m: f' {m[1]}="{escape(words[m[2]])}"', page)
+    page = re.sub(r' data-icon="(\w+)"([^>]*)></', lambda m: m[2] + ">" + icon(m[1]) + "</", page)
+    pairs = swaps(data)
+    page = re.sub("|".join(re.escape(old) for old in pairs), lambda m: pairs[m[0]], page)
+    state, text = open_now(data["hours"])
+    page = page.replace("data-open-status", f'data-state="{state}"').replace("data-status-text></", f">{text}</")
+    return page.replace('"assets/', '"/site/assets/')
+
+
+# The team's scripts also draw the header and footer. These use the same classes.
+def header(name):
+    links = [("home", "index.html"), ("services", "services.html"), ("doctors", "doctors.html"),
+             ("mobile", "mobile-clinics.html"), ("about", "about.html"), ("contact", "contact.html")]
+    menu = ""
+    for key, address in links:
+        current = ' aria-current="page"' if address == name else ""
+        menu += f'<a href="{address}"{current} data-i18n="nav.{key}"></a>'
+    return f"""
+<div class="util"><div class="wrap">
+  <div class="util-left">
+    <span class="util-item util-brand" data-i18n="u.brand.l1"></span>
+    <span class="util-item"><span data-icon="clock"></span><span data-i18n="util.hours"></span></span>
+    <span class="util-item"><span data-icon="pin"></span><span data-i18n="util.address"></span></span>
+  </div>
+  <div class="util-right">
+    <a class="util-item util-phone" href="tel:+996770231813"><span data-icon="phone"></span><span>+996 770 23 18 13</span></a>
+    <a class="util-item" href="https://wa.me/996770231813"><span data-icon="whatsapp"></span><span>WhatsApp</span></a>
+    <a class="util-item" href="https://www.instagram.com/mercymed.kg/"><span data-icon="instagram"></span><span>Instagram</span></a>
+    <a class="util-item" href="https://2gis.kg/bishkek/firm/70000001080819179"><span class="stars">★★★★★</span><span data-i18n="util.rating"></span></a>
+    <span class="proto" data-i18n="util.proto"></span>
+  </div>
+</div></div>
+<div class="site-header"><div class="wrap header-row">
+  <a class="brand" href="index.html"><img src="assets/img/mercymed-logo.png" alt="MercyMed" width="105" height="90">
+    <span class="brand-text"><b data-i18n="u.brand.l1"></b><span data-i18n="u.brand.l2"></span></span></a>
+  <div class="pill-nav">{menu}</div>
+  <div class="header-actions">
+    <a class="btn header-book" href="book.html"><span data-icon="calendar"></span><span data-i18n="cta.online"></span></a>
+    <a class="menu-btn" href="#site-menu"><span data-i18n="nav.menu"></span></a>
+  </div>
+</div></div>"""
+
+
+def footer(data):
+    def link(address, key):
+        return f'<li><a href="{address}" data-i18n="{key}"></a></li>'
+    services = "".join(f'<li><a href="services.html">{escape(row["name"])}</a></li>' for row in data["services"]
+                       if row["id"] in ("family", "pediatrics", "gyn", "ultrasound", "checkups", "home"))
+    access = [row for row in data["contact"] if row["id"] == "access"]
+    getting_here = '<li data-i18n="footer.access"></li>' if access and access[0] in SEED["contact"] else ""
+    return f"""
+<div class="site-footer"><div class="wrap">
+  <div class="footer-grid" id="site-menu">
+    <div class="footer-brand">
+      <img src="assets/img/mercymed-logo.png" alt="MercyMed" width="128" height="110">
+      <p data-i18n="footer.desc"></p>
+      <div class="socials">
+        <a href="https://www.instagram.com/mercymed.kg/"><span data-icon="instagram"></span>Instagram</a>
+        <a href="https://wa.me/996770231813"><span data-icon="whatsapp"></span>WhatsApp</a>
+        <a href="https://2gis.kg/bishkek/firm/70000001080819179"><span data-icon="pin"></span>2GIS</a>
+        <a href="https://odoctor.kg/clinics/bishkek/mercymed"><span data-icon="star"></span>O-Doctor</a>
+      </div>
+    </div>
+    <div class="footer-col"><h2 data-i18n="footer.services"></h2><ul>{services}</ul></div>
+    <div class="footer-col"><h2 data-i18n="footer.clinic"></h2><ul>
+      {link("doctors.html", "nav.doctors")}{link("book.html", "nav.book")}{link("mobile-clinics.html", "nav.mobile")}
+      {link("about.html#companies", "footer.companies")}{link("about.html", "nav.about")}</ul></div>
+    <div class="footer-col"><h2 data-i18n="footer.visit"></h2><ul>
+      <li data-i18n="footer.addr1"></li><li data-i18n="footer.addr2"></li><li data-i18n="footer.hours"></li>
+      <li data-i18n="footer.lab"></li>{getting_here}</ul></div>
+    <div class="footer-col"><h2 data-i18n="footer.contact"></h2><ul>
+      <li><a href="tel:+996770231813">+996 770 23 18 13</a></li>
+      <li><a href="https://wa.me/996770231813">WhatsApp</a></li>
+      <li><a href="https://www.instagram.com/mercymed.kg/">@mercymed.kg</a></li>
+      {link("https://2gis.kg/bishkek/firm/70000001080819179", "footer.reviews")}
+      {link("https://odoctor.kg/clinics/bishkek/mercymed", "u.odoctor")}
+      <li data-i18n="footer.pay"></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div><span data-i18n="footer.copy"></span></div></div>
+</div></div>"""
+
+
+ACTION_BAR = """
+<div class="action-bar">
+  <a class="ab-book" href="book.html"><span data-i18n="cta.online"></span></a>
+  <a class="ab-call" href="tel:+996770231813"><span data-i18n="u.call"></span></a>
+  <a class="ab-wa" href="https://wa.me/996770231813"><span>WhatsApp</span></a>
+</div>"""
+
+REACH_US = """<div class="cms-buttons">
+  <a class="btn btn--wa" href="https://wa.me/996770231813"><span data-icon="whatsapp"></span><span data-i18n="cta.whatsapp"></span></a>
+  <a class="btn btn--light" href="tel:+996770231813"><span data-icon="phone"></span><span>+996 770 23 18 13</span></a>
+</div>"""
+
+ASK_CARD = """<div class="cb-card"><h2 class="cb-title" data-i18n="cb.q.title"></h2>
+  <p class="cb-label" data-i18n="cb.popular"></p>
+  <div class="cb-chips">
+    <a class="cb-chip" href="services.html" data-i18n="cb.c.checkup"></a>
+    <a class="cb-chip" href="services.html" data-i18n="cb.c.pregnancy"></a>
+    <a class="cb-chip" href="services.html" data-i18n="cb.c.ultrasound"></a>
+    <a class="cb-chip" href="services.html" data-i18n="cb.c.lab"></a>
+    <a class="cb-chip" href="services.html" data-i18n="cb.c.home"></a>
+    <a class="cb-chip" href="services.html" data-i18n="cb.c.physio"></a>
+  </div>
+  <p class="cb-or"><span data-i18n="cb.or"></span></p>""" + REACH_US + "</div>"
+
+HELP_CARDS = """<div class="doc-help cms-help-cards">
+  <div class="doc-card doc-card--cta doc-card--orange"><span class="opt-icon" data-icon="help"></span>
+    <h3 data-i18n="dp.cta1.t"></h3><p data-i18n="dp.cta1.d"></p>
+    <a class="btn btn--sm" href="book.html"><span data-i18n="dp.cta1.btn"></span></a></div>
+  <div class="doc-card doc-card--cta doc-card--ink"><span class="opt-icon" data-icon="message"></span>
+    <h3 data-i18n="dp.cta2.t"></h3><p data-i18n="dp.cta2.d"></p>
+    <a class="btn btn--wa btn--sm" href="https://wa.me/996770231813"><span data-i18n="cta.whatsapp"></span></a></div>
+</div>"""
+
+
+# ---------------------------------------------------------------------------
+# Saved entries drawn in the team's design
+# ---------------------------------------------------------------------------
+def box(view, section, row, css, content):
+    """A plain box for visitors. The same box becomes a blue link for staff."""
+    if view["mode"] == "site":
+        return f'<div class="{css}">{content}</div>'
+    # A link cannot contain other links, so the inner ones become plain text.
+    content = re.sub(r'<a ([^>]*?)href="[^"]*"', r"<span \1", content).replace("</a>", "</span>")
+    selected = section == view["section"] and row in view["rows"]
+    css += " cms-edit cms-selected" if selected else " cms-edit"
+    if selected and row == view["rows"][0]:
+        content = content.replace(">", '><span id="cms-item"></span>', 1)   # The browser scrolls to this spot.
+    if view["mode"] == "draft":
+        css = css if selected else css.removesuffix(" cms-edit")
+        tag = '<span class="cms-tag">New</span>' if selected else ""
+        return f'<div class="{css}">{content}{tag}</div>'
+    address = f'/cms.html?p={view["page"]}&amp;s={section}&amp;row={row}#cms-item'
+    return f'<a class="{css}" href="{address}">{content}<span class="cms-tag">Edit</span></a>'
+
+
+def boxes(view, section, draw):
+    return "".join(draw(view, i, row) for i, row in enumerate(view["data"][section]))
 
 
 def picture(src):
-    if src in ASSETS:
-        return ("/images/" if (PICTURES / src).is_file() else PINNED) + src
-    return escape(src)
+    return "/site/assets/img/" + src if src in ASSETS else escape(src)
 
 
-def readable(text):
-    """Allow narrow screens to wrap a long word or address."""
-    return escape(re.sub(r"(\S{20})(?=\S)", r"\1" + "\u200b", text))
+def text_lines(value, note):
+    small = f'<p class="cms-note">{escape(note)}</p>' if note else ""
+    return f'<p class="cms-value">{value}</p>{small}'
 
 
-def card(section, row, index=0, editable=False, selected=False, compare=False):
-    r = {key: readable(value) for key, value in row.items() if key != "photo"}
-    photo = row.get("photo")
-    image = ""
-    if photo:
-        size = "hero" if section == "welcome" else "person"
-        image = f'<img class="{size}" src="{picture(photo)}" alt="">'
-    if section == "hours":
-        hours = r["opens"] + "–" + r["closes"]
-        extra = "Break " + r["lunch"] if r["lunch"] else ""
-        body = f'<div class="line"><h3>{r["day"]}</h3><span>{hours}</span></div>'
-        if extra:
-            body += f'<p class="muted">{extra}</p>'
-    elif section == "welcome":
-        body = f'<h1>{r["headline"]}</h1><p>{r["intro"]}</p>'
-    elif section == "team":
-        body = f'<h3>{r["name"]}</h3><p>{r["role"]}</p>'
-    elif section == "services":
-        group = GROUPS.get(r["group"], r["group"])
-        body = f'<p class="eyebrow">{group}</p><h3>{r["name"]}</h3><p>{r["description"]}</p>'
-    elif section == "faq":
-        body = f'<h3>{r["question"]}</h3><p>{r["answer"]}</p>'
-    elif section == "contact":
-        body = f'<h3>{r["phone"]}</h3><p>{r["address"]}</p><p>{r["directions"]}</p>'
+def doctor(view, i, row, css="doc-card", photo_css="doc-photo", body_css="doc-body"):
+    if row["photo"]:
+        photo = f'<img src="{picture(row["photo"])}" alt="" width="300" height="315">'
     else:
-        body = ""
-        for key in FIELDS["links"]:
-            if editable or compare:
-                body += f'<p class="strong">{LABELS[key]}</p><p>{r[key]}</p>'
-            else:
-                body += f'<a href="{escape(row[key])}">{LABELS[key]}</a>'
-    contents = image + '<div class="copy">' + body + '</div>'
-    cls = "card " + section
-    if editable:
-        cls += " editable selected" if selected else " editable"
-        url = f"/cms.html?s={section}&amp;row={index}#panel"
-        return f'<a class="{cls}" href="{url}">{contents}<span class="edit">Edit</span></a>'
-    return f'<div class="{cls}">{contents}</div>'
+        photo = f'<span class="doc-initials">{escape("".join(w[0] for w in row["name"].split()[:2]))}</span>'
+    return box(view, "team", i, css, f"""<div class="{photo_css}">{photo}</div>
+      <div class="{body_css}"><h3>{escape(row["name"])}</h3><p class="doc-role">{escape(row["role"])}</p>
+      <a class="btn btn--light btn--sm" href="book.html"><span>Book a visit</span>{icon("arrow")}</a></div>""")
+
+
+def home_doctor(view, i, row):
+    return doctor(view, i, row, "u-doc", "u-doc-photo", "u-doc-body")
+
+
+def service(view, i, row):
+    image, symbol = SERVICE_ART.get(row["id"], ("", "heart"))
+    if image:
+        media = (f'<div class="svc-media"><img src="{picture(image)}" alt="" width="400" height="250">'
+                 f'<span class="svc-badge">{icon(symbol)}</span></div>')
+    else:
+        media = f'<div class="svc-media svc-media--tile"><span class="svc-sun">{icon(symbol)}</span></div>'
+    return box(view, "services", i, "svc-tile", f"""{media}
+      <div class="svc-tile-body"><h3>{escape(row["name"])}</h3><p>{escape(row["description"])}</p>
+      <a class="btn btn--sm" href="book.html"><span>Book a visit</span>{icon("arrow")}</a></div>""")
+
+
+def question(view, i, row):
+    ask, answer = escape(row["question"]), escape(row["answer"])
+    if view["mode"] != "site":
+        return box(view, "faq", i, "cms-text", text_lines(ask, "") + f'<p class="cms-note">{answer}</p>')
+    # The team's own question markup opens and closes without a script.
+    first = " open" if i == 0 else ""
+    return (f'<details{first}><summary><span>{ask}</span><span class="plus">{icon("plus")}</span></summary>'
+            f'<p>{answer}</p></details>')
+
+
+def contact(view, i, row):
+    value = escape(row["value"])
+    if PHONE.fullmatch(row["value"]):
+        value = f'<a href="tel:{re.sub("[ -]", "", value)}">{value}</a>'
+    return box(view, "contact", i, "cms-text",
+               f'<p class="cms-note">{escape(row["label"])}</p>' + text_lines(value, row["note"]))
+
+
+def opening_hours(view):
+    rows = view["data"]["hours"]
+    summary = text_lines(f"{hours_text(rows)}. {closed_text(rows)}", WORDS["ct.hours.n"])
+    if view["mode"] == "site":
+        return f'<div class="cms-text">{summary}</div>'
+
+    def day(view, i, row):
+        text = f'{row["opens"]}–{row["closes"]}' + (f', break {row["lunch"]}' if row["lunch"] else "")
+        return box(view, "hours", i, "cms-text", text_lines(row["day"], text))
+    return f'<div class="cms-text cms-hours">{summary}{boxes(view, "hours", day)}</div>'
+
+
+def social_links(view):
+    links = view["data"]["links"]
+    content = "".join(f'<a href="{escape(links[key])}">{icon(symbol)}<span>{name}</span></a>' for key, symbol, name in
+                      (("map", "pin", "2GIS"), ("doctor", "star", "O-Doctor profile"), ("instagram", "instagram", "Instagram")))
+    return box(view, "links", 0, "u-links" if view["mode"] == "site" else "u-links cms-links", content)
+
+
+def fact(symbol, content):
+    return f'<div><span class="cms-icon">{icon(symbol)}</span>{content}</div>'
+
+
+def listed(symbol, content):
+    return f'<div class="contact-item"><span class="opt-icon">{icon(symbol)}</span>{content}</div>'
+
+
+SYMBOLS = dict(address="pin", phone="phone", access="check")
+END = "</div>\n    </section>"          # The end of a section on the team's pages.
+CARD_END = "</div>\n      </div>\n    </section>"
+
+
+def fill_home(page, view):
+    data = view["data"]
+    welcome = data["welcome"]
+    headline = escape(welcome["headline"])
+    if welcome["headline"] == SEED["welcome"]["headline"]:
+        headline = WORDS["cb.h1"]       # Keep the team's orange words until staff change the text.
+    text = f'<h1 id="hero-title">{headline}</h1><p class="s-hero-sub">{escape(welcome["intro"])}</p>'
+    page = cut(page, '<h1 id="hero-title"', '<a class="s-hero-rating"', box(view, "welcome", 0, "cms-hero", text))
+    photo = f'<img src="{picture(welcome["photo"])}" alt="" width="1600" height="900">' if welcome["photo"] else ""
+    page = cut(page, '<img src="/site/assets/img/hero-consultation.jpg"', "</div>", photo)
+    page = re.sub(r'<span class="u-col-count".*?</span>', "", page)
+    page = cut(page, '<button type="button" class="u-arrow"', '<a class="link-arrow" href="doctors.html"', "")
+    page = cut(page, '<div class="u-strip-track"', END,
+               f'<div class="u-strip-track" tabindex="0">{boxes(view, "team", home_doctor)}</div>')
+    half = (len(data["faq"]) + 1) // 2
+    rows = [question(view, i, row) for i, row in enumerate(data["faq"])]
+    page = cut(page, '<div class="u-faq">', '<a class="link-arrow u-faq-more"',
+               f'<div class="u-faq"><div class="faq">{"".join(rows[:half])}</div>'
+               f'<div class="faq">{"".join(rows[half:])}</div></div>')
+    facts = [fact(SYMBOLS.get(row["id"], "info"), contact(view, i, row))
+             for i, row in enumerate(data["contact"]) if row["id"] != "phone"]
+    facts.insert(1, fact("clock", opening_hours(view)))
+    page = cut(page, '<dl class="u-facts">', '<div class="u-phone">', f'<div class="u-facts">{"".join(facts)}</div>')
+    page = page.replace("<span data-copy-slot></span>", "")
+    return cut(page, '<div class="u-links">', '</div>\n        <div class="map-card">', social_links(view))
+
+
+def fill_contact(page, view):
+    data = view["data"]
+    rows = [listed(SYMBOLS.get(row["id"], "info"), contact(view, i, row)) for i, row in enumerate(data["contact"])]
+    rows.insert(1, listed("clock", opening_hours(view)))
+    rows.append(listed("instagram", social_links(view)))
+    page = cut(page, '<div class="contact-list">', '<div style="display: grid; gap: 20px">',
+               f'<div class="contact-list">{"".join(rows)}</div>')
+    page = cut(page, '<article class="info-card">', "</div>\n      </div>", "")   # Now a row in the list.
+    return cut(page, '<div class="faq">', CARD_END, f'<div class="faq">{boxes(view, "faq", question)}')
+
+
+def fill_services(page, view):
+    menu = groups = ""
+    for key in GROUPS:
+        tiles = [service(view, i, row) for i, row in enumerate(view["data"]["services"]) if row["group"] == key]
+        if tiles:
+            title, about = escape(WORDS["svc." + key]), escape(WORDS[f"svc.{key}.d"])
+            menu += f'<a href="#{key}"><span>{title}</span><b>{len(tiles)}</b></a>'
+            groups += (f'<div class="svc-block" id="{key}"><div class="svc-block-head"><h2>{title}</h2><p>{about}</p></div>'
+                       f'<div class="svc-grid">{"".join(tiles)}</div></div>')
+    page = cut(page, '<div class="svc-find">', '</div>\n        <aside class="start-card"', "")
+    page = cut(page, '<nav class="svc-nav"', '<div>\n          <p class="svc-count"', f'<div class="svc-nav">{menu}</div>')
+    return cut(page, '<p class="svc-count"', CARD_END, groups)
+
+
+def fill_doctors(page, view):
+    page = cut(page, '<div class="svc-search">', '</div>\n        <div class="doc-wall"', "")
+    page = cut(page, '<div class="doc-toolbar">', '<p class="note" style',
+               f'<div class="doc-grid">{boxes(view, "team", doctor)}</div>{fill(HELP_CARDS, view["data"])}')
+    return page
+
+
+def fill_page(name, view):
+    """Return one complete team page with the saved (or previewed) content."""
+    data = view["data"]
+    page = (SITE / name).read_text(encoding="utf-8")
+    page = page.replace('<div id="site-header"></div>', header(name) if view["mode"] == "site" else f"<div>{header(name)}</div>")
+    page = page.replace('<div id="site-footer"></div>', footer(data) + (ACTION_BAR if view["mode"] == "site" else ""))
+    page = page.replace('<div class="cb-card" data-callback></div>', ASK_CARD)
+    if "<div data-booking" in page:
+        page = cut(page, "<div data-booking", CARD_END, REACH_US)
+    # Without the map script, show the clinic entrance above the map link.
+    page = re.sub(r'(<div class="map-live".*?>)</div>', r'\1<img src="assets/img/clinic-night.jpg" alt=""></div>', page)
+    page = fill(page, data)
+    special = {"index.html": fill_home, "contact.html": fill_contact,
+               "services.html": fill_services, "doctors.html": fill_doctors}
+    return special[name](page, view) if name in special else page
+
+
+# ---------------------------------------------------------------------------
+# The staff panel. Its HTML lives in cms.html.
+# ---------------------------------------------------------------------------
+def templates():
+    source = (ROOT / "cms.html").read_text(encoding="utf-8")
+    parts = re.split(r"<!-- (\w+) -->", source)
+    return {name: Template(html.strip()) for name, html in zip(["page"] + parts[1::2], parts[::2])}
+
+
+HTML = templates()
 
 
 def entries(value):
     return value if isinstance(value, list) else [value]
 
 
-def block(section, value, selected=None):
-    editing = selected is not None
-    rows = entries(value)
-    contents = "".join(card(section, item, i, editing, i == selected) for i, item in enumerate(rows))
-    if section == "hours":
-        closed = [d for d in DAYS if d not in {row["day"] for row in rows}]
-        if closed:
-            contents += '<p class="muted">Closed on ' + ", ".join(closed) + '.</p>'
-    return f'<div class="block" id="{section}"><h2>{TITLES[section]}</h2>{contents}</div>'
-
-
-def comparison(section, old, new):
-    def changes(label, style, first, second):
-        changed = [row for row in entries(first) if row not in entries(second)]
-        content = "".join(card(section, row, compare=True) for row in changed)
-        if not content:
-            content = "<p>No entry</p>" if style == "before" else "<p>Entry removed</p>"
-        return f'<div class="compare {style}"><h3>{label}</h3>{content}</div>'
-    return changes("Saved", "before", old, new) + changes("Proposed", "after", new, old)
-
-
 def form(contents, **hidden):
-    # A native POST form is the browser's transport for each independent action.
+    # A native POST form carries each action to Python without JavaScript.
     inputs = "".join(f'<input type="hidden" name="{key}" value="{escape(str(value))}">'
                      for key, value in hidden.items())
-    return ('<form class="fields" action="/cms.html#panel" method="post" '
+    return ('<form class="cms-form" action="/cms.html" method="post" '
             'enctype="multipart/form-data">' + inputs + contents + '</form>')
 
 
@@ -563,18 +959,38 @@ def field(key, value):
         label = "Photo address (leave blank to keep the upload)"
     if key == "group":
         value = GROUPS.get(value, value)
-    common = f'name="{key}" aria-label="{label}" maxlength="{LIMITS[key]}"'
-    if key in ("answer", "intro", "address", "description"):
+        label = "Group: " + ", ".join(GROUPS.values())
+    common = f'class="cms-input" name="{key}" aria-label="{label}" maxlength="{LIMITS[key]}"'
+    if key in ("answer", "intro", "description", "headline"):
         element = f'<textarea {common} rows="3">{escape(value)}</textarea>'
     else:
-        placeholder = {"opens": "09:00", "closes": "17:00", "day": "Saturday"}.get(key, "")
-        element = f'<input {common} value="{escape(value)}" placeholder="{placeholder}">'
+        element = f'<input {common} value="{escape(value)}">'
     if key == "photo":
-        element += ('<input type="file" name="upload" accept="image/jpeg,image/png" aria-label="Upload photo">'
-                    '<p class="muted">JPEG or PNG up to 512 KB. An upload replaces the address.</p>'
-                    '<div class="brand"><input class="check" type="checkbox" name="clear" value="yes" '
+        element += ('<input class="cms-input" type="file" name="upload" accept="image/jpeg,image/png" aria-label="Upload photo">'
+                    '<p class="cms-help">JPEG or PNG up to 512 KB. An upload replaces the address.</p>'
+                    '<div class="cms-line"><input class="cms-check" type="checkbox" name="clear" value="yes" '
                     'aria-label="Remove photo"><span>Remove photo</span></div>')
-    return f'<div class="field"><span>{label}</span>{element}</div>'
+    return f'<div class="cms-field"><span class="cms-label">{label}</span>{element}</div>'
+
+
+def summary(section, row):
+    """One entry as plain lines for the before / after check."""
+    photo = f'<img class="cms-photo" src="{picture(row["photo"])}" alt="">' if row.get("photo") else ""
+    lines = ""
+    for key in FIELDS[section]:
+        value = GROUPS[row[key]] if key == "group" else row[key]
+        if value:
+            lines += f"<p>{LABELS.get(key, key.capitalize()).split(' (')[0]}: {escape(value)}</p>"
+    return photo + lines
+
+
+def comparison(section, old, new):
+    before = [row for row in entries(old) if row not in entries(new)]
+    after = [row for row in entries(new) if row not in entries(old)]
+    old_text = "".join(summary(section, row) for row in before) or "<p>This is a new entry.</p>"
+    new_text = "".join(summary(section, row) for row in after) or "<p>This entry will be removed.</p>"
+    return (f'<div class="cms-compare"><h3>Saved now</h3>{old_text}</div>'
+            f'<div class="cms-compare cms-new"><h3>After you save</h3>{new_text}</div>')
 
 
 def editor(section, value, index, hidden, submitted):
@@ -586,68 +1002,113 @@ def editor(section, value, index, hidden, submitted):
         keys.append("photo")
     if section == "services" and adding:
         item["group"] = "g1"
-    fields = "".join(field(k, submitted.get(k, item.get(k, ""))) for k in keys)
+    fields = "".join(field(key, submitted.get(key, item.get(key, ""))) for key in keys)
     add = remove = ""
     if multiple and not adding:
-        add = f'<a class="quiet" href="/cms.html?s={section}&amp;row=-1#panel">+ Add</a>'
-        remove = '<button name="action" value="remove" class="danger">Remove</button>'
-    if adding and value:
-        add = f'<a href="/cms.html?s={section}#panel">Back</a>'
-    manual = HTML["editor"].substitute(fields=fields, remove=remove)
+        add = f'<a class="cms-button" href="/cms.html?s={section}&amp;row=-1#cms-item"><span>+ Add new</span></a>'
+        if item.get("id") not in MAIN_CONTACTS:
+            remove = '<button name="action" value="remove" class="cms-button cms-danger">Remove</button>'
+    elif adding and value:
+        add = f'<a class="cms-button" href="/cms.html?s={section}#cms-item"><span>Back</span></a>'
+    tabs = ""
+    for key, title in TITLES.items():
+        style = "cms-tab cms-active" if key == section else "cms-tab"
+        tabs += f'<a class="{style}" href="/cms.html?s={key}#cms-item"><span>{title}</span></a>'
+    notice = hidden.pop("notice")
+    hint = ("Offline mode understands the example requests in the README."
+            if OFFLINE else "Ask for one change. Never type patient information.")
+    title = "Add to " + TITLES[section] if adding else "Edit " + TITLES[section]
+    if multiple and not adding:
+        title = escape(item[NAMES[section]])
     ask = HTML["ask"].substitute(prompt=escape(submitted.get("prompt", "")))
-    hint = ("Try “Add Dr. Timur as Dentist” or the Saturday example. Offline uses example commands."
-            if OFFLINE else "Ask for one edit. Keep patient information out of requests.")
-    help_text = "Fill in the new entry." if adding else "Choose an outlined item to edit. Direct edits use no AI tokens."
-    return HTML["panel"].substitute(
-        message=hidden.pop("message"), mode="Offline" if OFFLINE else "Gemini", hint=hint,
-        heading=("Add to " if adding else "Edit ") + TITLES[section].lower(), add=add,
-        help=help_text, ask=form(ask, **hidden), editor=form(manual, **hidden))
+    manual = HTML["editor"].substitute(fields=fields, remove=remove)
+    return HTML["panel"].substitute(notice=notice, mode="Offline" if OFFLINE else "Gemini", hint=hint, tabs=tabs,
+                                    heading=title, add=add, ask=form(ask, **hidden), editor=form(manual, **hidden))
 
 
-def page(data, revision, csrf, query, draft=None, submitted=None, error=""):
-    public = query.get("view") == "site"
+def visitor_page(name, data):
+    """The clean clinic website. The panel and all blue boxes are gone."""
+    view = dict(mode="site", data=data, section="", rows=[], page=name)
+    section = SECTION_ON.get(name, "welcome")
+    opener = HTML["open"].substitute(edit=f"/cms.html?p={name}&amp;s={section}")
+    page = fill_page(name, view).replace("</head>", '<link rel="stylesheet" href="/cms.css">\n</head>')
+    return re.sub(r"<body.*?>", lambda m: m[0] + "\n" + opener, page, count=1)
+
+
+def staff_page(data, revision, csrf, query, draft=None, submitted=None, error=""):
     section = query.get("s", "hours")
     if section not in TITLES:
         section = "hours"
-    value = data[section]
-    index = int(query["row"]) if re.fullmatch(r"-1|[0-9]{1,2}", query.get("row", "")) else 0
-    if not isinstance(value, list):
-        index = 0
-    elif index >= len(value):
-        index = 0 if value else -1
-    panel = tabs = toggle = notice = ""
-    if public:
-        order = ("welcome", "hours", "team", "services", "faq", "contact", "links")
-        tabs = "".join(f'<a class="tab" href="#{s}">{TITLES[s]}</a>' for s in order)
-        preview = "".join(block(s, data[s]) for s in order)
-        toggle = '<a class="quiet" href="/cms.html">Edit site</a>'
-    elif draft:
-        token, section, candidate = draft
-        preview = block(section, candidate)
+    notice = f'<p class="cms-bad" role="alert">{escape(error)}</p>' if error else ""
+    if query.get("status") == "saved":
+        notice = '<p class="cms-good" role="status">Saved. Visitors can see it now.</p>'
+    elif query.get("status") == "cancelled":
+        notice = '<p class="cms-good" role="status">Cancelled. Nothing was changed.</p>'
+    if draft:
+        token, section, proposed = draft
+        old = entries(data[section])
+        rows = [i for i, row in enumerate(entries(proposed)) if row not in old]
+        view = dict(mode="draft", data={**data, section: proposed}, section=section, rows=rows)
         decision = form(HTML["decision"].substitute(), csrf=csrf, version=revision, token=token)
-        panel = HTML["review"].substitute(heading=TITLES[section].lower(), decision=decision,
-                                         comparison=comparison(section, data[section], candidate))
+        panel = HTML["review"].substitute(heading=TITLES[section], decision=decision,
+                                          comparison=comparison(section, data[section], proposed))
     else:
-        for s, title in TITLES.items():
-            style = "tab active" if s == section else "tab"
-            tabs += f'<a class="{style}" href="/cms.html?s={s}">{title}</a>'
-        toggle = f'<a class="quiet" href="/site/index.html#{section}">View saved site</a>'
-        preview = block(section, value, index)
-        message = f'<p class="error" role="alert">{readable(error)}</p>' if error else ""
-        hidden = dict(csrf=csrf, version=revision, s=section, row=index, message=message)
+        value = data[section]
+        row = query.get("row", "0")
+        index = int(row) if re.fullmatch(r"-1|[0-9]{1,2}", row) else 0
+        if section not in NAMES:
+            index = 0
+        elif index >= len(value):
+            index = 0 if value else -1
+        view = dict(mode="edit", data=data, section=section, rows=[index])
+        hidden = dict(csrf=csrf, version=revision, s=section, row=index, notice=notice)
         panel = editor(section, value, index, hidden, submitted or {})
-        status = {"saved": "Changes saved.", "cancelled": "Preview discarded. Saved content is unchanged."}
-        if query.get("status") in status:
-            notice = '<p class="notice" role="status">' + status[query["status"]] + '</p>'
+    name = query.get("p") if query.get("p") in PAGES and not draft else PAGE_OF[section]
+    view["page"] = name
+    page = fill_page(name, view)
+    if 'id="cms-item"' not in page:       # Nothing selected, for example after a removal.
+        page = page.replace(PLACE[section], 'id="cms-item" ' + PLACE[section], 1)
+    styles = "\n  ".join(re.findall(r'<link [^>]*rel="stylesheet"[^>]*>', page))
+    stage = re.search(r"<body.*?>(.*)</body>", page, re.S)[1]
+    # Page links stay inside the editor so staff can move around the site.
+    stage = re.sub(r'href="([\w-]+\.html)[^"]*"',
+                   lambda m: f'href="/cms.html?p={m[1]}&amp;s={SECTION_ON.get(m[1], "welcome")}"', stage)
     return HTML["page"].substitute(
-        title="Family clinic" if public else "Staff editor", logo=picture("mercymed-logo.png"),
-        brand="Family clinic" if public else "Staff editor",
-        subtitle="Bishkek, Kyrgyzstan" if public else ("Personal demo" if DEMO else "MercyMed clinic"),
-        toggle=toggle, tabs=tabs, notice=notice, preview=preview, panel=panel)
+        styles=styles, stage=stage, panel=panel, close="/site/" + name, storage=storage_name(),
+        banner=HTML["banner"].substitute() if draft else "")
 
 
-# A draft is separate from saved content and belongs to one browser.
+# ---------------------------------------------------------------------------
+# Storage. Supabase keeps approved content online. SQLite is used offline and
+# also keeps short-lived previews, which belong to one browser.
+# ---------------------------------------------------------------------------
 SECRET = secrets.token_bytes(32)
+CLOUD = False           # Set to True in main() when both Supabase variables exist.
+CLOUD_ROW = "mercymed"
+
+
+def storage_name():
+    return "Saves to Supabase" if CLOUD else "Saves on this computer"
+
+
+def supabase(method, query="", body=None):
+    """Send one request to the cms_state table and return its rows."""
+    key = os.environ["SUPABASE_KEY"].strip()
+    address = os.environ["SUPABASE_URL"].strip().rstrip("/").removesuffix("/rest/v1") + "/rest/v1/cms_state" + query
+    headers = {"apikey": key, "Content-Type": "application/json", "Prefer": "return=representation"}
+    if key.startswith("eyJ"):       # Older Supabase keys also need this header.
+        headers["Authorization"] = "Bearer " + key
+    request = Request(address, method=method, headers=headers, data=emit(body).encode() if body else None)
+    try:
+        with urlopen(request, timeout=15) as response:
+            return json.loads(response.read())
+    except HTTPError as error:
+        if error.code == 409:       # Another first save arrived a moment earlier.
+            return []
+        print("Supabase answered with code", error.code, flush=True)
+        raise OSError("Supabase refused the request.") from None
+    except ValueError:
+        raise OSError("Supabase sent an unreadable answer.") from None
 
 
 def database():
@@ -666,9 +1127,38 @@ def setup():
         """)
 
 
+def upgrade(content):
+    """Older saves had one contact record. Turn it into the first two list items."""
+    content = {**deepcopy(SEED), **content}
+    old = content["contact"]
+    if isinstance(old, dict):
+        rows = deepcopy(SEED["contact"])
+        rows[0]["value"], rows[0]["note"] = old["address"], old["directions"]
+        rows[1]["value"] = old["phone"]
+        content["contact"] = rows
+    return content
+
+
 def saved(db, owner):
+    """Return the version number and the approved content."""
+    if CLOUD:
+        rows = supabase("GET", f"?id=eq.{CLOUD_ROW}&select=data")
+        return (rows[0]["data"]["version"], upgrade(rows[0]["data"]["content"])) if rows else (0, deepcopy(SEED))
     row = db.execute("SELECT version,body FROM saved WHERE owner=?", (owner,)).fetchone()
-    return (row[0], json.loads(row[1])) if row else (0, deepcopy(SEED))
+    return (row[0], upgrade(json.loads(row[1]))) if row else (0, deepcopy(SEED))
+
+
+def save(db, owner, version, content):
+    """Write approved content only if nobody saved a newer version first."""
+    if not CLOUD:
+        db.execute("INSERT OR REPLACE INTO saved VALUES (?,?,?,?)", (owner, version + 1, emit(content), time.time()))
+        return
+    data = {"version": version + 1, "content": content}
+    if version == 0:
+        rows = supabase("POST", body={"id": CLOUD_ROW, "data": data})
+    else:
+        rows = supabase("PATCH", f"?id=eq.{CLOUD_ROW}&data-%3E%3Eversion=eq.{version}", {"data": data})
+    reject(not rows, "Someone saved a newer version. Please preview your change again.")
 
 
 def review(db, browser, token, revision):
@@ -692,16 +1182,13 @@ def manual(section, current, fields):
         return value
     if index == -1:
         item = {}
-        if section == "services":
+        if section in ("services", "contact"):
             item["id"] = "extra" + secrets.token_hex(6)
         value.append(item)
     else:
         item = entries(value)[index]
     for key in FIELDS[section]:
         item[key] = fields.get(key, "")
-    if section == "services":
-        group = item["group"]
-        item["group"] = next((k for k, label in GROUPS.items() if group == label), group)
     if section in ("team", "welcome"):
         previous = item.get("photo", "")
         image = fields.get("photo", "").strip()
@@ -727,11 +1214,10 @@ def process(db, owner, browser, csrf, fields):
             token, section, proposed = review(db, browser, fields.get("token", ""), version)
             if action == "approve":
                 content[section] = validate(section, proposed)
-                db.execute("INSERT OR REPLACE INTO saved VALUES (?,?,?,?)",
-                           (owner, version + 1, emit(content), time.time()))
+                save(db, owner, version, content)
             db.execute("DELETE FROM preview WHERE browser=? AND token=?", (browser, token))
         status = "saved" if action == "approve" else "cancelled"
-        return f"/cms.html?s={section}&status={status}"
+        return f"/cms.html?s={section}&status={status}#cms-item"
     version, content = saved(db, owner)
     reject(str(version) != fields.get("version"), "A newer version was saved. Reload and try again.")
     if action == "ask":
@@ -750,7 +1236,7 @@ def process(db, owner, browser, csrf, fields):
             db.execute("DELETE FROM saved WHERE changed < ?", (now - 30 * 86400,))
         db.execute("INSERT OR REPLACE INTO preview VALUES (?,?,?,?,?,?)",
                    (browser, token, version, section, emit(clean), now))
-    return "/cms.html?draft=" + token + "#panel"
+    return "/cms.html?draft=" + token + "#cms-item"
 
 
 def read_form(headers, stream):
@@ -787,7 +1273,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("Content-Security-Policy",
-                         "default-src 'none'; script-src 'none'; style-src 'self'; "
+                         "default-src 'none'; script-src 'none'; style-src 'self' 'unsafe-inline' "
+                         "https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
                          "img-src 'self' data: https:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
         if code == 401:
             self.send_header("WWW-Authenticate", 'Basic realm="MercyMed"')
@@ -823,10 +1310,11 @@ class Handler(BaseHTTPRequestHandler):
         if self.command == "GET":
             if url.path == "/cms.css":
                 return self.reply((ROOT / "cms.css").read_bytes(), "text/css; charset=utf-8")
-            filename = url.path.removeprefix("/images/")
-            if url.path.startswith("/images/") and filename in ASSETS and (PICTURES / filename).is_file():
-                return self.reply((PICTURES / filename).read_bytes(), mimetypes.guess_type(filename)[0])
-        if url.path not in ("/", "/cms.html", "/site/", "/site/index.html"):
+            if url.path in FILES:
+                return self.reply(FILES[url.path].read_bytes(), mimetypes.guess_type(url.path)[0])
+        name = url.path.removeprefix("/site/") or "index.html"
+        visitor = url.path.startswith("/site/") and name in PAGES
+        if url.path not in ("/", "/cms.html") and not visitor:
             return self.reply("Page not found.", code=404)
         self.identify()
         with closing(database()) as db:
@@ -839,20 +1327,18 @@ class Handler(BaseHTTPRequestHandler):
                     return self.reply("", code=303, location=destination)
                 revision, content = saved(db, self.owner)
                 query = {k: v[0] for k, v in parse_qs(url.query, max_num_fields=10).items()
-                         if k in ("s", "row", "status", "draft")}
-                draft = None
-                if url.path.startswith("/site/"):
-                    query = {"view": "site"}
-                elif "draft" in query:
-                    draft = review(db, self.browser, query["draft"], revision)
-                return self.reply(page(content, revision, self.csrf, query, draft))
+                         if k in ("p", "s", "row", "status", "draft")}
+                if visitor:
+                    return self.reply(visitor_page(name, content))
+                draft = review(db, self.browser, query["draft"], revision) if "draft" in query else None
+                return self.reply(staff_page(content, revision, self.csrf, query, draft))
             except ValueError as exc:
                 revision, content = saved(db, self.owner)
                 stale = fields.get("version") != str(revision)
                 if stale:
                     fields = {}
                 selected = {k: fields[k] for k in ("s", "row") if k in fields}
-                return self.reply(page(content, revision, self.csrf, selected,
+                return self.reply(staff_page(content, revision, self.csrf, selected,
                                        submitted=fields, error=str(exc)[:220]), code=400)
 
     def do_GET(self):
@@ -861,7 +1347,8 @@ class Handler(BaseHTTPRequestHandler):
         except (ConnectionError, TimeoutError):
             pass
         except (OSError, sqlite3.Error):
-            self.reply("Storage unavailable. Check the CMS data folder.", code=503)
+            self.reply("The clinic database is not answering, so the save is not confirmed. "
+                       "Go back, reload the page and check it before trying again.", code=503)
 
     do_POST = do_GET
 
@@ -869,7 +1356,9 @@ class Handler(BaseHTTPRequestHandler):
 def self_test():
     for section, content in SEED.items():
         validate(section, content)
-        page(SEED, 0, "test", {"s": section})
+        staff_page(SEED, 0, "test", {"s": section})
+    for name in PAGES:
+        reject("<script" in visitor_page(name, SEED) or "data-i18n=" in visitor_page(name, SEED), "Check " + name)
     for prompt in ("Set Saturday 10:00 to 14:00", "Add Dr. Timur as Dentist"):
         section, change = offline_proposal(prompt, SEED)
         reject(validate(section, change) == SEED[section], "Missing preview.")
@@ -882,7 +1371,7 @@ def self_test():
 
 
 def main():
-    global OFFLINE
+    global OFFLINE, CLOUD, DEMO
     parser = argparse.ArgumentParser(description="MercyMed staff editor")
     parser.add_argument("--offline", action="store_true", help="Use local examples only")
     parser.add_argument("--open", action="store_true", help="Open in your browser")
@@ -894,6 +1383,9 @@ def main():
     OFFLINE = args.offline or not os.environ.get("GEMINI_API_KEY") or not sdk_available()
     if not args.offline and OFFLINE and os.getenv("CMS_REQUIRE_AI") == "1":
         parser.error("Install requirements.txt and set GEMINI_API_KEY on the server.")
+    CLOUD = not args.offline and bool(os.getenv("SUPABASE_URL") and os.getenv("SUPABASE_KEY"))
+    if CLOUD:
+        DEMO = False    # Supabase holds one shared clinic record for all devices.
     setup()
     host = "0.0.0.0" if os.getenv("RENDER") or os.getenv("PORT") else "127.0.0.1"
     port = int(os.environ.get("PORT", "8000"))

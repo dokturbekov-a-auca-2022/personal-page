@@ -3,78 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>$title · MercyMed</title>
+  <title>Staff editor · MercyMed</title>
+  $styles
   <link rel="stylesheet" href="/cms.css">
 </head>
-<body>
-  <div class="shell">
-    <div class="top">
-      <div class="brand">
-        <img class="logo" src="$logo" alt="MercyMed">
-        <div>
-          <p class="strong">$brand</p>
-          <p class="muted">$subtitle</p>
-        </div>
-      </div>
-      $toggle
+<body class="cms-body">
+  <div class="cms-shell">
+    <div class="cms-stage">
+      $banner
+      $stage
     </div>
-    $notice
-    <div class="tabs">$tabs</div>
-    <div class="workspace">
-      <div class="page" id="preview">$preview</div>
+    <div class="cms-panel">
+      <div class="cms-top">
+        <div>
+          <p class="cms-title">Staff editor</p>
+          <p class="cms-help">$storage</p>
+        </div>
+        <a class="cms-button" href="$close"><span>Close editor</span></a>
+      </div>
       $panel
     </div>
   </div>
 </body>
 </html>
 
+<!-- open -->
+<div class="cms-open">
+  <a class="cms-button" href="$edit"><span>Open staff editor</span></a>
+</div>
+
+<!-- banner -->
+<div class="cms-banner">
+  <p>Preview only. Visitors still see the saved page.</p>
+</div>
+
 <!-- panel -->
-<div class="panel" id="panel">
-  $message
-  <div class="assistant">
-    <div class="row">
-      <h2>Ask AI in Plain English</h2>
-      <span class="tag">$mode</span>
-    </div>
-    $ask
-    <p class="muted">$hint</p>
+$notice
+<div class="cms-box cms-ask">
+  <div class="cms-row">
+    <h2 class="cms-heading">Ask AI in Plain English</h2>
+    <span class="cms-badge">$mode</span>
   </div>
-  <div class="manual">
-    <div class="row">
-      <h2>$heading</h2>
-      $add
-    </div>
-    <p class="muted">$help</p>
-    $editor
+  $ask
+  <p class="cms-help">$hint</p>
+</div>
+<div class="cms-box">
+  <div class="cms-tabs">$tabs</div>
+  <div class="cms-row">
+    <h2 class="cms-heading">$heading</h2>
+    $add
   </div>
+  <p class="cms-help">Click any blue box on the page to edit it. This uses 0 AI tokens.</p>
+  $editor
 </div>
 
 <!-- ask -->
-<textarea name="prompt" aria-label="Ask AI in Plain English" rows="3" maxlength="500"
+<textarea class="cms-input" name="prompt" aria-label="Ask AI in Plain English" rows="2" maxlength="500"
           placeholder="Set Saturday 10:00 to 14:00">$prompt</textarea>
-<button name="action" value="ask" class="primary">Preview request</button>
+<button name="action" value="ask" class="cms-button cms-primary">Preview request</button>
 
 <!-- editor -->
 $fields
-<div class="actions">
-  <button name="action" value="preview" class="primary">Preview changes</button>
+<div class="cms-row">
+  <button name="action" value="preview" class="cms-button cms-primary">Preview changes</button>
   $remove
 </div>
 
 <!-- review -->
-<div class="panel" id="panel">
-  <div class="manual">
-    <p class="eyebrow">PREVIEW · UNSAVED</p>
-    <h2>Review $heading</h2>
-    <p class="muted">Check the change before saving it.</p>
-    $comparison
-    <a class="quiet" href="#preview">See it on the page</a>
-    $decision
-  </div>
+<div class="cms-box">
+  <h2 class="cms-heading">Check your change: $heading</h2>
+  <p class="cms-help">Nothing is saved yet. The page shows how it will look.</p>
+  $comparison
+  $decision
 </div>
 
 <!-- decision -->
-<div class="actions">
-  <button name="action" value="approve" class="primary">Approve &amp; Save</button>
-  <button name="action" value="cancel" class="quiet">Cancel</button>
+<div class="cms-row">
+  <button name="action" value="approve" class="cms-button cms-primary">Approve &amp; Save</button>
+  <button name="action" value="cancel" class="cms-button">Cancel</button>
 </div>

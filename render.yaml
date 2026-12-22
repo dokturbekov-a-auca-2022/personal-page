@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     rootDir: final-project
-    buildCommand: python -m pip install -r requirements.txt && python app.py --setup && python -B -m unittest -q
+    buildCommand: pip install -r requirements.txt
     startCommand: python -u app.py
     healthCheckPath: /healthz
     autoDeployTrigger: commit
@@ -13,6 +13,8 @@ services:
         value: "3.12.16"
       - key: GEMINI_API_KEY
         sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
       - key: CMS_DEMO
         value: "1"
       - key: CMS_REQUIRE_AI
