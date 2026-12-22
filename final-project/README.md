@@ -22,8 +22,8 @@ For live AI, install the SDK in a virtual environment, set `GEMINI_API_KEY` in t
 
 ## Use it
 
-1. Click a dashed blue box on the page, or a section button in the panel. The chosen box gets a solid border.
-2. Change the fields, or press **+ Add new** or **Remove**. This uses 0 AI tokens.
+1. Click any text, picture or dashed blue box on the page. It gets a solid border, and the panel shows **You are editing** with its fields.
+2. Change the fields, or press **Remove**. To add an entry, press the **+ Add** button under its list. This uses 0 AI tokens.
 3. Press **Preview changes**. The page shows the result, and visitors still see the saved page.
 4. Press **Approve & Save**, or **Cancel** to keep the old content. A preview expires after 30 minutes.
 5. Press **Close editor** to see the clean visitor site.
@@ -36,6 +36,11 @@ For live AI, install the SDK in a virtual environment, set `GEMINI_API_KEY` in t
 | FAQ (extra 2) | Yes | Home and Contact |
 | Contact (extra 3) | Yes | Home, Contact, header and footer |
 | Welcome, Links | Edit only | Home and all matching links |
+| Page text, Page picture | Edit only | Any other text or picture on the seven pages |
+
+The top menu moves between pages. Click the menu word of the page you are on to change that word. An empty page text or picture brings back the team's original.
+
+An address, phone number or opening time inside a sentence opens the entry that keeps it, so it is stored once and changes everywhere.
 
 The main address and phone can be edited but not removed, because the header needs them.
 

@@ -48,13 +48,13 @@ $notice
   <p class="cms-help">$hint</p>
 </div>
 <div class="cms-box">
-  <div class="cms-tabs">$tabs</div>
-  <div class="cms-row">
-    <h2 class="cms-heading">$heading</h2>
-    $add
+  <div class="cms-where">
+    <p class="cms-help">You are editing</p>
+    <h2 class="cms-heading">$where</h2>
   </div>
-  <p class="cms-help">Click any blue box on the page to edit it. Uses 0 AI tokens.</p>
   $editor
+  $add
+  <p class="cms-help">Click any text, picture or box on the page and it opens here. Uses 0 AI tokens.</p>
 </div>
 
 <!-- ask -->
@@ -64,6 +64,7 @@ $notice
 
 <!-- editor -->
 $fields
+<p class="cms-help">$help</p>
 <div class="cms-row">
   <button name="action" value="preview" class="cms-button cms-primary">Preview changes</button>
   $remove
