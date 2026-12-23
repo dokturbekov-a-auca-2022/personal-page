@@ -40,19 +40,23 @@ AI_REQUESTS = deque()
 LOCK = threading.Lock()
 DAYS = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split()
 TITLES = dict(hours="Opening hours", team="Team cards", services="Services",
-              faq="FAQ", contact="Contact", welcome="Welcome", links="Links")
+              faq="FAQ", contact="Contact", welcome="Welcome", links="Links",
+              words="Page text", pictures="Page picture")
 NAMES = dict(hours="day", team="name", services="name", faq="question", contact="label")
+ADD = dict(hours="Add a day", team="Add a doctor", services="Add a service",
+           faq="Add a question", contact="Add a contact")
 MAIN_CONTACTS = ("address", "phone")  # The page header needs these two. Edit them instead of removing.
+WITH_PHOTO = ("team", "welcome", "services")
 PHONE = re.compile(r"\+996(?:[ -]?[0-9]){9}")
 LABELS = dict(day="Day of the week", opens="Opens", closes="Closes",
               lunch="Break (optional, e.g. 12:00-13:00)", photo="Photo (paste a web address or choose a file)",
               role="Role or specialty", intro="Introduction", label="Label (e.g. Email)", value="Text to show",
               note="Small note (optional)",
-              map="Map link", instagram="Instagram", doctor="Online booking link", name="Name")
+              map="Map link", instagram="Instagram", doctor="Online booking link", name="Name", text="Text")
 LIMITS = dict(day=9, opens=5, closes=5, lunch=11, name=90, role=110, photo=1600,
               question=180, answer=600, label=60, value=180, note=140,
               headline=95, intro=260, id=40, group=50, description=460,
-              instagram=1600, map=1600, doctor=1600)
+              instagram=1600, map=1600, doctor=1600, text=400)
 MAX_PHOTO = 512 * 1024
 # Source text is bundled here so that setup never writes to the team's folder.
 SEED = {
@@ -96,26 +100,28 @@ SEED = {
         {"id": "access", "label": "Getting here", "value": "Free parking for 50 cars and a step-free ramp. Pay by card, cash or QR code.", "note": ""},
     ],
     "services": [
-        {"id": "family", "group": "g1", "name": "Family medicine", "description": "Everyday illness and long-term conditions for adults and families."},
-        {"id": "pediatrics", "group": "g1", "name": "Pediatrics", "description": "Newborns to teenagers: growth, development and everyday illness."},
-        {"id": "pedspec", "group": "g1", "name": "Pediatric specialists", "description": "Pediatric ENT, neurology, allergy-immunology and cardiology."},
-        {"id": "internal", "group": "g1", "name": "Internal medicine & pulmonology", "description": "Adults with ongoing conditions, breathing and lung problems."},
-        {"id": "gyn", "group": "g1", "name": "Gynecology", "description": "Women’s health consultations, including pregnancy."},
-        {"id": "ultrasound", "group": "g2", "name": "Ultrasound", "description": "Imaging at the clinic, including pregnancy scans."},
-        {"id": "ekg", "group": "g2", "name": "EKG", "description": "A recording of your heart’s activity, done during your visit."},
-        {"id": "lab", "group": "g2", "name": "Laboratory", "description": "In-house lab, Mon–Fri 8:00–12:00. Results explained by your doctor."},
-        {"id": "vision", "group": "g2", "name": "Vision & hearing tests", "description": "Eye screening and audiometry for children and adults."},
-        {"id": "checkups", "group": "g3", "name": "Preventive check-ups", "description": "Growth and development, EKG, anemia and diabetes screening, lab tests."},
-        {"id": "certs", "group": "g3", "name": "Medical certificates", "description": "For school, flying, travel and tourism, employment and insurance."},
-        {"id": "home", "group": "g4", "name": "Home visits", "description": "When getting to the clinic is hard, our doctors can come to you."},
-        {"id": "physio", "group": "g4", "name": "Physical therapy", "description": "Recovery and movement with our physical therapist."},
-        {"id": "birth", "group": "g4", "name": "Birth preparation", "description": "Courses for expecting parents with our certified doula."},
+        {"id": "family", "group": "g1", "name": "Family medicine", "description": "Everyday illness and long-term conditions for adults and families.", "photo": "irina-pak.jpg"},
+        {"id": "pediatrics", "group": "g1", "name": "Pediatrics", "description": "Newborns to teenagers: growth, development and everyday illness.", "photo": "jonathan-williams.jpg"},
+        {"id": "pedspec", "group": "g1", "name": "Pediatric specialists", "description": "Pediatric ENT, neurology, allergy-immunology and cardiology.", "photo": "svc-pediatric.jpg"},
+        {"id": "internal", "group": "g1", "name": "Internal medicine & pulmonology", "description": "Adults with ongoing conditions, breathing and lung problems.", "photo": "nasyikat-dononbaeva.jpg"},
+        {"id": "gyn", "group": "g1", "name": "Gynecology", "description": "Women’s health consultations, including pregnancy.", "photo": "simbat-sadyrbaeva.jpg"},
+        {"id": "ultrasound", "group": "g2", "name": "Ultrasound", "description": "Imaging at the clinic, including pregnancy scans.", "photo": "svc-ultrasound.jpg"},
+        {"id": "ekg", "group": "g2", "name": "EKG", "description": "A recording of your heart’s activity, done during your visit.", "photo": "svc-ekg.jpg"},
+        {"id": "lab", "group": "g2", "name": "Laboratory", "description": "In-house lab, Mon–Fri 8:00–12:00. Results explained by your doctor.", "photo": ""},
+        {"id": "vision", "group": "g2", "name": "Vision & hearing tests", "description": "Eye screening and audiometry for children and adults.", "photo": ""},
+        {"id": "checkups", "group": "g3", "name": "Preventive check-ups", "description": "Growth and development, EKG, anemia and diabetes screening, lab tests.", "photo": ""},
+        {"id": "certs", "group": "g3", "name": "Medical certificates", "description": "For school, flying, travel and tourism, employment and insurance.", "photo": "stethoscope.jpg"},
+        {"id": "home", "group": "g4", "name": "Home visits", "description": "When getting to the clinic is hard, our doctors can come to you.", "photo": "svc-home-visit.jpg"},
+        {"id": "physio", "group": "g4", "name": "Physical therapy", "description": "Recovery and movement with our physical therapist.", "photo": "madison-smith.jpg"},
+        {"id": "birth", "group": "g4", "name": "Birth preparation", "description": "Courses for expecting parents with our certified doula.", "photo": "mahabat-alieva.jpg"},
     ],
     "links": {
         "instagram": "https://www.instagram.com/mercymed.kg/",
         "map": "https://2gis.kg/bishkek/firm/70000001080819179",
         "doctor": "https://odoctor.kg/clinics/bishkek/mercymed"
-    }
+    },
+    "words": {},        # Other page text that staff changed, such as {"nav.home": "Start"}.
+    "pictures": {}      # Other page pictures that staff changed.
 }
 GROUPS = {"g1": "Consultations", "g2": "Tests", "g3": "Prevention", "g4": "Other care"}
 ASSETS = frozenset(["clinic-night.jpg","favicon.png","help-checkups.jpg","help-family.jpg","help-home.jpg","help-pediatrics.jpg","help-tests.jpg","help-womens.jpg","hero-consultation.jpg","irina-pak.jpg","jonathan-williams.jpg","laboratory.jpg","lukas-meyer-landholt.jpg","madison-smith.jpg","mahabat-alieva.jpg","mercymed-logo.png","mobile-clinic.jpg","nabat-gasimova.jpg","nancy-yau.jpg","nasyikat-dononbaeva.jpg","simbat-sadyrbaeva.jpg","stethoscope.jpg","svc-ekg.jpg","svc-home-visit.jpg","svc-pediatric.jpg","svc-ultrasound.jpg"])
@@ -154,9 +160,34 @@ def check_link(value):
            any(c in value for c in "\"'") or link.port == 0, "Use a complete HTTPS address.")
 
 
+def check_photo(value):
+    """A photo is a file of the team, an uploaded image or an HTTPS address."""
+    if value.startswith("data:"):
+        reject(len(value) > MAX_PHOTO * 2, "Image too large.")
+        decoded = base64.b64decode(value.partition(",")[2], validate=True)
+        reject(image_data(decoded) != value, "Invalid photo.")
+    elif value and value not in ASSETS:
+        check_link(value)
+
+
+def check_text(label, value, limit):
+    reject(len(value) > limit or any(c in "<>" or c < " " for c in value), f"{label} must be plain text up to {limit} characters.")
+
+
 def validate(section, content):
     """One set of rules for manual edits, SDK suggestions and final approval."""
     reject(section not in SEED, "Choose a clinic section.")
+    if section in ("words", "pictures"):
+        reject(not isinstance(content, dict) or set(content) - set(originals(section)), "Choose something on the page.")
+        reject(not all(isinstance(value, str) and value for value in content.values()), "Write some text.")
+        for value in content.values():
+            if section == "words":
+                check_text("Text", value, LIMITS["text"])
+            else:
+                reject(len(value) > LIMITS["photo"] and not value.startswith("data:"), "The photo address is too long.")
+                check_photo(value)
+        reject(len(emit(content)) > 3000000, "Keep the changed pictures under 2 MB combined.")
+        return content
     template = SEED[section]
     multiple = isinstance(template, list)
     if multiple:
@@ -172,14 +203,11 @@ def validate(section, content):
             label = field.capitalize()
             reject(not isinstance(val, str), label + " must be text.")
             if field == "photo" and val.startswith("data:"):
-                reject(len(val) > MAX_PHOTO * 2, "Image too large.")
-                decoded = base64.b64decode(val.partition(",")[2], validate=True)
-                reject(image_data(decoded) != val, "Invalid photo.")
+                check_photo(val)
                 continue
             val = row[field] = " ".join(val.split())
             reject(not val and field not in ("photo", "lunch", "note"), label + " is required.")
-            reject(len(val) > LIMITS[field] or any(c in val for c in "<>\x00"),
-                   f"{label} must be plain text up to {LIMITS[field]} characters.")
+            check_text(label, val, LIMITS[field])
         if section == "hours":
             row["day"] = row["day"].title()
             reject(row["day"] not in DAYS, "Use a full weekday, such as Monday.")
@@ -208,8 +236,8 @@ def validate(section, content):
         elif section == "links":
             for value in row.values():
                 check_link(value)
-        if row.get("photo") and row["photo"] not in ASSETS and not row["photo"].startswith("data:"):
-            check_link(row["photo"])
+        if row.get("photo") and not row["photo"].startswith("data:"):
+            check_photo(row["photo"])
         if multiple:
             key = row[NAMES[section]].casefold()
             reject(key in seen, "This entry is already on the page.")
@@ -226,7 +254,7 @@ def validate(section, content):
 
 
 # The model sees public text fields only. It can never approve its own changes.
-DEFAULT_MODEL = "gemini-2.5-flash"  # The model required by the course.
+DEFAULT_MODEL = "gemini-3.5-flash-lite"  # Google refuses gemini-2.5-flash for this key. GEMINI_MODEL can change it.
 FIELDS = {
     "hours": ("day", "opens", "closes", "lunch"),
     "team": ("name", "role"),
@@ -289,7 +317,7 @@ def _edit(section, current, action, row, fields):
             raise ValueError("Use edit with row -1 for a single object.")
         result.update(fields)
     elif action == "add" and row == -1:
-        if section == "team":
+        if section in WITH_PHOTO:
             fields["photo"] = ""
         if section == "services":
             fields["id"] = "extra" + secrets.token_hex(6)
@@ -494,23 +522,25 @@ def propose(prompt, data):
 SITE = ROOT / "site"
 PAGES = ("index.html", "services.html", "doctors.html", "mobile-clinics.html",
          "about.html", "contact.html", "book.html")
-# The page where staff see each section, and the section offered on each page.
-PAGE_OF = dict(hours="index.html", team="doctors.html", services="services.html",
-               faq="contact.html", contact="contact.html", welcome="index.html", links="index.html")
-SECTION_ON = {"doctors.html": "team", "services.html": "services", "contact.html": "contact"}
+# The pages that show each section. The first one is the usual place to edit it.
+SHOWN_ON = dict(hours=("index.html", "contact.html"), team=("doctors.html", "index.html"), services=("services.html",),
+                faq=("contact.html", "index.html"), contact=("contact.html", "index.html"), welcome=("index.html",),
+                links=("index.html", "contact.html"), words=PAGES, pictures=PAGES)
+SECTION_ON = {"index.html": "welcome", "doctors.html": "team", "services.html": "services", "contact.html": "contact"}
 # Where to scroll when no single box is selected, for example after a removal.
 PLACE = dict(hours='class="cms-text cms-hours"', team='class="doc-grid"', services='class="svc-grid"',
-             faq='class="faq"', contact='class="contact-list"', welcome='class="s-hero"', links='class="u-links')
+             faq='class="faq"', contact='class="contact-list"', welcome='class="s-hero"', links='class="u-links',
+             words='class="hero', pictures='class="hero')
 FILES = {"/site/assets/" + file.relative_to(SITE / "assets").as_posix(): file
          for file in (SITE / "assets").rglob("*") if file.suffix in (".css", ".jpg", ".png")}
-# The team's own picture and icon for each service. New services get the heart icon.
+# The team's own icon for each service. New services get the heart icon.
 SERVICE_ART = dict(
-    family=("irina-pak.jpg", "stethoscope"), pediatrics=("jonathan-williams.jpg", "baby"),
-    pedspec=("svc-pediatric.jpg", "heart"), internal=("nasyikat-dononbaeva.jpg", "lungs"),
-    gyn=("simbat-sadyrbaeva.jpg", "venus"), ultrasound=("svc-ultrasound.jpg", "scan"),
-    ekg=("svc-ekg.jpg", "ekg"), lab=("", "flask"), vision=("", "eye"), checkups=("", "clipboard"),
-    certs=("stethoscope.jpg", "file"), home=("svc-home-visit.jpg", "home"),
-    physio=("madison-smith.jpg", "physio"), birth=("mahabat-alieva.jpg", "heart"))
+    family="stethoscope", pediatrics="baby",
+    pedspec="heart", internal="lungs",
+    gyn="venus", ultrasound="scan",
+    ekg="ekg", lab="flask", vision="eye", checkups="clipboard",
+    certs="file", home="home",
+    physio="physio", birth="heart")
 
 
 def read_words():
@@ -524,7 +554,9 @@ def read_words():
                 english = language[1] == "en"
             if english:
                 for key, text in re.findall(r"'([\w.-]+)': '((?:[^'\\]|\\.)*)'", line):
-                    words[key] = text.replace("\\'", "'")
+                    # Main headings have coloured <em> words. Staff write *stars* around them instead.
+                    text = re.sub(r"</?em>", "" if key.startswith("u.h.") else "*", text.replace("\\'", "'"))
+                    words[key] = re.sub(r"</?span>", "", text)
     # These sentences described forms that need the team's scripts.
     words["u.night.sub"] = "Message or call reception and they will agree a time with you."
     words["bp.privacy"] = "This page does not save or send your details."
@@ -542,6 +574,15 @@ def read_icons():
 
 WORDS = read_words()
 ICONS = read_icons()
+# Pictures that belong to a page. Doctor, service and welcome photos are edited with their entry.
+PICTURES = {name for page in PAGES for name in
+            re.findall(r'<img src="assets/img/([\w-]+\.jpg)"', (SITE / page).read_text(encoding="utf-8"))}
+PICTURES -= {"hero-consultation.jpg"}
+
+
+def originals(section):
+    """The team's own text or pictures, which staff can change and bring back."""
+    return WORDS if section == "words" else {name: name for name in PICTURES}
 
 
 def icon(name):
@@ -633,27 +674,118 @@ def swaps(data):
     return pairs
 
 
-def fill(page, data):
+def show(text):
+    """Escape the text and turn *stars* into the team's accent colour."""
+    return re.sub(r"\*(.+?)\*", r"<em>\1</em>", escape(text, quote=False))
+
+
+def edit_link(view, section, row):
+    page = view["page"] if view["page"] in SHOWN_ON[section] else SHOWN_ON[section][0]
+    return f"/cms.html?p={page}&amp;s={section}&amp;row={row}#cms-item"
+
+
+def is_selected(view, section, row):
+    return section == view["section"] and row in view["rows"]
+
+
+def clickable(view, section, row, content, css="cms-word"):
+    """Mark something small on the page. link_marks() turns the marks into edit links."""
+    if view["mode"] == "site":
+        return content
+    if is_selected(view, section, row):
+        css += " cms-selected"
+    return f"\x01{css}|{edit_link(view, section, row)}\x02{content}\x03"
+
+
+def phone_row(data):
+    return data["contact"].index(contact_item(data, "phone"))
+
+
+def owner(text, data):
+    """Find the section that keeps a shared value, such as the address inside a sentence."""
+    if "Mon–Fri 9:00–17:00" in text:
+        return "hours", 0 if data["hours"] else -1
+    if "Isakeev St 18/15" in text:
+        return "contact", data["contact"].index(contact_item(data, "address"))
+    if "10 specialists" in text or "Ten specialists" in text:
+        return "team", 0
+    if "@mercymed.kg" in text:
+        return "links", 0
+    return None
+
+
+def word(view, key):
+    """One piece of page text. Shared values open the section that keeps them."""
+    data = view["data"]
+    text = data["words"].get(key, WORDS[key])
+    place = owner(text, data)
+    if not place or key in data["words"]:
+        return clickable(view, "words", key, show(text))
+    parts = text.split(" · ")
+    if len(parts) == 1:
+        return clickable(view, *place, show(text))
+    return " · ".join("<span>" + clickable(view, *(owner(part, data) or place), show(part)) + "</span>" for part in parts)
+
+
+def page_picture(view, name, rest):
+    source = picture(view["data"]["pictures"].get(name, name))
+    image = f'<img src="{source}"{rest}>'
+    return clickable(view, "pictures", name, image, "cms-pic") if name in PICTURES else image
+
+
+def link_marks(stage, view):
+    """Last step for the staff page: make every marked text, picture and link editable."""
+    data = view["data"]
+
+    def link(match):
+        attributes, content = match[1], match[2]
+        if "cms-edit" in attributes or "cms-button" in attributes:
+            return match[0]
+        if "data-go" in attributes:             # The menu still moves between pages.
+            return f"<a {attributes}>" + re.sub("\x01.*?\x02|\x03", "", content) + "</a>"
+        address = re.search(r'href="([^"]*)"', attributes)[1]
+        if "\x01" not in content:
+            if address.startswith(("tel:", "https://wa.me/")):
+                content = clickable(view, "contact", phone_row(data), content, "cms-word cms-link")
+            elif address.startswith("https:"):
+                content = clickable(view, "links", 0, content, "cms-word cms-link")
+            else:
+                return match[0]
+        # A link cannot contain other links, so the outer one becomes a span.
+        return "<span " + re.sub(r'(href|target|rel)="[^"]*" ?', "", attributes) + f">{content}</span>"
+
+    def mark(match):
+        css, address = match[1].split("|")
+        if view["mode"] == "edit":
+            return f'<a class="{css}" href="{address}"><span><span>{match[2]}</span></span></a>'
+        return f'<span class="{css}"><span><span>{match[2]}</span></span></span>' if "cms-selected" in css else match[2]
+
+    stage = re.sub(r"<a ([^>]*)>(.*?)</a>", link, stage, flags=re.S)
+    return re.sub("\x01(.*?)\x02(.*?)\x03", mark, stage, flags=re.S)
+
+
+def fill(page, view):
     """Do the work of the team's scripts: words, icons, links and picture addresses."""
+    data = view["data"]
     page = re.sub(r"<script.*?</script>|<style>.*?</style>|<link rel=\"(?:expect|preload)\".*?>", "", page, flags=re.S)
-    page = re.sub(r' data-i18n="([^"]+)"([^>]*)></', lambda m: m[2] + ">" + escape(WORDS[m[1]], quote=False) + "</", page)
-    page = re.sub(r' data-i18n-html="([^"]+)"([^>]*)></', lambda m: m[2] + ">" + WORDS[m[1]] + "</", page)
-    page = re.sub(r' data-i18n-attr="([\w-]+):([^"]+)"', lambda m: f' {m[1]}="{escape(WORDS[m[2]])}"', page)
+    page = re.sub(r' data-i18n(?:-html)?="([^"]+)"([^>]*)></', lambda m: m[2] + ">" + word(view, m[1]) + "</", page)
+    page = re.sub(r'<img src="assets/img/([\w-]+\.jpg)"([^>]*)>', lambda m: page_picture(view, m[1], m[2]), page)
+    page = re.sub(r' data-i18n-attr="([\w-]+):([^"]+)"', lambda m: f' {m[1]}="{escape(WORDS[m[2]].replace("*", ""))}"', page)
     page = re.sub(r' data-icon="(\w+)"([^>]*)></', lambda m: f' data-icon="{m[1]}"{m[2]}>' + icon(m[1]) + "</", page)
     pairs = swaps(data)
     page = re.sub("|".join(re.escape(old) for old in pairs), lambda m: pairs[m[0]], page)
     state, text = open_now(data["hours"])
-    page = page.replace("data-open-status", f'data-state="{state}"').replace("data-status-text></", f">{text}</")
+    page = page.replace("data-open-status", f'data-state="{state}"').replace("data-status-text></", ">" + clickable(view, "hours", 0 if data["hours"] else -1, text) + "</")
     return page.replace('"assets/', '"/site/assets/')
 
 
 # The team's scripts also draw the header and footer. These use the same classes.
-def header(name):
+def header(name, go):
     links = [("home", "index.html"), ("services", "services.html"), ("doctors", "doctors.html"),
              ("mobile", "mobile-clinics.html"), ("about", "about.html"), ("contact", "contact.html")]
     menu = ""
     for key, address in links:
-        current = ' aria-current="page"' if address == name else ""
+        current = ' aria-current="page"' if address == name else go
         menu += f'<a href="{address}"{current} data-i18n="nav.{key}"></a>'
     return f"""
 <div class="util"><div class="wrap">
@@ -671,12 +803,12 @@ def header(name):
   </div>
 </div></div>
 <div class="site-header"><div class="wrap header-row">
-  <a class="brand" href="index.html"><img src="assets/img/mercymed-logo.png" alt="MercyMed" width="105" height="90">
+  <a class="brand" href="index.html"{go}><img src="assets/img/mercymed-logo.png" alt="MercyMed" width="105" height="90">
     <span class="brand-text"><b data-i18n="u.brand.l1"></b><span data-i18n="u.brand.l2"></span></span></a>
   <div class="pill-nav">{menu}</div>
   <div class="header-actions">
-    <a class="btn header-book" href="book.html"><span data-icon="calendar"></span><span data-i18n="cta.online"></span></a>
-    <a class="menu-btn" href="#site-menu"><span data-i18n="nav.menu"></span></a>
+    <a class="btn header-book" href="book.html"{"" if name == "book.html" else go}><span data-icon="calendar"></span><span data-i18n="cta.online"></span></a>
+    <a class="menu-btn" href="#site-menu"{go}><span data-i18n="nav.menu"></span></a>
   </div>
 </div></div>"""
 
@@ -763,7 +895,7 @@ def box(view, section, row, css, content):
         return f'<div class="{css}">{content}</div>'
     # A link cannot contain other links, so the inner ones become plain text.
     content = re.sub(r'<a ([^>]*?)href="[^"]*"', r"<span \1", content).replace("</a>", "</span>")
-    selected = section == view["section"] and row in view["rows"]
+    selected = is_selected(view, section, row)
     css += " cms-edit cms-selected" if selected else " cms-edit"
     if selected and row == view["rows"][0]:
         content = content.replace(">", '><span class="cms-spot" id="cms-item"></span>', 1)   # The browser scrolls to this spot.
@@ -771,12 +903,18 @@ def box(view, section, row, css, content):
         css = css if selected else css.removesuffix(" cms-edit")
         tag = '<span class="cms-tag">Preview</span>' if selected else ""
         return f'<div class="{css}">{content}{tag}</div>'
-    address = f'/cms.html?p={view["page"]}&amp;s={section}&amp;row={row}#cms-item'
-    return f'<a class="{css}" href="{address}">{content}<span class="cms-tag">Edit</span></a>'
+    return f'<a class="{css}" href="{edit_link(view, section, row)}">{content}<span class="cms-tag">Edit</span></a>'
+
+
+def add_button(view, section):
+    """Staff add an entry right where the list is."""
+    if view["mode"] != "edit":
+        return ""
+    return f'<a class="cms-button cms-add" href="{edit_link(view, section, -1)}"><span>+ {ADD[section]}</span></a>'
 
 
 def boxes(view, section, draw):
-    return "".join(draw(view, i, row) for i, row in enumerate(view["data"][section]))
+    return "".join(draw(view, i, row) for i, row in enumerate(view["data"][section])) + add_button(view, section)
 
 
 def picture(src):
@@ -803,9 +941,9 @@ def home_doctor(view, i, row):
 
 
 def service(view, i, row):
-    image, symbol = SERVICE_ART.get(row["id"], ("", "heart"))
-    if image:
-        media = (f'<div class="svc-media"><img src="{picture(image)}" alt="" width="400" height="250">'
+    symbol = SERVICE_ART.get(row["id"], "heart")
+    if row["photo"]:
+        media = (f'<div class="svc-media"><img src="{picture(row["photo"])}" alt="" width="400" height="250">'
                  f'<span class="svc-badge">{icon(symbol)}</span></div>')
     else:
         media = f'<div class="svc-media svc-media--tile"><span class="svc-sun">{icon(symbol)}</span></div>'
@@ -834,8 +972,8 @@ def contact(view, i, row):
 
 def opening_hours(view):
     rows = view["data"]["hours"]
-    summary = ('<p class="cms-note">Opening hours</p>'
-               + text_lines(f"{hours_text(rows)}. {closed_text(rows)}", WORDS["ct.hours.n"]))
+    summary = (f'<p class="cms-note">Opening hours</p><p class="cms-value">{hours_text(rows)}. {closed_text(rows)}</p>'
+               f'<p class="cms-note">{word(view, "ct.hours.n")}</p>')
     if view["mode"] == "site":
         return f'<div class="cms-text">{summary}</div>'
 
@@ -870,7 +1008,7 @@ def fill_home(page, view):
     welcome = data["welcome"]
     headline = escape(welcome["headline"])
     if welcome["headline"] == SEED["welcome"]["headline"]:
-        headline = WORDS["cb.h1"]       # Keep the team's orange words until staff change the text.
+        headline = show(WORDS["cb.h1"])     # Keep the team's orange words until staff change the text.
     text = f'<h1 id="hero-title">{headline}</h1><p class="s-hero-sub">{escape(welcome["intro"])}</p>'
     page = cut(page, '<h1 id="hero-title"', '<a class="s-hero-rating"', box(view, "welcome", 0, "cms-hero", text))
     photo = f'<img src="{picture(welcome["photo"])}" alt="" width="1600" height="900">' if welcome["photo"] else ""
@@ -883,10 +1021,11 @@ def fill_home(page, view):
     rows = [question(view, i, row) for i, row in enumerate(data["faq"])]
     page = cut(page, '<div class="u-faq">', '<a class="link-arrow u-faq-more"',
                f'<div class="u-faq"><div class="faq">{"".join(rows[:half])}</div>'
-               f'<div class="faq">{"".join(rows[half:])}</div></div>')
+               f'<div class="faq">{"".join(rows[half:])}</div></div>' + add_button(view, "faq"))
     facts = [fact(SYMBOLS.get(row["id"], "info"), contact(view, i, row))
              for i, row in enumerate(data["contact"]) if row["id"] != "phone"]
     facts.insert(1, fact("clock", opening_hours(view)))
+    facts.append(add_button(view, "contact"))
     page = cut(page, '<dl class="u-facts">', '<div class="u-phone">', f'<div class="u-facts">{"".join(facts)}</div>')
     page = page.replace("<span data-copy-slot></span>", "")
     return cut(page, '<div class="u-links">', '</div>\n        <div class="map-card">', social_links(view))
@@ -896,6 +1035,7 @@ def fill_contact(page, view):
     data = view["data"]
     rows = [listed(SYMBOLS.get(row["id"], "info"), contact(view, i, row)) for i, row in enumerate(data["contact"])]
     rows.insert(1, listed("clock", opening_hours(view)))
+    rows.append(add_button(view, "contact"))
     rows.append(listed("instagram", social_links(view)))
     page = cut(page, '<div class="contact-list">', '<div style="display: grid; gap: 20px">',
                f'<div class="contact-list">{"".join(rows)}</div>')
@@ -908,19 +1048,19 @@ def fill_services(page, view):
     for key in GROUPS:
         tiles = [service(view, i, row) for i, row in enumerate(view["data"]["services"]) if row["group"] == key]
         if tiles:
-            title, about = escape(WORDS["svc." + key]), escape(WORDS[f"svc.{key}.d"])
-            menu += f'<a href="#{key}"><span>{title}</span><b>{len(tiles)}</b></a>'
+            title, about = word(view, "svc." + key), word(view, f"svc.{key}.d")
+            menu += f'<a href="#{key}"><span>{escape(GROUPS[key])}</span><b>{len(tiles)}</b></a>'
             groups += (f'<div class="svc-block" id="{key}"><div class="svc-block-head"><h2>{title}</h2><p>{about}</p></div>'
                        f'<div class="svc-grid">{"".join(tiles)}</div></div>')
     page = cut(page, '<div class="svc-find">', '</div>\n        <aside class="start-card"', "")
     page = cut(page, '<nav class="svc-nav"', '<div>\n          <p class="svc-count"', f'<div class="svc-nav">{menu}</div>')
-    return cut(page, '<p class="svc-count"', CARD_END, groups)
+    return cut(page, '<p class="svc-count"', CARD_END, groups + add_button(view, "services"))
 
 
 def fill_doctors(page, view):
     page = cut(page, '<div class="svc-search">', '</div>\n        <div class="doc-wall"', "")
     page = cut(page, '<div class="doc-toolbar">', '<p class="note" style',
-               f'<div class="doc-grid">{boxes(view, "team", doctor)}</div>{fill(HELP_CARDS, view["data"])}')
+               f'<div class="doc-grid">{boxes(view, "team", doctor)}</div>{fill(HELP_CARDS, view)}')
     return page
 
 
@@ -928,14 +1068,18 @@ def fill_page(name, view):
     """Return one complete team page with the saved (or previewed) content."""
     data = view["data"]
     page = (SITE / name).read_text(encoding="utf-8")
-    page = page.replace('<div id="site-header"></div>', header(name) if view["mode"] == "site" else f"<div>{header(name)}</div>")
+    page = page.replace('<div id="site-header"></div>', header(name, "") if view["mode"] == "site"
+                        else "<div>" + header(name, " data-go") + "</div>")
     page = page.replace('<div id="site-footer"></div>', footer(data) + (ACTION_BAR if view["mode"] == "site" else ""))
     page = page.replace('<div class="cb-card" data-callback></div>', ASK_CARD)
     if "<div data-booking" in page:
         page = cut(page, "<div data-booking", CARD_END, REACH_US)
     # Without the map script, show the clinic entrance above the map link.
     page = re.sub(r'(<div class="map-live".*?>)</div>', r'\1<img src="assets/img/clinic-night.jpg" alt=""></div>', page)
-    page = fill(page, data)
+    if view["mode"] == "edit":       # This photo lies under a dark layer, so it gets its own button.
+        page = page.replace('<div class="night-head">', clickable(view, "pictures", "clinic-night.jpg", "Change the clinic photo",
+                                                                  "cms-button cms-add") + '<div class="night-head">')
+    page = fill(page, view)
     special = {"index.html": fill_home, "contact.html": fill_contact,
                "services.html": fill_services, "doctors.html": fill_doctors}
     return special[name](page, view) if name in special else page
@@ -974,7 +1118,7 @@ def field(key, value):
         value = GROUPS.get(value, value)
         label = "Group: " + ", ".join(GROUPS.values())
     common = f'class="cms-input" name="{key}" aria-label="{label}" maxlength="{LIMITS[key]}"'
-    if key in ("answer", "intro", "description", "headline"):
+    if key in ("answer", "intro", "description", "headline", "text"):
         element = f'<textarea {common} rows="4">{escape(value)}</textarea>'
     else:
         element = f'<input {common} value="{escape(value)}">'
@@ -990,7 +1134,7 @@ def summary(section, row):
     """One entry as plain lines for the before / after check."""
     photo = f'<img class="cms-photo" src="{picture(row["photo"])}" alt="">' if row.get("photo") else ""
     lines = ""
-    for key in FIELDS[section]:
+    for key in FIELDS.get(section, ("text",) if section == "words" else ()):
         value = GROUPS[row[key]] if key == "group" else row[key]
         if value:
             lines += f"<p>{LABELS.get(key, key.capitalize()).split(' (')[0]}: {escape(value)}</p>"
@@ -1007,50 +1151,61 @@ def comparison(section, old, new):
 
 
 def editor(section, value, index, hidden, submitted, notice):
-    multiple = section in NAMES
     adding = index == -1
-    item = {} if adding else entries(value)[index]
-    keys = list(FIELDS[section])
-    if section in ("team", "welcome"):
-        keys.append("photo")
-    if section == "services" and adding:
-        item["group"] = "g1"
-    fields = "".join(field(key, submitted.get(key, item.get(key, ""))) for key in keys)
-    add = remove = ""
-    if multiple and not adding:
-        add = f'<a class="cms-button" href="/cms.html?s={section}&amp;row=-1#cms-item"><span>+ Add new</span></a>'
-        if item.get("id") not in MAIN_CONTACTS:
-            remove = '<button name="action" value="remove" class="cms-button cms-danger">Remove</button>'
-    elif adding and value:
-        add = f'<a class="cms-button" href="/cms.html?s={section}#cms-item"><span>Back</span></a>'
-    tabs = ""
-    for key, title in TITLES.items():
-        style = "cms-tab cms-active" if key == section else "cms-tab"
-        tabs += f'<a class="{style}" href="/cms.html?s={key}#cms-item"><span>{title}</span></a>'
+    where, help_text, add, remove = TITLES[section], "", "", ""
+    if section == "words":
+        fields = field("text", submitted.get("text", value.get(index, WORDS[index])))
+        help_text = "Leave it empty to bring back the original text."
+        if "*" in WORDS[index]:
+            help_text = "Words between *stars* are coloured. " + help_text
+    elif section == "pictures":
+        fields = field("photo", submitted.get("photo", value.get(index, "")))
+        help_text = "Leave it empty to bring back the original picture."
+    else:
+        item = {} if adding else entries(value)[index]
+        keys = FIELDS[section] + (("photo",) if section in WITH_PHOTO else ())
+        if section == "services" and adding:
+            item["group"] = "g1"
+        fields = "".join(field(key, submitted.get(key, item.get(key, ""))) for key in keys)
+        if adding:
+            where = ADD[section]
+        elif section in NAMES:
+            where += ": " + item[NAMES[section]]
+            link = f'/cms.html?p={hidden["p"]}&amp;s={section}&amp;row=-1#cms-item'
+            add = f'<a class="cms-button" href="{link}"><span>+ {ADD[section]}</span></a>'
+            if item.get("id") not in MAIN_CONTACTS:
+                remove = '<button name="action" value="remove" class="cms-button cms-danger">Remove</button>'
     hint = ("Offline mode knows a few example requests."
             if OFFLINE else "Ask for one change. Never type patient information.")
-    title = "Add to " + TITLES[section] if adding else "Edit " + TITLES[section]
-    if multiple and not adding:
-        title = escape(item[NAMES[section]])
     ask = HTML["ask"].substitute(prompt=escape(submitted.get("prompt", "")))
-    manual = HTML["editor"].substitute(fields=fields, remove=remove)
-    return HTML["panel"].substitute(notice=notice, mode="Offline" if OFFLINE else "Gemini", hint=hint, tabs=tabs,
-                                    heading=title, add=add, ask=form(ask, **hidden), editor=form(manual, **hidden))
+    manual = HTML["editor"].substitute(fields=fields, help=help_text, remove=remove)
+    return HTML["panel"].substitute(notice=notice, mode="Offline" if OFFLINE else "Gemini", hint=hint,
+                                    where=escape(where), add=add, ask=form(ask, **hidden), editor=form(manual, **hidden))
 
 
 def visitor_page(name, data):
     """The clean clinic website. The panel and all blue boxes are gone."""
     view = dict(mode="site", data=data, section="", rows=[], page=name)
-    section = SECTION_ON.get(name, "welcome")
-    opener = HTML["open"].substitute(edit=f"/cms.html?p={name}&amp;s={section}")
+    opener = HTML["open"].substitute(edit=f"/cms.html?p={name}")
     page = fill_page(name, view).replace("</head>", '<link rel="stylesheet" href="/cms.css">\n</head>')
     return re.sub(r"<body.*?>", lambda m: m[0] + "\n" + opener, page, count=1)
 
 
+def first_word(name):
+    """The main heading of a page."""
+    source = (SITE / name).read_text(encoding="utf-8")
+    return re.search(r'<h1[^>]*data-i18n(?:-html)?="([^"]+)"', source)[1]
+
+
+def changed_key(old, new):
+    return next(key for key in {**old, **new} if old.get(key) != new.get(key))
+
+
 def staff_page(data, revision, csrf, query, draft=None, submitted=None, error=""):
-    section = query.get("s", "hours")
+    name = query.get("p") if query.get("p") in PAGES else ""
+    section = query.get("s")
     if section not in TITLES:
-        section = "hours"
+        section = SECTION_ON.get(name, "words") if name else "hours"
     notice = f'<p class="cms-bad" role="alert">{escape(error)}</p>' if error else ""
     if query.get("status") == "saved":
         notice = '<p class="cms-good" role="status">Saved. Visitors can see it now.</p>'
@@ -1058,33 +1213,52 @@ def staff_page(data, revision, csrf, query, draft=None, submitted=None, error=""
         notice = '<p class="cms-good" role="status">Cancelled. Nothing was changed.</p>'
     if draft:
         token, section, proposed = draft
-        old = entries(data[section])
-        rows = [i for i, row in enumerate(entries(proposed)) if row not in old]
+        before, after = data[section], proposed
+        if section in ("words", "pictures"):
+            # Compare the one text or picture that changed.
+            key = changed_key(before, after)
+            rows = [key]
+            before, after = [{("text" if section == "words" else "photo"): part.get(key, originals(section)[key])}
+                             for part in (before, after)]
+        else:
+            rows = [i for i, row in enumerate(entries(proposed)) if row not in entries(before)]
         view = dict(mode="draft", data={**data, section: proposed}, section=section, rows=rows)
-        decision = form(HTML["decision"].substitute(), csrf=csrf, version=revision, token=token)
+        decision = form(HTML["decision"].substitute(), csrf=csrf, version=revision, token=token, p=name)
         panel = HTML["review"].substitute(heading=TITLES[section], decision=decision,
-                                          comparison=comparison(section, data[section], proposed))
+                                          comparison=comparison(section, before, after))
     else:
         value = data[section]
         row = query.get("row", "0")
+        shown = name if name in SHOWN_ON[section] else SHOWN_ON[section][0]
         index = int(row) if re.fullmatch(r"-1|[0-9]{1,2}", row) else 0
-        if section not in NAMES:
+        if section in ("words", "pictures"):
+            index = row if row in originals(section) else first_word(shown)
+            section = section if row in originals(section) else "words"
+            value = data[section]
+        elif section not in NAMES:
             index = 0
         elif index >= len(value):
             index = 0 if value else -1
         view = dict(mode="edit", data=data, section=section, rows=[index])
-        hidden = dict(csrf=csrf, version=revision, s=section, row=index)
+        hidden = dict(csrf=csrf, version=revision, s=section, row=index, p=shown)
         panel = editor(section, value, index, hidden, submitted or {}, notice)
-    name = query.get("p") if query.get("p") in PAGES and not draft else PAGE_OF[section]
+    if name not in SHOWN_ON[section]:
+        name = SHOWN_ON[section][0]
     view["page"] = name
-    page = fill_page(name, view)
-    if 'id="cms-item"' not in page:       # Nothing selected, for example after a removal.
-        page = page.replace(PLACE[section], 'id="cms-item" ' + PLACE[section], 1)
+    page = link_marks(fill_page(name, view), view)
+    if 'id="cms-item"' not in page:       # Scroll to a selected text, or to the list after a removal.
+        main = page.index("<main")
+        found = re.search(r'class="[^"]*cms-selected', page[main:])
+        spot = main + found.start() if found else page.find('class="cms-word cms-selected')
+        if spot < 0:
+            spot = page.find(PLACE[section])
+        if spot >= 0:
+            page = page[:spot] + 'id="cms-item" ' + page[spot:]
     styles = "\n  ".join(re.findall(r'<link [^>]*rel="stylesheet"[^>]*>', page))
     stage = re.search(r"<body.*?>(.*)</body>", page, re.S)[1]
     # Page links stay inside the editor so staff can move around the site.
     stage = re.sub(r'href="([\w-]+\.html)[^"]*"',
-                   lambda m: f'href="/cms.html?p={m[1]}&amp;s={SECTION_ON.get(m[1], "welcome")}"', stage)
+                   r'href="/cms.html?p=\1"', stage)
     return HTML["page"].substitute(
         styles=styles, stage=stage, panel=panel, close="/site/" + name, storage=storage_name(),
         banner=HTML["banner"].substitute() if draft else "")
@@ -1148,6 +1322,9 @@ def upgrade(content):
         rows[0]["value"], rows[0]["note"] = old["address"], old["directions"]
         rows[1]["value"] = old["phone"]
         content["contact"] = rows
+    photos = {row["id"]: row["photo"] for row in SEED["services"]}
+    for row in content["services"]:         # Older saves had no service photos.
+        row.setdefault("photo", photos.get(row["id"], ""))
     return content
 
 
@@ -1181,14 +1358,33 @@ def review(db, browser, token, revision):
     return token, row[0], json.loads(row[1])
 
 
+def chosen_photo(fields, previous):
+    if fields.get("clear") == "yes":
+        return ""
+    if fields.get("upload"):
+        return image_data(fields["upload"])
+    address = fields.get("photo", "").strip()
+    return previous if not address and previous.startswith("data:") else address
+
+
 def manual(section, current, fields):
     """Apply the staff form to a copy of one section."""
-    multiple = section in NAMES
     row = fields.get("row", "0")
+    value = deepcopy(current)
+    if section in ("words", "pictures"):
+        reject(row not in originals(section) or fields["action"] != "preview", "Choose something on the page.")
+        if section == "words":
+            new = " ".join(fields.get("text", "").split())
+        else:
+            new = chosen_photo(fields, value.get(row, ""))
+        value.pop(row, None)
+        if new and new != originals(section)[row]:
+            value[row] = new
+        return value
+    multiple = section in NAMES
     index = int(row) if re.fullmatch(r"-1|[0-9]{1,2}", row) else -2
     reject(index < -1 or index >= len(entries(current)) or (not multiple and index != 0),
            "Choose an existing item or add one.")
-    value = deepcopy(current)
     if fields["action"] == "remove":
         reject(not multiple or index < 0, "Choose an existing entry to remove.")
         value.pop(index)
@@ -1202,16 +1398,8 @@ def manual(section, current, fields):
         item = entries(value)[index]
     for key in FIELDS[section]:
         item[key] = fields.get(key, "")
-    if section in ("team", "welcome"):
-        previous = item.get("photo", "")
-        image = fields.get("photo", "").strip()
-        if fields.get("clear") == "yes":
-            image = ""
-        elif fields.get("upload"):
-            image = image_data(fields["upload"])
-        elif not image and previous.startswith("data:"):
-            image = previous
-        item["photo"] = image
+    if section in WITH_PHOTO:
+        item["photo"] = chosen_photo(fields, item.get("photo", ""))
     return value
 
 
@@ -1219,6 +1407,7 @@ def process(db, owner, browser, csrf, fields):
     reject(not hmac.compare_digest(fields.get("csrf", "").encode(), csrf.encode()),
            "Session changed. Reload the editor.")
     action = fields.get("action")
+    page = "p=" + fields["p"] + "&" if fields.get("p") in PAGES else ""     # Stay on the same page.
     if action in ("approve", "cancel"):
         # Recheck the version, save, then delete the preview so it works only once.
         with db:
@@ -1232,11 +1421,14 @@ def process(db, owner, browser, csrf, fields):
                 save(db, owner, version, content)
             db.execute("DELETE FROM preview WHERE browser=? AND token=?", (browser, token))
         # Return to the entry that staff were working on.
-        old = entries(before if action == "approve" else proposed)
-        new = entries(proposed if action == "approve" else before)
-        row = next((i for i, item in enumerate(new) if item not in old), 0)
+        if section in ("words", "pictures"):
+            row = changed_key(before, proposed)
+        else:
+            old = entries(before if action == "approve" else proposed)
+            new = entries(proposed if action == "approve" else before)
+            row = next((i for i, item in enumerate(new) if item not in old), 0)
         status = "saved" if action == "approve" else "cancelled"
-        return f"/cms.html?s={section}&row={row}&status={status}#cms-item"
+        return f"/cms.html?{page}s={section}&row={row}&status={status}#cms-item"
     version, content = saved(db, owner)
     reject(str(version) != fields.get("version"), "A newer version was saved. Reload and try again.")
     if action == "ask":
@@ -1255,7 +1447,7 @@ def process(db, owner, browser, csrf, fields):
             db.execute("DELETE FROM saved WHERE changed < ?", (now - 30 * 86400,))
         db.execute("INSERT OR REPLACE INTO preview VALUES (?,?,?,?,?,?)",
                    (browser, token, version, section, emit(clean), now))
-    return "/cms.html?draft=" + token + "#cms-item"
+    return f"/cms.html?{page}draft={token}" + "#cms-item"
 
 
 def read_form(headers, stream):
@@ -1359,7 +1551,7 @@ class Handler(BaseHTTPRequestHandler):
                 stale = fields.get("version") != str(revision)
                 if stale:
                     fields = {}
-                selected = {k: fields[k] for k in ("s", "row") if k in fields}
+                selected = {k: fields[k] for k in ("s", "row", "p") if k in fields}
                 return self.reply(staff_page(content, revision, self.csrf, selected,
                                        submitted=fields, error=str(exc)[:220]), code=400)
 
