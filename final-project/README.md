@@ -24,7 +24,7 @@ For live AI, install the SDK in a virtual environment, set `GEMINI_API_KEY` in t
 
 1. Click any text, picture or dashed blue box on the page. It gets a solid border, and the panel shows **You are editing** with its fields.
 2. Change the fields, or press **Remove**. To add an entry, press the **+ Add** button under its list. This uses 0 AI tokens.
-3. Press **Preview changes**. The page shows the result, and visitors still see the saved page.
+3. Press **Preview changes**. The page looks exactly as visitors will see it, without blue boxes. Nothing is saved yet.
 4. Press **Approve & Save**, or **Cancel** to keep the old content. A preview expires after 30 minutes.
 5. Press **Close editor** to see the clean visitor site.
 
