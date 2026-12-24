@@ -765,6 +765,8 @@ def link_marks(stage, view):
                 content = clickable(view, "links", 0, content, "cms-word cms-link")
             else:
                 return match[0]
+        if 'class="u-col' in attributes:        # The team's photo fills this card, so its edit link lies on top.
+            content = re.sub("(\x01cms-pic.*?\x02)(<img.*?>)", r"\2\1", content)
         # A link cannot contain other links, so the outer one becomes a span.
         return "<span " + re.sub(r'(href|target|rel)="[^"]*" ?', "", attributes) + f">{content}</span>"
 
@@ -1280,7 +1282,8 @@ def staff_page(data, revision, csrf, query, draft=None, submitted=None, error=""
 # Storage. Supabase keeps approved content online. SQLite is used offline and
 # also keeps short-lived previews, which belong to one browser.
 # ---------------------------------------------------------------------------
-SECRET = secrets.token_bytes(32)
+# Render's free server sleeps and restarts. A lasting secret keeps an open editor working after that.
+SECRET = os.environ.get("SUPABASE_KEY", "").encode() or secrets.token_bytes(32)
 CLOUD = False           # Set to True in main() when both Supabase variables exist.
 CLOUD_ROW = "mercymed"
 
