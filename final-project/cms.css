@@ -4,10 +4,8 @@
 .cms-body { display: flex; flex-direction: column; height: 100vh; margin: 0; padding: 0; overflow-y: hidden; }
 .cms-shell { display: flex; flex: 1; width: 100%; height: 0; background: #eaf2fb; }
 .cms-stage { flex: 1; width: 0; overflow-y: auto; background: #fff6e8; }
-/* The website keeps the full window width, so it looks the same as for visitors. Scroll sideways to see its right side. */
-.cms-site { width: 100vw; }
 .cms-panel {
-  width: 380px;
+  width: 340px;
   box-sizing: border-box;
   overflow-y: auto;
   border-left: 1px solid #c9dcf0;
@@ -84,6 +82,8 @@ a.cms-edit { color: transparent; }
 /* Any other text or picture: a blue line appears on hover and stays when selected.
    The inner spans keep the text colour of the page and hide the link underline. */
 .cms-word > span { display: inline-flex; border: 2px solid transparent; border-radius: 6px; }
+.contact-item a.cms-word { color: transparent; }
+.contact-item a.cms-word > span { color: #5f6163; }
 .cms-link > span > span { display: flex; align-items: center; gap: 8px; }
 .cms-pic, .cms-pic > span, .cms-pic > span > span { display: flex; width: 100%; height: 100%; }
 .cms-pic { box-sizing: border-box; border: 3px solid transparent; }
@@ -96,33 +96,34 @@ a.cms-edit { color: transparent; }
 .cms-spot { display: flex; height: 24px; margin-top: -24px; }
 .cms-text > .cms-spot { margin-bottom: -2px; }
 
-/* 7. Rows that Python writes on the team page */
-.cms-text { display: flex; flex-direction: column; gap: 2px; }
-.cms-edit.cms-text { display: flex; flex: 1; align-items: stretch; padding: 10px 14px; margin-bottom: 8px; }
+/* 7. Rows that Python writes on the team page. Sizes in em shrink together with the page in the editor. */
+.cms-text { display: flex; flex-direction: column; gap: 0.12em; }
+.cms-edit.cms-text { display: flex; flex: 1; align-items: stretch; padding: 0.6em 0.8em; margin-bottom: 0.5em; }
 .cms-stage .faq > .cms-text { margin-bottom: 14px; }
 .cms-value { font-weight: 600; color: #2b2c2e; }
-.cms-note { font-size: 14px; color: #5f6163; }
+.cms-note { font-size: 0.82em; color: #5f6163; }
 .cms-icon { color: #a84a00; }
-.cms-hero { display: flex; flex-direction: column; gap: 18px; }
+.cms-hero { display: flex; flex-direction: column; gap: 1.06em; }
 .cms-edit.cms-hero { padding: 14px; }
 .cms-hero > * { color: white; }
 .cms-hero:hover, .cms-selected.cms-hero { background: #1d4676; }
-.cms-edit.cms-links { display: flex; flex-wrap: wrap; gap: 12px; padding: 12px; }
-.cms-links > span { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 20px; background: white; }
-.cms-links svg { width: 18px; height: 18px; }
+.cms-edit.cms-links { display: flex; flex-wrap: wrap; gap: 0.7em; padding: 0.7em; }
+.cms-links > span { display: flex; align-items: center; gap: 0.5em; padding: 0.5em 0.8em; border-radius: 20px; background: white; }
+.cms-links svg { width: 1.06em; height: 1.06em; }
 .cms-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
 .cms-open { display: flex; justify-content: flex-end; padding: 6px 20px; background: #eaf2fb; }
 .cms-open .cms-button { padding: 7px 14px; }
 
-.cms-help-cards { margin-top: 20px; gap: 20px; }
+.cms-help-cards { margin-top: 1.18em; gap: 1.18em; }
 .map-live { overflow-y: hidden; }
 .site-footer .footer-col { display: block; }
 /* These cards open with the team's script. Here their text opens on hover, so staff can click it. */
-.cms-stage .u-col:hover .u-col-more { display: flex; flex-direction: column; gap: 8px; }
-.cms-stage .u-col:hover .u-col-more p { font-size: 13px; color: #5f6163; }
-.cms-stage .u-col:hover .u-col-go { display: none; }
-.cms-stage .is-open:hover .u-col-more p { font-size: 16px; color: white; }
-.cms-stage .is-open:hover .u-col-go { display: flex; }
+.cms-stage span.u-col:hover .u-col-text { display: flex; flex-direction: column; align-items: flex-start; }
+.cms-stage span.u-col:hover .u-col-more { display: flex; flex-direction: column; gap: 8px; }
+.cms-stage span.u-col:hover .u-col-more p { font-size: 0.76em; color: #5f6163; }
+.cms-stage span.u-col:hover .u-col-go { display: none; }
+.cms-stage span.is-open:hover .u-col-more p { font-size: 0.94em; color: white; }
+.cms-stage span.is-open:hover .u-col-go { display: flex; }
 
 /* 8. Phone and tablet: page on top, panel below, each one scrolls */
 @media (max-width: 900px) {
@@ -131,11 +132,12 @@ a.cms-edit { color: transparent; }
   .cms-panel { flex: 3; width: 100%; height: 0; border-left: 0; border-top: 3px solid #1259b5; }
   .cms-top { padding: 8px 14px; }
   .cms-box { margin: 10px; padding: 14px; }
-  .cms-site { width: 100%; }
+  .cms-stage span.u-col { height: 300px; }
+  .cms-stage span.u-col .u-col-text { display: flex; flex-direction: column; align-items: flex-start; }
+  .cms-stage span.u-col .u-col-more { display: flex; flex-direction: column; }
+  .cms-stage span.u-col .u-col-more p, .cms-stage span.is-open:hover .u-col-more p { font-size: 0.76em; color: #5f6163; }
+  .cms-stage span.u-col .u-col-go, .cms-stage span.is-open:hover .u-col-go { display: none; }
+}
+@media (max-width: 1000px) {
   .cms-stage .util .wrap, .cms-stage .util-left, .cms-stage .util-right { flex-wrap: wrap; height: auto; gap: 4px 16px; }
-  .cms-stage .u-col { height: 300px; }
-  .cms-stage .u-col .u-col-text { display: flex; flex-direction: column; align-items: flex-start; }
-  .cms-stage .u-col .u-col-more { display: flex; flex-direction: column; }
-  .cms-stage .u-col .u-col-more p, .cms-stage .is-open:hover .u-col-more p { font-size: 13px; color: #5f6163; }
-  .cms-stage .u-col .u-col-go, .cms-stage .is-open:hover .u-col-go { display: none; }
 }

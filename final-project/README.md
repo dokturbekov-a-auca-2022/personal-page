@@ -64,7 +64,7 @@ Type these into **Ask AI in Plain English**. They also work offline.
 | `requirements.txt` | Google Antigravity SDK |
 | `README.md` | This guide |
 
-`site/` is the team's website and is never changed. Python reads its pages, words and pictures, puts in the saved content and sends the result. The CMS uses no JavaScript, so the team's scripts are not run either.
+`site/` is the team's website and is never changed. Python reads its pages, words and pictures, puts in the saved content and sends the result. In the editor, Python sends a smaller copy of the team's sizes, so the whole desktop page fits beside the panel. The CMS uses no JavaScript, so the team's scripts are not run either.
 
 Two things to know when reading the code. Python wraps the panel fields in an HTML `form` tag, because a form is how a browser sends data without JavaScript. The page itself keeps the team's own tags, icons and styles.
 
