@@ -1205,6 +1205,18 @@ def visitor_page(name, data):
     return re.sub(r"<body.*?>", lambda m: m[0] + "\n" + opener, page, count=1)
 
 
+def fit(css):
+    """A smaller copy of the team's design, so the whole desktop page fits beside the staff panel.
+    One px of the design becomes a little less than one px on the screen. The files in site/ stay as they are."""
+    sizes = ":root { --px: 1px; --vw: 1vw; }\n"                 # On phones the panel is below, so nothing shrinks.
+    for width in range(901, 2600, 50):
+        # The page has the window width minus the panel (340px) and its scroll bar (16px).
+        sizes += (f"@media (min-width: {width}px) {{ :root {{ --px: calc((100vw - 356px) / {width + 25}); "
+                  "--vw: calc((100vw - 356px) / 100); } }\n")
+    return sizes + re.sub(r"@media[^{]*|(-?[\d.]+)(px|vw)\b",
+                          lambda m: f"calc({m[1]} * var(--{m[2]}))" if m[1] else m[0], css)
+
+
 def first_word(name):
     """The main heading of a page."""
     source = (SITE / name).read_text(encoding="utf-8")
@@ -1269,8 +1281,9 @@ def staff_page(data, revision, csrf, query, draft=None, submitted=None, error=""
             spot = page.find(PLACE[section])
         if spot >= 0:
             page = page[:spot] + 'id="cms-item" ' + page[spot:]
-    styles = "\n  ".join(re.findall(r'<link [^>]*rel="stylesheet"[^>]*>', page))
+    styles = "\n  ".join(re.findall(r'<link [^>]*rel="stylesheet"[^>]*>', page)).replace('.css"', '.css?fit"')
     stage = re.search(r"<body.*?>(.*)</body>", page, re.S)[1]
+    stage = re.sub(r'style="[^"]*"', lambda m: re.sub(r"([\d.]+)px", r"calc(\1 * var(--px))", m[0]), stage)
     # Page links stay inside the editor so staff can move around the site.
     stage = re.sub(r'href="([\w-]+\.html)[^"]*"',
                    r'href="/cms.html?p=\1"', stage)
@@ -1540,6 +1553,8 @@ class Handler(BaseHTTPRequestHandler):
             if url.path == "/cms.css":
                 return self.reply((ROOT / "cms.css").read_bytes(), "text/css; charset=utf-8")
             if url.path in FILES:
+                if url.query == "fit":
+                    return self.reply(fit(FILES[url.path].read_text(encoding="utf-8")), "text/css; charset=utf-8")
                 return self.reply(FILES[url.path].read_bytes(), mimetypes.guess_type(url.path)[0])
         name = url.path.removeprefix("/site/") or "index.html"
         visitor = url.path.startswith("/site/") and name in PAGES
