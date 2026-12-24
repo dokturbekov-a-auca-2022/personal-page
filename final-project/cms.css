@@ -4,6 +4,8 @@
 .cms-body { display: flex; flex-direction: column; height: 100vh; margin: 0; padding: 0; overflow-y: hidden; }
 .cms-shell { display: flex; flex: 1; width: 100%; height: 0; background: #eaf2fb; }
 .cms-stage { flex: 1; width: 0; overflow-y: auto; background: #fff6e8; }
+/* The website keeps the full window width, so it looks the same as for visitors. Scroll sideways to see its right side. */
+.cms-site { width: 100vw; }
 .cms-panel {
   width: 380px;
   box-sizing: border-box;
@@ -115,24 +117,12 @@ a.cms-edit { color: transparent; }
 .cms-help-cards { margin-top: 20px; gap: 20px; }
 .map-live { overflow-y: hidden; }
 .site-footer .footer-col { display: block; }
-/* The page has less room beside the panel, so the editor hides extras and lets cards wrap. */
-.cms-stage .brand-text, .cms-stage .svc-nav { display: none; }
-.cms-stage .doc-grid, .cms-stage .svc-grid { display: flex; flex-wrap: wrap; }
-.cms-stage .doc-card { width: 210px; }
-.cms-stage .doc-help .doc-card { width: auto; }
-.cms-stage .svc-tile { width: 250px; }
-.cms-stage .s-hero-grid, .cms-stage .u-visit, .cms-stage .contact-list + div { display: flex; flex-direction: column; align-items: stretch; }
-.cms-stage .util .wrap, .cms-stage .util-left, .cms-stage .util-right { flex-wrap: wrap; height: auto; gap: 4px 16px; }
-.cms-stage .u-cols { display: flex; flex-wrap: wrap; }
-.cms-stage .u-col { width: auto; height: 420px; flex: 1 1 250px; color: #2b2c2e; }
-.cms-stage .u-col .cms-pic, .cms-stage .u-col .cms-pic img { height: auto; }
-.cms-stage .u-col .u-col-text { width: auto; padding: 14px; gap: 8px; background: white; }
-.cms-stage .u-col .u-col-text { display: flex; flex-direction: column; align-items: flex-start; }
-.cms-stage .u-col .u-col-more { display: flex; flex-direction: column; gap: 8px; }
-.cms-stage .u-col .u-col-more p { font-size: 14px; color: #5f6163; }
-.cms-stage .u-col h3 { font-size: 18px; }
-.cms-stage .svc-layout { display: flex; }
-.cms-stage .svc-layout > div { width: 100%; }
+/* These cards open with the team's script. Here their text opens on hover, so staff can click it. */
+.cms-stage .u-col:hover .u-col-more { display: flex; flex-direction: column; gap: 8px; }
+.cms-stage .u-col:hover .u-col-more p { font-size: 13px; color: #5f6163; }
+.cms-stage .u-col:hover .u-col-go { display: none; }
+.cms-stage .is-open:hover .u-col-more p { font-size: 16px; color: white; }
+.cms-stage .is-open:hover .u-col-go { display: flex; }
 
 /* 8. Phone and tablet: page on top, panel below, each one scrolls */
 @media (max-width: 900px) {
@@ -141,5 +131,11 @@ a.cms-edit { color: transparent; }
   .cms-panel { flex: 3; width: 100%; height: 0; border-left: 0; border-top: 3px solid #1259b5; }
   .cms-top { padding: 8px 14px; }
   .cms-box { margin: 10px; padding: 14px; }
-  .cms-stage .doc-card, .cms-stage .svc-tile { width: 100%; }
+  .cms-site { width: 100%; }
+  .cms-stage .util .wrap, .cms-stage .util-left, .cms-stage .util-right { flex-wrap: wrap; height: auto; gap: 4px 16px; }
+  .cms-stage .u-col { height: 300px; }
+  .cms-stage .u-col .u-col-text { display: flex; flex-direction: column; align-items: flex-start; }
+  .cms-stage .u-col .u-col-more { display: flex; flex-direction: column; }
+  .cms-stage .u-col .u-col-more p, .cms-stage .is-open:hover .u-col-more p { font-size: 13px; color: #5f6163; }
+  .cms-stage .u-col .u-col-go, .cms-stage .is-open:hover .u-col-go { display: none; }
 }
