@@ -109,7 +109,6 @@ a.cms-edit { color: transparent; }
 .cms-links > span { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 20px; background: white; }
 .cms-links svg { width: 18px; height: 18px; }
 .cms-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
-.cms-banner { padding: 12px 20px; background: #1259b5; color: white; font: bold 15px/1.4 Arial, sans-serif; }
 .cms-open { display: flex; justify-content: flex-end; padding: 6px 20px; background: #eaf2fb; }
 .cms-open .cms-button { padding: 7px 14px; }
 

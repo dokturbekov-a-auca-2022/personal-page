@@ -692,7 +692,10 @@ def clickable(view, section, row, content, css="cms-word"):
     """Mark something small on the page. link_marks() turns the marks into edit links."""
     if view["mode"] == "site":
         return content
-    if is_selected(view, section, row):
+    selected = is_selected(view, section, row)
+    if view["mode"] == "draft":             # The preview looks like the real page. The mark is only for scrolling.
+        return "\x01" + content if selected else content
+    if selected:
         css += " cms-selected"
     return f"\x01{css}|{edit_link(view, section, row)}\x02{content}\x03"
 
@@ -733,6 +736,17 @@ def page_picture(view, name, rest):
     return clickable(view, "pictures", name, image, "cms-pic") if name in PICTURES else image
 
 
+def scroll_mark(page):
+    """In a preview, give the tag around the changed text an id, so the browser scrolls to it."""
+    spot = page.find("\x01", page.index("<main"))
+    if spot < 0:
+        spot = page.find("\x01")
+    if spot >= 0 and 'id="cms-item"' not in page:
+        tag = list(re.finditer(r"<\w+", page[:spot]))[-1]
+        page = page[:tag.end()] + ' id="cms-item"' + page[tag.end():]
+    return page.replace("\x01", "")
+
+
 def link_marks(stage, view):
     """Last step for the staff page: make every marked text, picture and link editable."""
     data = view["data"]
@@ -756,9 +770,7 @@ def link_marks(stage, view):
 
     def mark(match):
         css, address = match[1].split("|")
-        if view["mode"] == "edit":
-            return f'<a class="{css}" href="{address}"><span><span>{match[2]}</span></span></a>'
-        return f'<span class="{css}"><span><span>{match[2]}</span></span></span>' if "cms-selected" in css else match[2]
+        return f'<a class="{css}" href="{address}"><span><span>{match[2]}</span></span></a>'
 
     stage = re.sub(r"<a ([^>]*)>(.*?)</a>", link, stage, flags=re.S)
     return re.sub("\x01(.*?)\x02(.*?)\x03", mark, stage, flags=re.S)
@@ -890,19 +902,16 @@ HELP_CARDS = """<div class="doc-help cms-help-cards">
 # Saved entries drawn in the team's design
 # ---------------------------------------------------------------------------
 def box(view, section, row, css, content):
-    """A plain box for visitors. The same box becomes a blue link for staff."""
-    if view["mode"] == "site":
-        return f'<div class="{css}">{content}</div>'
+    """A plain box for visitors and previews. The same box becomes a blue link for staff."""
+    selected = is_selected(view, section, row)
+    if view["mode"] != "edit":
+        spot = ' id="cms-item"' if selected and row == view["rows"][0] else ""      # The browser scrolls to this spot.
+        return f'<div{spot} class="{css}">{content}</div>'
     # A link cannot contain other links, so the inner ones become plain text.
     content = re.sub(r'<a ([^>]*?)href="[^"]*"', r"<span \1", content).replace("</a>", "</span>")
-    selected = is_selected(view, section, row)
     css += " cms-edit cms-selected" if selected else " cms-edit"
     if selected and row == view["rows"][0]:
         content = content.replace(">", '><span class="cms-spot" id="cms-item"></span>', 1)   # The browser scrolls to this spot.
-    if view["mode"] == "draft":
-        css = css if selected else css.removesuffix(" cms-edit")
-        tag = '<span class="cms-tag">Preview</span>' if selected else ""
-        return f'<div class="{css}">{content}{tag}</div>'
     return f'<a class="{css}" href="{edit_link(view, section, row)}">{content}<span class="cms-tag">Edit</span></a>'
 
 
@@ -954,10 +963,12 @@ def service(view, i, row):
 
 def question(view, i, row):
     ask, answer = escape(row["question"]), escape(row["answer"])
-    if view["mode"] != "site":
+    if view["mode"] == "edit":
         return box(view, "faq", i, "cms-text", text_lines(ask, "") + f'<p class="cms-note">{answer}</p>')
     # The team's own question markup opens and closes without a script.
     first = " open" if i == 0 else ""
+    if is_selected(view, "faq", i):         # A preview opens the changed question.
+        first = ' id="cms-item" open'
     return (f'<details{first}><summary><span>{ask}</span><span class="plus">{icon("plus")}</span></summary>'
             f'<p>{answer}</p></details>')
 
@@ -974,8 +985,9 @@ def opening_hours(view):
     rows = view["data"]["hours"]
     summary = (f'<p class="cms-note">Opening hours</p><p class="cms-value">{hours_text(rows)}. {closed_text(rows)}</p>'
                f'<p class="cms-note">{word(view, "ct.hours.n")}</p>')
-    if view["mode"] == "site":
-        return f'<div class="cms-text">{summary}</div>'
+    if view["mode"] != "edit":
+        spot = ' id="cms-item"' if view["section"] == "hours" else ""
+        return f'<div{spot} class="cms-text">{summary}</div>'
 
     def day(view, i, row):
         text = f'{row["opens"]}–{row["closes"]}' + (f', break {row["lunch"]}' if row["lunch"] else "")
@@ -987,7 +999,7 @@ def social_links(view):
     links = view["data"]["links"]
     content = "".join(f'<a href="{escape(links[key])}">{icon(symbol)}<span>{name}</span></a>' for key, symbol, name in
                       (("map", "pin", "2GIS"), ("doctor", "star", "O-Doctor profile"), ("instagram", "instagram", "Instagram")))
-    return box(view, "links", 0, "u-links" if view["mode"] == "site" else "u-links cms-links", content)
+    return box(view, "links", 0, "u-links cms-links" if view["mode"] == "edit" else "u-links", content)
 
 
 def fact(symbol, content):
@@ -1245,7 +1257,8 @@ def staff_page(data, revision, csrf, query, draft=None, submitted=None, error=""
     if name not in SHOWN_ON[section]:
         name = SHOWN_ON[section][0]
     view["page"] = name
-    page = link_marks(fill_page(name, view), view)
+    page = fill_page(name, view)
+    page = scroll_mark(page) if draft else link_marks(page, view)
     if 'id="cms-item"' not in page:       # Scroll to a selected text, or to the list after a removal.
         main = page.index("<main")
         found = re.search(r'class="[^"]*cms-selected', page[main:])
@@ -1260,8 +1273,7 @@ def staff_page(data, revision, csrf, query, draft=None, submitted=None, error=""
     stage = re.sub(r'href="([\w-]+\.html)[^"]*"',
                    r'href="/cms.html?p=\1"', stage)
     return HTML["page"].substitute(
-        styles=styles, stage=stage, panel=panel, close="/site/" + name, storage=storage_name(),
-        banner=HTML["banner"].substitute() if draft else "")
+        styles=styles, stage=stage, panel=panel, close="/site/" + name, storage=storage_name())
 
 
 # ---------------------------------------------------------------------------
